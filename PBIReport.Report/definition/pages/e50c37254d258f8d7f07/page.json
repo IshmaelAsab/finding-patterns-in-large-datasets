@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e50c37254d258f8d7f07",
+  "displayName": "Zip Profile",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterb3983937d8d624fa6528",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ZipCensus"
+              }
+            },
+            "Property": "zcta5"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "61ea88f558d08a5e7d65",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filterb3983937d8d624fa6528",
+        "boundFilter": "Filterb3983937d8d624fa6528",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ZipCensus"
+              }
+            },
+            "Property": "zcta5"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode"
+}

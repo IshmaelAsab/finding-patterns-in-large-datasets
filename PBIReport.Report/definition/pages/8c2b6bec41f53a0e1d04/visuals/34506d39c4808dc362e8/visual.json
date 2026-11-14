@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "34506d39c4808dc362e8",
+  "position": {
+    "x": 164,
+    "y": 100,
+    "z": 8000,
+    "height": 80,
+    "width": 1100,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Segment Scores.Market",
+              "nativeQueryRef": "Market"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "Channel"
+                }
+              },
+              "queryRef": "Segment Scores.Channel",
+              "nativeQueryRef": "Channel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "RatePlan"
+                }
+              },
+              "queryRef": "Segment Scores.RatePlan",
+              "nativeQueryRef": "RatePlan",
+              "displayName": "Rate plan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "FeeBand"
+                }
+              },
+              "queryRef": "Segment Scores.FeeBand",
+              "nativeQueryRef": "FeeBand",
+              "displayName": "Fee band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "ContactLabel"
+                }
+              },
+              "queryRef": "Segment Scores.ContactLabel",
+              "nativeQueryRef": "ContactLabel",
+              "displayName": "Decision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "Priority"
+                }
+              },
+              "queryRef": "Segment Scores.Priority",
+              "nativeQueryRef": "Priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "Starts2005"
+                }
+              },
+              "queryRef": "Segment Scores.Starts2005",
+              "nativeQueryRef": "Starts2005",
+              "displayName": "2005 starts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segment Scores"
+                    }
+                  },
+                  "Property": "AvgMonthlyFee"
+                }
+              },
+              "queryRef": "Segment Scores.AvgMonthlyFee",
+              "nativeQueryRef": "AvgMonthlyFee",
+              "displayName": "Avg monthly fee"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

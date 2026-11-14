@@ -228,3 +228,4 @@ _Data/raw/*.tsv
 # Phase backups are kept locally
 _backup/
 node_modules/
+_staging/stage/
