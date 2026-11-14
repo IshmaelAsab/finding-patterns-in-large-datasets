@@ -1,0 +1,252 @@
+table Calendar
+	lineageTag: 6162558c-1922-4ac4-8a61-62ddf1e4d865
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11cdfb03-04db-4e97-9c02-530e40491d19
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 7cec0a94-914b-4ceb-8457-fc492175f872
+			defaultHierarchy: LocalDateTable_63a361d3-b3c3-4aaa-8909-2d3841856d73.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ISO
+		dataType: string
+		lineageTag: bbfe25fb-2400-4cd0-a5bf-6b22a0d42004
+		summarizeBy: none
+		sourceColumn: ISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column datenum
+		dataType: int64
+		formatString: 0
+		lineageTag: d47d2381-ef9b-4e89-86af-1d7005aed413
+		summarizeBy: sum
+		sourceColumn: datenum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOW
+		dataType: string
+		lineageTag: 1639b76c-3688-4fe1-9389-be962f96c2f5
+		summarizeBy: none
+		sourceColumn: DOW
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOWint
+		dataType: int64
+		formatString: 0
+		lineageTag: be028c62-f793-4347-a240-a4037bb9b599
+		summarizeBy: sum
+		sourceColumn: DOWint
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 31b71402-96cb-4ae5-ad9e-a800e965a2f9
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: ee89c2da-a484-46f2-8a64-7294c6f989e4
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOM
+		dataType: int64
+		formatString: 0
+		lineageTag: cea24608-10cf-4716-ac38-15db80b8b032
+		summarizeBy: sum
+		sourceColumn: DOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthAbbr
+		dataType: string
+		lineageTag: af938442-ea8a-47b4-a0f7-305f5c3c5aad
+		summarizeBy: none
+		sourceColumn: MonthAbbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOY
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d5ab378-a6df-4da4-bae4-8e3c9b3f671c
+		summarizeBy: sum
+		sourceColumn: DOY
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mondays
+		dataType: int64
+		formatString: 0
+		lineageTag: e48ca720-0530-48d4-891c-7240254b70e0
+		summarizeBy: sum
+		sourceColumn: Mondays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tuesdays
+		dataType: int64
+		formatString: 0
+		lineageTag: b2286066-055f-4212-ad28-6209f13bb37c
+		summarizeBy: sum
+		sourceColumn: Tuesdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wednesdays
+		dataType: int64
+		formatString: 0
+		lineageTag: c72cf692-41e9-4d6b-831c-2793a7243ba3
+		summarizeBy: sum
+		sourceColumn: Wednesdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Thursdays
+		dataType: int64
+		formatString: 0
+		lineageTag: 661b80fa-51ca-472f-949f-3af3a1ab7a8a
+		summarizeBy: sum
+		sourceColumn: Thursdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fridays
+		dataType: int64
+		formatString: 0
+		lineageTag: 5521f7c5-4fd2-4ef0-b112-cb42a0d9f8f8
+		summarizeBy: sum
+		sourceColumn: Fridays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Saturdays
+		dataType: int64
+		formatString: 0
+		lineageTag: 1be8d9b7-260c-4896-995e-7aa73ffb841e
+		summarizeBy: sum
+		sourceColumn: Saturdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sundays
+		dataType: int64
+		formatString: 0
+		lineageTag: 0846cdf2-2486-430e-aadf-b71389f58704
+		summarizeBy: sum
+		sourceColumn: Sundays
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumHolidays
+		dataType: int64
+		formatString: 0
+		lineageTag: fa3316b7-ae1e-4216-8914-e9e635a5035a
+		summarizeBy: sum
+		sourceColumn: NumHolidays
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		lineageTag: 1b7a8696-a02e-46f3-9f3a-6223d3e56905
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayType
+		dataType: string
+		lineageTag: adef5601-929c-462e-96a4-62bb2818ed69
+		summarizeBy: none
+		sourceColumn: HolidayType
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_National
+		dataType: string
+		lineageTag: 07265e47-dcaf-49f8-b83e-adcf7ca7f538
+		summarizeBy: none
+		sourceColumn: hol_National
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Minor
+		dataType: string
+		lineageTag: fdb359ba-ef67-4764-8fb2-ccba08062c74
+		summarizeBy: none
+		sourceColumn: hol_Minor
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Christian
+		dataType: string
+		lineageTag: 9721b47b-3588-4a52-888f-da39f4597a68
+		summarizeBy: none
+		sourceColumn: hol_Christian
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Jewish
+		dataType: string
+		lineageTag: 47621272-5716-43ff-9f83-db1a96b366e6
+		summarizeBy: none
+		sourceColumn: hol_Jewish
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Muslim
+		dataType: string
+		lineageTag: 09554c15-cbc3-4389-b3cf-86862af0675a
+		summarizeBy: none
+		sourceColumn: hol_Muslim
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Chinese
+		dataType: string
+		lineageTag: cd22338c-48c0-42f8-bfe3-4be9f339ce9c
+		summarizeBy: none
+		sourceColumn: hol_Chinese
+
+		annotation SummarizationSetBy = Automatic
+
+	column hol_Other
+		dataType: string
+		lineageTag: 403df2d0-604c-41fe-b806-085de77866fb
+		summarizeBy: none
+		sourceColumn: hol_Other
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Calendar = Source{[Schema="dbo",Item="Calendar"]}[Data]
+				in
+				    dbo_Calendar
+
+	annotation PBI_ResultType = Table
+

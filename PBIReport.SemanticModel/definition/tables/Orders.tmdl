@@ -1,0 +1,118 @@
+table Orders
+	lineageTag: 1200a4bc-8835-4a3a-bbba-22ad756a485a
+
+	column OrderId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c394b9a-3906-41de-a19c-acc1ae963c30
+		summarizeBy: none
+		sourceColumn: OrderId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: d06f62f5-2919-47d1-b48a-9a74c9dd18af
+		summarizeBy: count
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignId
+		dataType: int64
+		formatString: 0
+		lineageTag: 2954d2d0-77b9-4f55-8308-b8cac916e1da
+		summarizeBy: none
+		sourceColumn: CampaignId
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a5ceb89-f4b4-4147-a9e0-451c93e807a4
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 6230fb81-99c2-4f92-bc7f-2a1108a238af
+			defaultHierarchy: LocalDateTable_b26494ad-9c76-4e9f-9d5d-460c4b7dcb1d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column City
+		dataType: string
+		lineageTag: 14c1e0fd-f652-4d27-8e51-49c7446cd914
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: ad973b55-7eb4-49b7-a1f7-4c7b38e09f52
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: bad2bd00-9444-40b5-bfb0-285a86c53919
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentType
+		dataType: string
+		lineageTag: 8e2d7223-9579-48ab-a487-7160cbd4c7ca
+		summarizeBy: none
+		sourceColumn: PaymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalPrice
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 42fb289c-f1a0-4ba1-95ad-6202fa76d806
+		summarizeBy: sum
+		sourceColumn: TotalPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumOrderLines
+		dataType: int64
+		formatString: 0
+		lineageTag: 60076b55-e0b0-4165-b34e-2cf6b3f16640
+		summarizeBy: sum
+		sourceColumn: NumOrderLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: dfd619f1-3cc1-444a-886e-f532c2803578
+		summarizeBy: sum
+		sourceColumn: NumUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Orders = Source{[Schema="dbo",Item="Orders"]}[Data]
+				in
+				    dbo_Orders
+
+	annotation PBI_ResultType = Table
+

@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+# Offline extracts are large (Subscribers 316 MB, ZipCensus 111 MB); regenerate with _Data/run_extract.cmd
+_Data/raw/*.tsv
+# Power BI Desktop local/cache files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Phase backups are kept locally
+_backup/
+node_modules/

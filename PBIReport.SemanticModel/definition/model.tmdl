@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Calendar","Campaigns","Customers","OrderLines","Orders","Products","Subscribers","ZipCensus"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendar
+ref table DateTableTemplate_aac15923-e9c4-4304-8f9d-c1ea6c1fb320
+ref table LocalDateTable_63a361d3-b3c3-4aaa-8909-2d3841856d73
+ref table Campaigns
+ref table Customers
+ref table OrderLines
+ref table LocalDateTable_cecf17dc-dbe9-4703-8b6d-ba0be981dc84
+ref table LocalDateTable_2953f48b-bbf3-4255-b282-c0374a595436
+ref table Orders
+ref table LocalDateTable_b26494ad-9c76-4e9f-9d5d-460c4b7dcb1d
+ref table Products
+ref table Subscribers
+ref table LocalDateTable_44d392ff-0fe5-412d-b644-b311953a0f7a
+ref table LocalDateTable_22223d3d-03da-45ab-8fd2-5e8f5c9b7d84
+ref table ZipCensus
+
+ref cultureInfo en-US
+

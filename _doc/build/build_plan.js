@@ -1,0 +1,473 @@
+// Generates the living Solution Plan (.docx) for the Data Mining Models solution.
+// Run: node build_plan.js   (from _doc\build)  ->  ..\Solution_Plan_Data_Mining_Models.docx
+const fs = require("fs");
+const path = require("path");
+const {
+  Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType,
+  AlignmentType, HeadingLevel, LevelFormat, BorderStyle, PageBreak, Header, Footer, PageNumber,
+  TableOfContents, PageOrientation, VerticalAlign,
+} = require("docx");
+
+// ---------- Brand palette (corporate red theme, no brand names) ----------
+const RED = "E60000", DARK = "4A4D4E", INK = "25282B", TEAL = "007C92", LIGHT = "F4F4F4", MID = "BEBEBE", WHITE = "FFFFFF";
+const FONT = "Arial";
+const VERSION = "0.2", ISSUED = "14 November 2026", STATUS = "Open questions resolved — awaiting plan approval";
+
+// ---------- helpers ----------
+const C = [];
+const W = 9360; // content width (DXA) for A4/Letter with 1" margins approx (Letter 12240-2*1440)
+const runs = (t, o = {}) => {
+  // supports **bold** inline markup
+  const parts = String(t).split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  return parts.map(p => p.startsWith("**") ? new TextRun({ text: p.slice(2, -2), bold: true, font: FONT, ...o })
+                                           : new TextRun({ text: p, font: FONT, ...o }));
+};
+const P = (t, o = {}) => new Paragraph({ children: runs(t, o.run || {}), spacing: { after: 120, line: 276 }, ...o.para });
+const H1 = t => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: t, font: FONT })], pageBreakBefore: true });
+const H2 = t => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: t, font: FONT })] });
+const H3 = t => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun({ text: t, font: FONT })] });
+const B = (t, lvl = 0) => C.push(new Paragraph({ numbering: { reference: "bul", level: lvl }, children: runs(t), spacing: { after: 60 } }));
+const N = (t, ref = "num") => C.push(new Paragraph({ numbering: { reference: ref, level: 0 }, children: runs(t), spacing: { after: 60 } }));
+const spacer = () => new Paragraph({ children: [], spacing: { after: 60 } });
+
+const border = { style: BorderStyle.SINGLE, size: 4, color: MID };
+const borders = { top: border, bottom: border, left: border, right: border };
+function table(headers, rows, widths, opts = {}) {
+  const total = widths.reduce((a, b) => a + b, 0);
+  const hdr = new TableRow({
+    tableHeader: true,
+    children: headers.map((h, i) => new TableCell({
+      borders, width: { size: widths[i], type: WidthType.DXA },
+      shading: { fill: opts.headFill || RED, type: ShadingType.CLEAR, color: "auto" },
+      margins: { top: 60, bottom: 60, left: 90, right: 90 }, verticalAlign: VerticalAlign.CENTER,
+      children: [new Paragraph({ children: [new TextRun({ text: h, bold: true, color: WHITE, font: FONT, size: 18 })] })],
+    })),
+  });
+  const body = rows.map((r, ri) => new TableRow({
+    cantSplit: true,
+    children: r.map((c, i) => {
+      let fill = ri % 2 ? LIGHT : WHITE;
+      let color;
+      const s = String(c);
+      if (opts.flag && i === opts.flag.col) {
+        if (/^High|^Must/.test(s)) { fill = "FDE5E5"; }
+        if (/^Medium|^Should/.test(s)) { fill = "E5F2F4"; }
+      }
+      return new TableCell({
+        borders, width: { size: widths[i], type: WidthType.DXA },
+        shading: { fill, type: ShadingType.CLEAR, color: "auto" },
+        margins: { top: 50, bottom: 50, left: 90, right: 90 },
+        children: s.split("\n").map(line => new Paragraph({ children: runs(line, { size: 17, color }) })),
+      });
+    }),
+  }));
+  return new Table({ width: { size: total, type: WidthType.DXA }, columnWidths: widths, rows: [hdr, ...body] });
+}
+const caption = t => new Paragraph({ children: [new TextRun({ text: t, italics: true, size: 16, color: DARK, font: FONT })], spacing: { before: 60, after: 200 } });
+function callout(title, lines, fill = "FDE5E5", bar = RED) {
+  return new Table({
+    width: { size: W, type: WidthType.DXA }, columnWidths: [W],
+    rows: [new TableRow({ children: [new TableCell({
+      width: { size: W, type: WidthType.DXA },
+      borders: { top: { style: BorderStyle.NONE, size: 0, color: "auto" }, bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
+                 right: { style: BorderStyle.NONE, size: 0, color: "auto" }, left: { style: BorderStyle.SINGLE, size: 36, color: bar } },
+      shading: { fill, type: ShadingType.CLEAR, color: "auto" },
+      margins: { top: 120, bottom: 120, left: 200, right: 160 },
+      children: [new Paragraph({ children: [new TextRun({ text: title, bold: true, color: bar, font: FONT })], spacing: { after: 80 } }),
+                 ...lines.map(l => new Paragraph({ children: runs(l, { size: 19 }), spacing: { after: 60 } }))],
+    })] })],
+  });
+}
+
+// =====================================================================
+// CONTENT
+// =====================================================================
+
+// ---------- Title page ----------
+C.push(new Paragraph({ children: [], spacing: { before: 1800 } }));
+C.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 48, color: RED, space: 8 } }, children: [] }));
+C.push(new Paragraph({ spacing: { before: 400, after: 200 }, children: [new TextRun({ text: "Finding Patterns in Large Datasets", font: FONT, size: 56, bold: true, color: INK })] }));
+C.push(new Paragraph({ spacing: { after: 400 }, children: [new TextRun({ text: "Data Mining Models Solution — Review and Implementation Plan", font: FONT, size: 32, color: RED })] }));
+C.push(P("Look-alike markets  ·  Profiling and lookup models  ·  Order-value prediction  ·  Churn-risk scoring  ·  Naive Bayes evidence models  ·  Targeting decisions", { run: { color: DARK, size: 22 } }));
+C.push(new Paragraph({ children: [], spacing: { before: 1400 } }));
+C.push(table(["Item", "Detail"], [
+  ["Document type", "Living plan — single source of truth for scope, decisions, open questions and the phase delivery log"],
+  ["Version / date", `v${VERSION} — ${ISSUED}`],
+  ["Status", STATUS],
+  ["Covers", "Steps 1–2 (review, audit, profiling, techniques catalogue, roadmap). Updated at the end of every phase."],
+  ["Decision sought", "Approval of scope, hypotheses, techniques catalogue and roadmap; answers to the open questions in Section 8"],
+], [2400, 6960]));
+
+// ---------- Document control ----------
+C.push(new Paragraph({ children: [new PageBreak()] }));
+C.push(new Paragraph({ children: [new TextRun({ text: "Contents", font: FONT, size: 32, bold: true, color: RED })], spacing: { after: 200 } }));
+C.push(new TableOfContents("Contents", { hyperlink: true, headingStyleRange: "1-2" }));
+C.push(P("Right-click the table and choose Update Field (or press F9) in Word to refresh page numbers.", { run: { italics: true, size: 16, color: DARK } }));
+
+C.push(H1("Plan at a Glance"));
+C.push(callout("Decision this solution supports", [
+  "Where should the business invest acquisition and retention effort, and how far can simple, explainable data-mining models be trusted to rank markets, products, orders and customers before committing budget?",
+  "Every finding ends in an action: a list of look-alike markets to prospect, a product-to-market assignment, an order-value tier, a first-year churn-risk score with a contact cut-off, and a model choice backed by out-of-time evidence.",
+]));
+C.push(spacer());
+C.push(table(["Dimension", "Plan"], [
+  ["Business lines in the data", "(1) A multi-channel retail business: 192,983 orders, 286,017 order lines, £13.71M revenue, Oct-2009 to 20-Sep-2016. (2) A subscription (mobile) business: 5,068,035 subscribers, three markets, four channels, three rate plans, starts to Dec-2006."],
+  ["Method family", "Data mining models in the reference chapter: look-alike / nearest-neighbour, profiling lookup models, numeric lookup models, binary-response lookup models, Naive Bayes; evaluated with confusion matrices, average-value charts, cumulative gains, ROC and AUC."],
+  ["Pillars", "P1 Market Look-Alike · P2 Product Profiling · P3 Order-Value Prediction · P4 Churn-Risk Scoring · P5 Bayesian Evidence · P6 Model Robustness & Benchmarking · P7 Targeting Decision"],
+  ["Deliverables", "Governed semantic model with _Measures; DAX validation in Python (100% pass at 1e-9); numbered Python notebooks; Python outputs integrated into Power BI; board-level report (corporate-red theme); master documentation and a decision-science walkthrough (.docx + .pdf)."],
+  ["Constraints", "Strict phase gates with approval. Both the Power BI model and Python read only the offline extracts in _Data\\raw (no database connection). Backups before every model or report change. No brand names, logos or meta-references."],
+  ["Status", "Phase 0 (review and plan) complete. All 12 open questions answered on 14-Nov-2026 (Section 8). Awaiting formal approval to start Phase 1."],
+], [2400, 6960]));
+
+// ======================= 1 SOLUTION OVERVIEW ==========================
+C.push(H1("1. Solution Overview"));
+C.push(H2("1.1 Introduction"));
+C.push(P("Large transactional datasets hide patterns that are commercially useful but invisible in standard reporting: which markets resemble the best existing markets, which product family a neighbourhood prefers, which orders will be large, and which new subscribers will leave in their first year. This solution builds a set of transparent data-mining models for these questions, proves that they work on data they were not built on, and puts the results into a Power BI report that senior management can slice and act on."));
+C.push(P("The analytic approach follows the data-mining-models reference material supplied with the project (27 SQL code patterns). Each pattern is re-implemented on this project's own data, extended with modern statistical rigour in Python (confidence intervals, calibration, benchmarks against machine-learning models), and translated into decision measures in Power BI."));
+C.push(H2("1.2 Business problem"));
+B("**Acquisition spend is not targeted.** Retail orders come from 15,579 zip codes, but household penetration varies widely and there is no method to find untapped markets that look like the best ones.");
+B("**Merchandising is not localised.** Seven product groups sell very differently by geography (ARTWORK is 67% of revenue but BOOK is 40% of order lines); there is no tested rule for which group to promote where.");
+B("**Order value is drifting.** Average order value rose from £34 (2009) to £113 (2016 YTD). Models calibrated on history under-predict; the business needs to know whether models still rank orders correctly.");
+B("**First-year churn is expensive.** About 28% of 2004 subscriber starts stopped within 365 days. Retention budgets need a risk score and a defensible cut-off: whom to contact, at what cost, for what saved value.");
+B("**Model trust.** Leaders need evidence that simple, explainable models are good enough — or where a more complex model is worth its cost.");
+C.push(H2("1.3 Goal and objectives"));
+C.push(P("**Goal:** a validated, explainable pattern-finding toolkit in Power BI and Python that ranks markets, products, orders and subscribers and converts the ranking into investment and retention decisions."));
+N("Quantify household penetration by zip code and identify look-alike markets for the best zips using standardised nearest-neighbour models (P1).");
+N("Build and test out-of-time profiling models that assign a dominant product group to each zip (multi-class and BOOK vs not-BOOK) (P2).");
+N("Build numeric lookup models for order value, diagnose non-stationarity, and evaluate ranking with average-value (decile) charts (P3).");
+N("Build first-year stop-risk models (lookup, multi-dimension, Naive Bayes), evaluated with gains, lift, ROC and AUC on a 2004-train / 2005-test design (P4–P5).");
+N("Diagnose model robustness: lookup-cell sparsity, calibration, and benchmarks against logistic regression and tree-based models (P6).");
+N("Convert scores into decisions: contact budget, break-even risk, value at stake and a ranked target list (P7).");
+N("Prove every DAX measure equals an independent Python computation and document the solution end to end.");
+C.push(H2("1.4 Hypotheses"));
+C.push(P("Each hypothesis has a decision rule written before analysis. Outcomes will be recorded as Supported, Partly supported or Rejected. Thresholds were approved as written on 14-Nov-2026 (OQ-07)."));
+const HYP = [
+  ["H1", "P1", "Zip household penetration rises with affluence and education.", "Spearman ρ between penetration and median household income, and college share, in zips with ≥1,000 households. Supported if both ρ ≥ 0.30 (95% bootstrap CI excludes 0)."],
+  ["H2", "P1", "Z-score nearest-neighbour (k=5) estimates penetration better than raw-distance neighbours and the global mean.", "Leave-one-out MAE. Supported if z-score kNN MAE is ≥10% below both baselines; Partly if below one."],
+  ["H3", "P2", "The pre-2016 dominant product group of a zip predicts its 2016 dominant group better than always predicting the commonest group.", "Out-of-time accuracy and Cohen's κ. Supported if accuracy exceeds the majority baseline by ≥5 pts and κ ≥ 0.10."],
+  ["H4", "P2", "Collapsing to BOOK vs not-BOOK gives a more useful classifier than seven classes.", "Balanced accuracy and κ, binary vs multi-class. Supported if binary balanced accuracy is higher by ≥5 pts."],
+  ["H5", "P3", "Average order value is non-stationary (trending upward).", "Mann-Kendall trend test on annual and monthly AOV plus 2016/2015 ratio. Supported if p < 0.05 and ratio ≥ 1.10."],
+  ["H6", "P3", "A behavioural lookup (Channel × PaymentType × Gender) ranks 2016 orders better than geographic lookups (State, Zip, Month × Zip).", "Spearman ρ between predicted and actual decile means, and top/bottom-decile ratio. Supported if best on both."],
+  ["H7", "P4", "MonthlyFee is the strongest single-variable predictor of first-year stops.", "Out-of-time AUC (2005 starts) with DeLong 95% CI. Supported if highest AUC and CI separated from the next; Partly if highest but CIs overlap."],
+  ["H8", "P4", "A three-dimension lookup (Market × Channel × RatePlan) beats the best single dimension.", "AUC gain ≥ 0.02 with a minimum-cell rule (n ≥ 500, else fallback). Rejected if gain < 0.01."],
+  ["H9", "P5", "Naive Bayes over four attributes ranks as well as the multi-dimension lookup with far fewer parameters, despite violated independence.", "AUC difference ≤ 0.01 (non-inferior) and independence stress test (predicted vs actual cell rates); calibration ECE reported."],
+  ["H10", "P6", "Simple explainable models are within practical distance of machine-learning benchmarks.", "AUC gap between best explainable model and gradient boosting ≤ 0.03 on the same out-of-time set."],
+  ["H11", "P7", "Targeting the top-risk 20% of new subscribers captures at least 1.5× their share of first-year stoppers and pays back.", "Lift at 20% ≥ 1.5 and positive net value at the approved offer cost and save rate (What-if)."],
+];
+C.push(table(["ID", "Pillar", "Hypothesis", "Test and decision rule"], HYP, [600, 700, 3500, 4560]));
+C.push(caption("Table 1 — Hypotheses register (decision rules fixed before analysis)"));
+
+// ======================= 2 REVIEW ==========================
+C.push(H1("2. Review"));
+C.push(H2("2.1 Existing Power BI project audit"));
+C.push(P("The open Power BI Desktop project (PBIReport.pbip) was connected live through the modelling service and its TMDL/PBIR files were read on disk. Live row counts were reconciled to the offline extracts."));
+C.push(table(["Table", "Rows (live)", "Cols", "Role / observation", "Proposed action"], [
+  ["Orders", "192,983", "11", "Order header: date, customer, campaign, zip, payment type, total", "Keep — core fact (P1, P3)"],
+  ["OrderLines", "286,017", "8", "Line items with product, ship/bill dates, price", "Keep — fact (P2)"],
+  ["Products", "4,040", "6", "Product group (8 groups + '#N/A'), full price", "Keep — dimension"],
+  ["Customers", "189,559", "4", "Customer, household, gender (16,204 blank)", "Keep — drop FirstName (PII, unused)"],
+  ["Campaigns", "239", "5", "Channel (13 values), discount, free-shipping flag", "Keep — dimension"],
+  ["Subscribers", "5,068,035", "10", "Start/stop dates, stop type, tenure, market, channel, rate plan, fee", "Keep — core fact (P4–P7)"],
+  ["ZipCensus", "32,989", "666", "Census demographics by zcta5", "Keep ~20 needed columns; remove the rest"],
+  ["Calendar", "36,890", "27", "Date table 1950–2050, holidays; not related to anything", "Keep, relate and mark as date table"],
+  ["ZipCounty (new)", "42,092", "12", "Zip to county, county population and land area (offline only today)", "Add (decision OQ-06); relate to Orders by zip"],
+  ["LocalDateTable × 6 + template", "—", "8 each", "Auto date/time tables (hidden)", "Remove; turn off auto date/time"],
+], [1500, 1000, 600, 3560, 2700]));
+C.push(caption("Table 2 — Semantic model inventory"));
+B("**Measures:** none (0). All KPIs must be built — there is nothing to retire.");
+B("**Relationships (9):** 6 auto-date links and 3 auto-detected (Orders→Campaigns, OrderLines→Orders, OrderLines→Products). Missing: Orders→Customers, Orders→ZipCensus (ZipCode↔zcta5), Calendar to any date.");
+B("**Sources:** every partition reads SQL Server (localhost, SQLBook). Decision OQ-03: repoint every partition to the offline TSV extracts through one folder parameter, so neither the model nor Python needs the database.");
+B("**Report:** one blank page (\"Page 1\", 1920×1080) on the default base theme. It will be replaced by the generated report pages.");
+B("**Not in the model:** ZipCounty (42,092 rows; to be added, OQ-06) and telecom_churn_model.csv (7,043 customers; excluded from the solution, OQ-02).");
+C.push(H2("2.2 Offline data profile"));
+C.push(table(["Check", "Result", "Implication"], [
+  ["Row counts raw vs model", "All 9 extracts match the live model exactly (e.g. Subscribers 5,068,035).", "Offline data is a faithful copy; Python can reconcile to DAX."],
+  ["_manifest.csv", "Lists only Calendar and Subscribers; extract script comment refers to an earlier solution.", "Regenerate manifest (rows, bytes, SHA-256) for all 9 files in Phase 1."],
+  ["Order period", "4-Oct-2009 to 20-Sep-2016; 2016 is a partial year (15,497 orders).", "Year-on-year comparisons must use like-for-like periods or annualise."],
+  ["Orders per customer", "Every real customer has exactly one order; 3,424 orders carry CustomerId 0 (anonymous).", "Repeat-purchase/CLV models are not viable; household and zip are the units of analysis."],
+  ["Revenue mix", "ARTWORK 67% of revenue (56k lines); BOOK 40% of lines; FREEBIE 28,073 zero-value lines; 9 '#N/A' lines; 9,128 zero-value orders.", "Exclude FREEBIE/#N/A from profiling (as the reference does); flag zero-value orders."],
+  ["Zip coverage", "15,579 order zips; 3,772 not found in census; 16,803 census zips have ≥1,000 households.", "Look-alike models run on matched zips with ≥1,000 households."],
+  ["Average order value", "£34 (2009) → £52 → £51 → £68 → £75 → £71 → £86 (2015) → £113 (2016 YTD).", "Strong non-stationarity — central to P3 (H5)."],
+  ["Subscriber stops", "Stop types: V 1,871,111; I 790,457; M 15,508; active 2,390,959.", "First-year stop = Tenure < 365 and StopType present (reference rule)."],
+  ["Stop observation window", "No first-year stops recorded for starts before 2003; 2003 rate 19.1%, 2004 28.0%, 2005 26.6%, 2006 20.2% (censored).", "Stops are only observed from 2004 on (left truncation). Use 2004 train / 2005 test as in the reference; exclude 2006 starts from the target."],
+  ["Subscriber anomalies", "Earliest start 1958; maximum tenure 53,002 days; 1 negative tenure; MonthlyFee 0–360 (32 values in 2004).", "Rule-based exclusions documented in notebook 01; fee banding for lookups."],
+  ["Supplementary churn file", "7,043 customers, 26.5% churn; contract, tenure, services, payment method.", "Excluded from the solution (decision OQ-02)."],
+], [2000, 4000, 3360]));
+C.push(caption("Table 3 — Data profile and implications"));
+C.push(H2("2.3 Reference material review"));
+C.push(P("The reference folder holds one chapter-level resource in four formats (markdown commentary, notebook, workbook and web capture) covering 27 SQL code patterns on data mining models. Each pattern states a research question, the author's intent and the analytical techniques it enables. The patterns form five families, which become the pillars of this solution."));
+C.push(table(["Patterns", "Family", "What the reference does", "How it applies here"], [
+  ["CP1–CP4", "Look-alike models", "Household penetration by zip; tertiles; raw then z-score Euclidean distance to the best zip; 5-nearest-neighbour penetration estimate.", "Run on Orders + Customers + ZipCensus; parameterise the target zip; add leave-one-out validation and over/under-penetration flags."],
+  ["CP5–CP7", "Profiling lookup models", "Most popular product group overall and by zip; pre-2016 lookup scored on 2016; confusion matrix; BOOK vs not-BOOK.", "Same rules (exclude FREEBIE); add precision/recall, κ and stability; feed a zip-level product recommendation."],
+  ["CP8–CP12", "Numeric lookup models", "Prior-year average; one- and two-dimension lookups for order size; YoY drift; decile average-value charts.", "2015 → 2016 YTD with like-for-like months; quantify drift; compare lookup keys by ranking power."],
+  ["CP13–CP22", "Binary-response lookup models", "First-year stop rate; lookups by Channel, Market, RatePlan, MonthlyFee, start month; gains; ROC; AUC; 3-D lookup; cell-size sparsity.", "Full reproduction on 1.11M 2004 and 1.29M 2005 starts; add DeLong CIs, minimum-cell fallback and calibration."],
+  ["CP23–CP27", "Naive Bayes", "Stop odds and likelihoods by market; odds × likelihood reconstruction; two-attribute Naive Bayes; scoring with missing evidence; gains.", "Implement with missing evidence defaulting to 1 (as the text intends, not 0 as in the source script); compare with lookup and ML models."],
+], [1000, 1500, 3400, 3460]));
+C.push(caption("Table 4 — Reference patterns mapped to this project"));
+C.push(H3("Corrections carried from the reference commentary"));
+B("Only one ORDER BY per query (CP1); deterministic tie-breakers on NTILE/ROW_NUMBER (CP2, CP5).");
+B("Exclude the target zip from its own neighbourhood (CP4); STDEV is the sample standard deviation.");
+B("Shorthand names (subs, campaign, customer_id …) map to Subscribers, Campaigns, SubscriberId (CP11, CP15, CP22).");
+B("Missing Naive Bayes evidence must default to 1, not 0, so an unseen category does not zero the score (CP26–27).");
+B("Use NTILE(100) for percentiles to avoid a zero bucket (CP15).");
+C.push(H2("2.4 Practical relevance"));
+C.push(P("Lookup and Naive Bayes models remain widely used in marketing and retention because they are fast, auditable and easy to explain to the people who act on them. Their known weaknesses — sparse cells, violated independence, drift over time — are exactly what the robustness pillar measures. The value of this solution is less in any single model than in the discipline around it: out-of-time testing, ranking metrics that match how campaigns are run (top-decile capture), and a cost-based cut-off that turns a score into a budget decision."));
+
+// ======================= 3 METHODOLOGY ==========================
+C.push(H1("3. Methodology"));
+C.push(H2("3.1 Pillars"));
+C.push(table(["Pillar", "Business question", "Unit of analysis", "Data"], [
+  ["P1 Market Look-Alike", "Which untapped markets look like our best markets?", "Zip code (≥1,000 households)", "Orders, Customers, ZipCensus"],
+  ["P2 Product Profiling", "Which product group should we promote in each market?", "Zip code × product group", "Orders, OrderLines, Products"],
+  ["P3 Order-Value Prediction", "Which orders and segments will be high value, and is value drifting?", "Order", "Orders, Campaigns, Customers"],
+  ["P4 Churn-Risk Scoring", "Which new subscribers will stop within a year?", "Subscriber start", "Subscribers"],
+  ["P5 Bayesian Evidence", "How much does each attribute change stop risk, and can evidence be combined cheaply?", "Subscriber start / segment", "Subscribers"],
+  ["P6 Robustness & Benchmarking", "Can we trust the simple models; where would a complex model pay off?", "Model × segment", "All model outputs"],
+  ["P7 Targeting Decision", "Whom do we contact, at what cut-off, for what return?", "Risk percentile", "Scores + What-if economics"],
+], [2200, 3300, 1900, 1960]));
+C.push(caption("Table 5 — Analytical pillars"));
+C.push(H2("3.2 Analytics techniques catalogue"));
+C.push(P("Tool: **Python** = computed in a notebook; **Power BI** = DAX-native; **Both** = computed in DAX and independently in Python, or computed in Python and surfaced in Power BI. Priority: High = core to a hypothesis or report page; Medium = strengthens evidence; Low = optional."));
+const T = [
+  ["T01", "P1", "Household penetration by zip", "Rank markets by share of households that ordered (CP1)", "Orders, Customers, ZipCensus", "Both", "High"],
+  ["T02", "P1", "Penetration tertiles and bubble chart", "Separate strong, middle and weak markets visually (CP2)", "T01 + income, education", "Power BI", "High"],
+  ["T03", "P1", "Raw-distance look-alike", "Show scale dominance of income in raw Euclidean distance (CP3)", "T01", "Python", "Medium"],
+  ["T04", "P1", "Z-score look-alike and k-NN estimate", "Find the closest markets to a target zip; estimate penetration from 5 neighbours (CP4)", "T01 standardised", "Both", "High"],
+  ["T05", "P1", "Over/under-penetration anomalies", "Observed vs neighbour-implied penetration → prospect list", "T04", "Python → Power BI", "High"],
+  ["T06", "P1", "Market clustering (k-means on census profile)", "Segment markets for planning beyond one target zip (extension)", "ZipCensus subset", "Python", "Medium"],
+  ["T07", "P2", "Dominant product group by zip", "Profiling lookup; category concentration (CP5)", "Orders, OrderLines, Products", "Both", "High"],
+  ["T08", "P2", "Out-of-time profiling classifier", "Pre-2016 lookup scored on 2016; confusion matrix, accuracy, κ (CP6)", "T07 by period", "Both", "High"],
+  ["T09", "P2", "Binary BOOK vs not-BOOK classifier", "Simpler, actionable target (CP7)", "T08", "Both", "Medium"],
+  ["T10", "P3", "Baseline and one-dimension order-value lookup", "Prior-year average with default fallback (CP8)", "Orders", "Both", "High"],
+  ["T11", "P3", "Lookup dimension screening", "State, Zip, Channel, Month, PaymentType compared (CP9)", "Orders, Campaigns", "Python", "High"],
+  ["T12", "P3", "Non-stationarity diagnosis", "YoY AOV growth, Mann-Kendall trend, rolling mean (CP10)", "Orders", "Both", "High"],
+  ["T13", "P3", "Average-value (decile) chart", "Ranking quality vs calibration of numeric models (CP11)", "Scored 2016 orders", "Both", "High"],
+  ["T14", "P3", "Behavioural multi-dimension lookup", "Channel × PaymentType × Gender with fallback (CP12)", "Orders, Campaigns, Customers", "Python", "Medium"],
+  ["T15", "P4", "First-year stop rate and period stability", "Point estimate; 2004 vs 2005 comparison (CP13)", "Subscribers", "Both", "High"],
+  ["T16", "P4", "One-dimension stop lookups", "Channel, Market, RatePlan, MonthlyFee, start month (CP14)", "Subscribers", "Both", "High"],
+  ["T17", "P4", "Cumulative gains and lift", "Stoppers captured by percentile; in-sample vs out-of-time (CP15–17)", "Scored 2005 starts", "Both", "High"],
+  ["T18", "P4", "ROC and AUC with confidence intervals", "Model ranking; DeLong / bootstrap CIs (CP18–19)", "Scored 2005 starts", "Python → Power BI", "High"],
+  ["T19", "P4", "Three-dimension lookup with minimum-cell fallback", "Interaction-aware lookup (CP20)", "Subscribers", "Python", "High"],
+  ["T20", "P6", "Lookup-cell sparsity diagnostics", "Cumulative share of cells and subscribers by cell size (CP21)", "Subscribers 2004", "Both", "Medium"],
+  ["T21", "P6", "Pareto of largest cells", "Concentration risk in the lookup (CP22)", "T20", "Power BI", "Low"],
+  ["T22", "P5", "Odds and likelihood tables", "Stop probability, odds, likelihood ratio by segment (CP23–24)", "Subscribers 2004", "Both", "High"],
+  ["T23", "P5", "Two-attribute Naive Bayes with independence stress test", "Predicted vs actual cell rates; residual heat map (CP25)", "T22", "Python → Power BI", "High"],
+  ["T24", "P5", "Multi-attribute Naive Bayes scoring", "Four attributes; unseen categories default to 1; gains (CP26–27)", "Subscribers 2004/2005", "Python → Power BI", "High"],
+  ["T25", "P6", "Calibration and recalibration", "Reliability curves, Brier score, ECE; isotonic/Platt recalibration", "All stop scores", "Python", "Medium"],
+  ["T26", "P6", "Machine-learning benchmarks", "Logistic regression, decision tree, gradient boosting on the same split", "Subscribers (sampled for fitting)", "Python", "Medium"],
+  ["T27", "P7", "Targeting economics", "Contact %, offer cost, save rate, value at stake, break-even risk", "Scores + What-if parameters", "Both", "High"],
+  ["T28", "All", "Data quality and reconciliation", "Row counts, totals, exclusions, manifest checksums", "All extracts", "Both", "High"],
+];
+C.push(table(["ID", "Pillar", "Technique", "Purpose", "Data needed", "Tool", "Priority"], T, [520, 700, 1860, 2600, 1640, 1140, 900], { flag: { col: 6 } }));
+C.push(caption("Table 6 — Analytics techniques catalogue (T01–T28)"));
+C.push(H2("3.3 How each analysis is run"));
+C.push(table(["Standard", "Rule applied"], [
+  ["Out-of-time validation", "Models are built on one period and scored on a later one, as in the reference: orders before 2016 → 2016 (profiling); Jan–Sep 2015 → Jan–Sep 2016 like-for-like (order value; full-year 2015 shown for reference); 2004 starts → 2005 starts (stops)."],
+  ["Target definition", "First-year stop = Tenure < 365 days and StopType not blank. 2006 starts are excluded from the target (incomplete year)."],
+  ["Minimum cell size", "Lookup cells with fewer than 500 training rows fall back to the next coarser level, then the overall rate (approved, OQ-08)."],
+  ["Ranking metrics", "Cumulative gains, lift at 10/20/30%, ROC and AUC with DeLong 95% CI; average-value charts for numeric targets."],
+  ["Calibration", "Predicted vs actual by decile, Brier score, expected calibration error; overall predicted vs actual rate."],
+  ["Effect sizes", "Every test reports an effect size (ρ, κ, AUC difference, lift, Cramér's V). With millions of rows, significance alone never decides an outcome."],
+  ["Multiple testing", "Holm correction across follow-up comparisons within a hypothesis."],
+  ["Independent cross-checks", "Key statistics computed two ways (e.g. AUC from row-level ranks and from the ROC integral; Naive Bayes from odds × likelihood and from direct conditional rates)."],
+  ["Reproducibility", "Fixed random seed; shared library functions; notebooks run top to bottom in a fresh process."],
+], [2300, 7060]));
+C.push(caption("Table 7 — Analytical standards"));
+
+// ======================= 4 ANALYSIS & INSIGHTS ==========================
+C.push(H1("4. Analysis & Insights — Proposed Report"));
+C.push(H2("4.1 Page standard"));
+B("Canvas 1280 × 720. Red header band with page title and the business question the page answers.");
+B("Left page navigator; global slicers (period, market/channel or state) and a computed headline card that states the insight in a sentence.");
+B("KPI card row (3–5 cards) then 4–6 core visuals; method footer and data-as-of card.");
+B("Colour: red for alerts and the headline band only; teal for favourable; colour-blind-safe series palette; one value axis per chart.");
+B("Drill-through pages for Zip profile and Subscriber segment; glossary page last.");
+C.push(H2("4.2 Proposed pages and walkthroughs"));
+const PAGES = [
+  ["1 Executive Summary", "What patterns matter and what should we do?", "Headline sentence; KPIs: revenue, orders, AOV trend, first-year stop rate, best model AUC, value at stake; model leaderboard; top 5 actions", "All"],
+  ["2 Data & Quality", "Can we trust the data?", "Row-count reconciliation; exclusions waterfall; coverage of zips/census; stop observation window", "T28"],
+  ["3 Market Look-Alike", "Which untapped markets resemble our best?", "Penetration vs income bubble (tertile colour); target-zip selector; 10 nearest neighbours table; over/under-penetration map/list", "T01–T06"],
+  ["4 Product Profiling", "What should we promote where?", "Dominant group share; confusion-matrix heat map; precision/recall by group; binary vs multi-class comparison", "T07–T09"],
+  ["5 Order-Value Models", "Can we predict high-value orders when value is drifting?", "AOV by year with YoY %; dimension screening bar; decile average-value chart (predicted vs actual)", "T10–T14"],
+  ["6 Churn Lookup Models", "Who leaves in year one, and which attribute tells us?", "Stop rate by market/channel/plan/fee band; cumulative gains curves; ROC; AUC leaderboard with CIs", "T15–T19"],
+  ["7 Bayesian Evidence", "How does each attribute shift the odds?", "Odds and likelihood ratio bars; Naive Bayes predicted vs actual by cell; residual heat map", "T22–T24"],
+  ["8 Model Robustness", "Are the models stable and well calibrated?", "Cell-size cumulative distribution; Pareto of cells; calibration curves; benchmark vs ML", "T20–T21, T25–T26"],
+  ["9 Retention Targeting", "How many should we contact, and what is it worth?", "What-if: contact %, offer cost, save rate, subscriber value; lift and net value curve; break-even risk; target list", "T27"],
+  ["10 Zip Profile (drill-through)", "Everything about one market", "Census profile; penetration; neighbours; product mix; order value", "P1–P3"],
+  ["11 Segment Profile (drill-through)", "Everything about one subscriber segment", "Stop rate, odds, NB score, size, model agreement", "P4–P5"],
+  ["12 Glossary & Method", "How to read the report", "Definitions, decision rules, data caveats", "—"],
+];
+C.push(table(["Page", "Business question", "Layout / core visuals", "Techniques"], PAGES, [2000, 2400, 3660, 1300]));
+C.push(caption("Table 8 — Proposed report pages"));
+C.push(H3("Example walkthrough — Retention Targeting"));
+C.push(P("A retention manager sets the offer cost, the expected save rate and the value of a retained subscriber with What-if sliders. The page shows, for every contact depth from 5% to 50% of new starts, how many first-year stoppers the chosen model would reach, the cost of the programme and the net value. The headline card states the depth that maximises net value and the break-even risk; the table lists the segments to contact first. The decision informed: the size and target of the next retention campaign."));
+C.push(H3("Example walkthrough — Market Look-Alike"));
+C.push(P("A growth lead picks a high-performing zip. The page returns its nearest census look-alikes, their current penetration and the penetration their neighbours imply. Markets well below their implied level are flagged as prospects. The decision informed: where to place the next acquisition budget."));
+
+// ======================= 5 FINDINGS ==========================
+C.push(H1("5. Findings & Conclusion — Expected Outcomes"));
+C.push(P("Findings will be rewritten with verified results as each phase completes. The expected outcomes below are what the plan is designed to prove or disprove."));
+C.push(table(["Outcome", "Success test", "Decision it informs"], [
+  ["Ranked prospect list of under-penetrated look-alike markets", "H1–H2 supported; list reproducible from Power BI slicer", "Geographic acquisition budget"],
+  ["Zip-level product-group recommendation with known accuracy", "H3/H4 verdicts with κ and confusion matrix", "Localised merchandising and promotions"],
+  ["Evidence on order-value drift and best ranking dimensions", "H5–H6 verdicts; decile chart monotonic for chosen model", "Premium offer and pricing focus; when to recalibrate"],
+  ["Out-of-time stop-risk models with AUC leaderboard", "H7–H9 verdicts with CIs", "Which model to deploy for retention scoring"],
+  ["Benchmark of simple vs complex models", "H10 verdict", "Whether to invest in more complex modelling"],
+  ["Cost-based contact cut-off and value at stake", "H11 verdict; net value curve in Power BI", "Retention campaign size and budget"],
+  ["Every DAX measure validated in Python", "100% pass at 1e-9 tolerance", "Board can rely on the numbers"],
+], [3300, 3100, 2960]));
+C.push(caption("Table 9 — Expected outcomes and success tests"));
+C.push(H2("5.1 Strategic summary"));
+C.push(P("The solution gives leadership three things: a ranked list of where to grow, a ranked list of whom to keep, and evidence of how much to trust each ranking. It is deliberately explainable: every score can be traced to a lookup cell or an odds ratio a manager can read."));
+
+// ======================= 6 TECHNICAL SPEC ==========================
+C.push(H1("6. Technical Specification"));
+C.push(H2("6.1 Model changes (Phase 1, subject to approval)"));
+C.push(table(["Change", "Detail"], [
+  ["Remove", "6 LocalDateTable tables and the template; auto date/time off; ~646 unused ZipCensus columns; Customers[FirstName]; blank report page (all approved, OQ-05)."],
+  ["Data source", "Repoint all partitions from SQL Server to _Data\\raw\\*.tsv through a DataFolder parameter (UTF-8, tab-delimited, explicit culture typing). Add ZipCounty from the same folder (approved, OQ-03 and OQ-06)."],
+  ["Relationships", "Orders[CustomerId] → Customers[CustomerId] (many-to-one); Orders[ZipCode] → ZipCensus[zcta5] (many-to-one, via cleaned key); Orders[ZipCode] → ZipCounty[ZipCode] (many-to-one); Calendar[Date] → Orders[OrderDate] (active), → Subscribers[StartDate] (active), → Subscribers[StopDate] (inactive, USERELATIONSHIP)."],
+  ["Power Query columns", "Subscribers: StartYear, StartMonth, Is1YrStop, ModelSet (Train 2004 / Test 2005 / Other), FeeBand + FeeBandSort, TenureValid flag. Orders: OrderYear, OrderMonth, IsLikeForLike2016. Products: IsProfiled (excludes FREEBIE, #N/A). Sort keys created in Power Query, never DAX."],
+  ["Helper tables", "_Measures; Pillars (P1–P7 order); Model Selector (field parameter); Decile (1–10); Percentile (1–100); What-if: Contact %, Offer Cost, Save Rate, Subscriber Value; KPI Order."],
+  ["Python tables (Phase 4)", "Zip Analytics (1 row per zip: penetration, tertile, neighbours, implied penetration, flag, dominant group); Subscriber Segment Scores (1 row per Market × Channel × RatePlan × FeeBand × StartMonth: model scores); Model Results (long: result_set, item, series, value, sort orders); Hypothesis Results."],
+], [2000, 7360]));
+C.push(caption("Table 10 — Proposed model changes"));
+C.push(H2("6.2 Measures by display folder"));
+C.push(P("All measures live in _Measures, each with a description and format string, using DIVIDE for ratios and variables over repetition. Time intelligence is guarded with a last-data-date check so future dates return blank."));
+C.push(table(["Folder", "Measures (indicative)"], [
+  ["00 Base", "Orders; Order Lines; Revenue; Units; Customers; Households; Subscribers; Starts; Stops; Active Subscribers; Last Order Date; Last Start Date"],
+  ["01 Narrative", "Headline – Executive; Headline – Look-Alike; Headline – Profiling; Headline – Order Value; Headline – Churn; Headline – Targeting"],
+  ["02 Market Look-Alike", "Census Households; Household Penetration; Penetration Rank; Penetration Tertile; Median HH Income; College Share; Income Z; College Z; Look-Alike Distance (selected target); Neighbour Penetration; Penetration Gap"],
+  ["03 Product Profiling", "Profiled Lines; Group Line Share; Dominant Group; Dominant Group Share; Lookup Accuracy; Kappa; Precision; Recall; Binary Accuracy"],
+  ["04 Order Value", "AOV; AOV PY; AOV YoY %; AOV LfL 2016 vs 2015; Predicted AOV (lookup); Decile Actual; Decile Predicted; Prediction Bias"],
+  ["05 Churn Lookup", "First-Year Stops; First-Year Stop Rate; Stop Rate Train; Stop Rate Test; Predicted Stop Rate; Calibration Gap; Cumulative Stops %; Lift; AUC (selected model)"],
+  ["06 Bayesian Evidence", "Stop Odds; Overall Odds; Likelihood Ratio; NB Predicted Odds; NB Predicted Probability; NB Residual"],
+  ["07 Robustness", "Cells; Cells < Min; Share of Subscribers in Small Cells; Cumulative Cell Share; Calibration Error"],
+  ["08 Targeting", "Contacted; Stoppers Reached; Expected Saves; Programme Cost; Value Saved; Net Value; Break-even Risk; Optimal Depth"],
+  ["09 Statistics", "Spearman ρ; κ; AUC CI Low/High; Hypothesis Verdict (from Python)"],
+  ["10 Data Quality", "Raw vs Model Rows; Excluded Rows by Rule; Unmatched Zips; Anonymous Orders"],
+  ["11 Helpers", "Colour rules (alert/positive); selected-value labels; sort helpers"],
+], [2000, 7360]));
+C.push(caption("Table 11 — Measure catalogue by folder (final list confirmed in Phase 1)"));
+C.push(H2("6.3 Folder structure"));
+C.push(table(["Folder", "Contents"], [
+  ["_Data\\raw", "Offline TSV extracts (9 files) + regenerated _manifest.csv (rows, bytes, SHA-256). Single source for both Power BI and Python."],
+  ["_DaxValidation", "00_dax_validation.ipynb; pipeline.py; dax_engine.py; queries.dax; measures_catalog.json/.csv; reference\\ (DAX outputs + manifest); results\\ (scorecard, discrepancy log, coverage)"],
+  ["_PythonNotebook", "01_data_preparation; 02_method_crosschecks; 03_market_lookalike; 04_product_profiling; 05_order_value_models; 06_churn_lookup_models; 07_naive_bayes; 08_robustness_benchmarks; 09_targeting_economics; 10_powerbi_exports; dmlib\\ (config, io, prep, models, metrics, viz, report); _Data\\ (parquet layers); outputs\\; images\\; requirements.txt; README.md; run_notebooks.py"],
+  ["_staging", "build_report.py; assemble_report.py; validate_pbir.py; CorporateRed.json; generated pages"],
+  ["_backup", "Backups before each phase (semantic model and report definitions)"],
+  ["_doc", "This living plan; master documentation and decision-science walkthrough (.docx + .pdf); build\\ generators"],
+], [2000, 7360]));
+C.push(caption("Table 12 — Project folder structure"));
+C.push(H2("6.4 Notebook standard"));
+C.push(P("Every technique notebook follows: Introduction & Hypotheses (with decision rules) → Review → Methodology → Analysis → Conclusion (hypothesis register) → Recommendations, plus a Data caveats paragraph. Figures use a colour-blind-safe palette, one value axis, direct labels for up to four series, and are saved as images\\NN_<name>.png after an automated clipping/overlap check and a visual inspection."));
+
+// ======================= 7 ROADMAP ==========================
+C.push(H1("7. Roadmap, Standards and Risks"));
+C.push(H2("7.1 Phases"));
+C.push(P("Modelling, DAX, validation and Python notebooks are completed before the report is built, so every report visual binds to a trusted measure or Python output."));
+C.push(table(["Phase", "Scope", "Deliverables", "Done when"], [
+  ["0 Review & plan", "Audit, profile, catalogue, roadmap", "This living plan", "Plan approved; open questions answered"],
+  ["1 Model foundations", "Backup; removals; relationships; Power Query columns; helper tables; _Measures with folders", "Extended model, backup, measure catalogue", "Every measure returns expected values at all grains; TMDL on disk reflects changes"],
+  ["2 DAX validation", "Reference DAX outputs; Python pipeline; dax_engine.py; reconciliation", "_DaxValidation folder, scorecard", "100% of measures pass at 1e-9"],
+  ["3 Python analytics", "Notebooks 01–10, library, figures, exports", "_PythonNotebook folder", "All notebooks run clean top to bottom; verdicts match outputs"],
+  ["4 Integration", "Ingest Python outputs via a folder parameter; sort keys in Power Query; relationships; reconciliation", "New tables and measures", "DAX totals equal Python summaries; TMDL saved"],
+  ["5 Leadership report", "Theme, generated PBIR pages, schema validation, polish", "Report pages, CorporateRed.json, backup", "All pages load with zero visual errors; executive review passed"],
+  ["6 Documentation", "TMDL-derived dictionaries; master .docx/.pdf", "_doc master pack", "TOC updates cleanly; every object documented"],
+  ["7 Decision-science walkthrough & handover", "Screenshot-led business walkthrough; operations runbook", ".docx/.pdf walkthrough", "Approved by sponsor"],
+], [1500, 2900, 2300, 2660]));
+C.push(caption("Table 13 — Phase roadmap"));
+C.push(H2("7.2 Technical standards"));
+B("Back up `SemanticModel\\definition` and `Report\\definition` to `_backup\\<phase>_before_<yyyymmdd>` before any change.");
+B("Close Power BI Desktop before offline TMDL/PBIR edits; after live edits save (Ctrl+S) and verify TMDL on disk.");
+B("Sort-order columns in Power Query only; refresh only new tables when integrating Python outputs.");
+B("All PBIR JSON validated against the official schemas; every field reference checked against saved TMDL.");
+B("Python: fixed seed, shared library, UTF-8 CSV with ISO dates, manifests with row counts and SHA-256.");
+C.push(H2("7.3 Risk register"));
+C.push(table(["Risk", "Likelihood", "Impact", "Mitigation"], [
+  ["Subscribers (5.07M rows, 316 MB) is slow in pandas", "High", "Medium", "Typed parquet layer; columnar reads; DuckDB/Polars for aggregation; sample only for ML fitting"],
+  ["Stops observed only from 2004 (left truncation)", "High", "High", "Use 2004/2005 starts as in the reference; state caveat on every churn page"],
+  ["Order value drift biases numeric models", "High", "Medium", "Judge on ranking (deciles), report bias separately, like-for-like periods"],
+  ["Sparse lookup cells give unstable rates", "Medium", "High", "Minimum-cell fallback; sparsity diagnostics page"],
+  ["DAX vs Python mismatches from BLANK/rounding rules", "Medium", "Medium", "dax_engine.py replicates BLANK, Fixed Decimal and filter rules; tolerance 1e-9"],
+  ["Live model changes lost if Desktop closes unsaved", "Medium", "High", "Save immediately; verify TMDL; backups"],
+  ["Python packages missing (pandas not installed)", "High", "Low", "Create a virtual environment from requirements.txt in Phase 2"],
+  ["Large model (5.07M Subscribers rows imported from a 316 MB TSV)", "Medium", "Medium", "Import only needed columns; type in Power Query; integer keys; refresh only changed tables"],
+  ["Offline extracts drift from the source database", "Low", "Medium", "Re-run run_extract.cmd and compare manifest checksums before each refresh"],
+], [3200, 1100, 1000, 4060]));
+C.push(caption("Table 14 — Risk register"));
+C.push(H2("7.4 Delivery log"));
+C.push(table(["Date", "Phase", "Entry"], [
+  ["14-Nov-2026", "0", "Project reviewed; live model audited (15 tables, 0 measures, 9 relationships, 1 blank page); offline extracts reconciled to model row counts; 27 reference patterns reviewed; catalogue T01–T29, hypotheses H1–H11 and roadmap drafted. Awaiting sign-off."],
+  ["14-Nov-2026", "0", "v0.2: all 12 open questions answered (Table 15). Scope confirmed as data mining models; telco file and its benchmark technique removed; model to read offline TSVs; ZipCounty added; removals approved; thresholds, 500-row minimum cell, Jan–Sep like-for-like test, £20 / 20% economics and per-phase commits approved. Awaiting formal plan approval."],
+], [1500, 900, 6960]));
+
+// ======================= 8 OPEN QUESTIONS ==========================
+C.push(H1("8. Open Questions and Sign-Off"));
+C.push(P("All open questions were answered by the sponsor on 14-Nov-2026. Three answers differ from the recommended default (OQ-02, OQ-03, OQ-06); the plan reflects every decision."));
+C.push(table(["ID", "Question", "Recommended default", "Decision (14-Nov-2026)"], [
+  ["OQ-01", "The brief's Steps 1–2 refer to Survival Analysis; the project and reference material are about data mining models. Is the scope data mining models (this plan)?", "Yes — data mining models as in this plan; survival methods not in scope", "Agreed — data mining models only"],
+  ["OQ-02", "Include the supplementary telecom_churn_model.csv (7,043 customers) as a multi-variable churn benchmark?", "Include as a Low-priority benchmark notebook only (T28); not in the Power BI model", "Changed — exclude the file entirely"],
+  ["OQ-03", "Keep the Power BI model sourced from SQL Server, or repoint it to the offline TSV extracts?", "Keep SQL Server for the model (refresh path); Python uses offline extracts only", "Changed — repoint model to offline TSV extracts"],
+  ["OQ-04", "Keep all 5.07M Subscriber rows in the model, or import only needed columns / an aggregated segment table?", "Keep row level with only needed columns (enables DAX validation and drill-through)", "Agreed — row level, needed columns only"],
+  ["OQ-05", "Remove ~646 unused ZipCensus columns, auto date tables, Customers[FirstName] and the blank page?", "Yes, after backup", "Agreed — all removals approved"],
+  ["OQ-06", "Bring ZipCounty into the model?", "No — not needed by any technique", "Changed — add ZipCounty to the model"],
+  ["OQ-07", "Approve the hypothesis decision thresholds in Table 1?", "Approve as written", "Agreed — approved as written"],
+  ["OQ-08", "Minimum lookup cell size for fallback?", "500 training rows (reference suggestion)", "Agreed — 500 rows"],
+  ["OQ-09", "Order-value test period: 2016 YTD (to 20-Sep) vs 2015 same months?", "Like-for-like Jan–Sep 2015 → Jan–Sep 2016, plus full-year 2015 for reference", "Agreed — Jan–Sep like-for-like"],
+  ["OQ-10", "Default economics for targeting What-if (offer cost, save rate, subscriber value)?", "Offer £20; save rate 20%; value = 12 × MonthlyFee; all adjustable", "Agreed — £20 offer, 20% save, 12 × MonthlyFee"],
+  ["OQ-11", "Currency label: model formats show £; is £ correct for both business lines?", "Use £ throughout", "Agreed — £"],
+  ["OQ-12", "Commit project work to git after each approved phase?", "Yes — one commit per approved phase on a feature branch", "Agreed — commit per approved phase on a feature branch"],
+], [800, 3900, 2400, 2260]));
+C.push(caption("Table 15 — Open questions"));
+C.push(H2("8.1 Sign-off checklist"));
+C.push(table(["Item", "Approved (Y/N)", "Comment"], [
+  ["Scope and pillars (Section 3.1)", "", ""],
+  ["Hypotheses and decision rules (Table 1)", "", ""],
+  ["Techniques catalogue (Table 6)", "", ""],
+  ["Proposed model changes and removals (Table 10)", "", ""],
+  ["Report pages (Table 8)", "", ""],
+  ["Roadmap and standards (Section 7)", "", ""],
+  ["Open-question defaults (Table 15)", "", ""],
+], [4400, 1600, 3360]));
+
+// =====================================================================
+const doc = new Document({
+  creator: "Analytics Team", title: "Data Mining Models Solution — Living Plan", description: "Review and implementation plan",
+  styles: {
+    default: { document: { run: { font: FONT, size: 20, color: INK } } },
+    paragraphStyles: [
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { size: 34, bold: true, color: RED, font: FONT },
+        paragraph: { spacing: { before: 120, after: 200 }, outlineLevel: 0, keepNext: true,
+                     border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: RED, space: 4 } } } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { size: 26, bold: true, color: INK, font: FONT },
+        paragraph: { spacing: { before: 280, after: 120 }, outlineLevel: 1, keepNext: true } },
+      { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { size: 22, bold: true, color: TEAL, font: FONT },
+        paragraph: { spacing: { before: 200, after: 80 }, outlineLevel: 2, keepNext: true } },
+    ],
+  },
+  numbering: { config: [
+    { reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "■", alignment: AlignmentType.LEFT,
+      style: { run: { color: RED, size: 14 }, paragraph: { indent: { left: 540, hanging: 300 } } } }] },
+    { reference: "num", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
+      style: { paragraph: { indent: { left: 540, hanging: 340 } } } }] },
+  ] },
+  sections: [{
+    properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440 } } },
+    headers: { default: new Header({ children: [new Paragraph({
+      border: { bottom: { style: BorderStyle.SINGLE, size: 24, color: RED, space: 4 } },
+      children: [new TextRun({ text: "Data Mining Models Solution  |  Living Plan", font: FONT, size: 16, color: DARK }),
+                 new TextRun({ text: `\tv${VERSION} — ${STATUS}`, font: FONT, size: 16, color: RED })],
+      tabStops: [{ type: "right", position: 9360 }],
+    })] }) },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT,
+      children: [new TextRun({ text: "Page ", font: FONT, size: 16, color: DARK }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: DARK })] })] }) },
+    children: C,
+  }],
+});
+
+const out = path.join(__dirname, "..", "Solution_Plan_Data_Mining_Models.docx");
+Packer.toBuffer(doc).then(b => { fs.writeFileSync(out, b); console.log("Wrote", out, b.length, "bytes"); });

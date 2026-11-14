@@ -1,0 +1,56 @@
+table Campaigns
+	lineageTag: 9b371d61-24cd-477a-a1b9-7c05b539e1e0
+
+	column CampaignId
+		dataType: int64
+		formatString: 0
+		lineageTag: ffcfb3f2-5bdc-4f25-9995-7c986acf3ce4
+		summarizeBy: none
+		sourceColumn: CampaignId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignName
+		dataType: string
+		lineageTag: 529f1579-4976-4ab2-b06e-4513a6c0cd13
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: d95a5aa3-8ff3-42a4-b1d1-9517a011efe7
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: int64
+		formatString: 0
+		lineageTag: bf624b00-eec6-4190-a3bb-f8cc4a5782b1
+		summarizeBy: none
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreeShppingFlag
+		dataType: string
+		lineageTag: c1955a05-71fd-40b7-aa77-371888f23348
+		summarizeBy: none
+		sourceColumn: FreeShppingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campaigns = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Campaigns = Source{[Schema="dbo",Item="Campaigns"]}[Data]
+				in
+				    dbo_Campaigns
+
+	annotation PBI_ResultType = Table
+
