@@ -1,48 +1,27 @@
+/// Customers with household and gender (FirstName removed as unused personal data).
 table Customers
-	lineageTag: 341ee16e-9f1c-47cc-87ca-cb57b5ca7eba
+	lineageTag: ededcaa3-c51b-4502-9e8b-ee5052c9fc32
 
 	column CustomerId
 		dataType: int64
-		formatString: 0
-		lineageTag: 230d69ad-a749-477b-9c4f-8fead7498501
-		summarizeBy: count
+		lineageTag: dbbffc63-ba08-43c5-b478-f91c158751d9
 		sourceColumn: CustomerId
-
-		annotation SummarizationSetBy = Automatic
 
 	column HouseholdId
 		dataType: int64
-		formatString: 0
-		lineageTag: 131bc280-0977-48bb-8d61-6aec7b5a9f99
-		summarizeBy: count
+		lineageTag: bf9692c3-38de-4f96-9361-0ed01dfef296
 		sourceColumn: HouseholdId
-
-		annotation SummarizationSetBy = Automatic
 
 	column Gender
 		dataType: string
-		lineageTag: 9ab00473-2e8d-4380-82a5-f0bcc725b48b
-		summarizeBy: none
+		lineageTag: 8e1430ef-6f86-4f00-8ccd-284cd2052438
 		sourceColumn: Gender
-
-		annotation SummarizationSetBy = Automatic
-
-	column FirstName
-		dataType: string
-		lineageTag: 8500f3d8-b989-46dd-b38f-d197e3e36d72
-		summarizeBy: none
-		sourceColumn: FirstName
-
-		annotation SummarizationSetBy = Automatic
 
 	partition Customers = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("localhost", "SQLBook"),
-				    dbo_Customers = Source{[Schema="dbo",Item="Customers"]}[Data]
+				    Source = fnLoadTsv("Customers.tsv", {{"CustomerId", Int64.Type}, {"HouseholdId", Int64.Type}, {"Gender", type text}})
 				in
-				    dbo_Customers
-
-	annotation PBI_ResultType = Table
+				    Source
 

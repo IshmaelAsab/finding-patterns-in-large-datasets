@@ -1,0 +1,1080 @@
+/// Home table for every measure, organised in numbered display folders.
+table _Measures
+	lineageTag: 7a1c6f3c-42da-4b4c-a1a8-14b039f6e27c
+
+	/// Number of orders.
+	measure Orders = COUNTROWS ( Orders )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: cab6cc25-587a-4862-aa9d-b0a6f13c0ee1
+
+	/// Number of order lines.
+	measure 'Order Lines' = COUNTROWS ( OrderLines )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 3433db98-9978-41d1-8c47-37ba41584dd7
+
+	/// Sum of order totals (Orders[TotalPrice]).
+	measure Revenue = SUM ( Orders[TotalPrice] )
+		formatString: "£"#,0
+		displayFolder: 00 Base
+		lineageTag: d51968d3-3484-432a-a7df-18e8f5eb0eeb
+
+	/// Units ordered (Orders[NumUnits]).
+	measure Units = SUM ( Orders[NumUnits] )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 90a84f3d-abc5-4fa7-a363-4d841400410d
+
+	/// Distinct known customers with orders (excludes anonymous CustomerId 0).
+	measure Customers = CALCULATE ( DISTINCTCOUNT ( Orders[CustomerId] ), KEEPFILTERS ( Orders[CustomerId] <> 0 ) )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: b3cc6cc1-4e7c-4c39-b450-0d01df3fcacc
+
+	/// Distinct households of known customers who ordered in the current context (blank household from anonymous orders excluded).
+	measure Households = COUNTROWS ( FILTER ( SUMMARIZE ( Orders, Customers[HouseholdId] ), NOT ISBLANK ( Customers[HouseholdId] ) ) )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 369e8cbb-89a9-4596-b009-b93722c35c7b
+
+	/// Subscribers (one row per start); dated by StartDate.
+	measure 'Subscriber Starts' = COUNTROWS ( Subscribers )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 07d6583c-ed56-4ea5-97aa-3316f5a4d1ea
+
+	/// Subscribers with a recorded stop (StopType present), dated by StartDate.
+	measure Stops = CALCULATE ( COUNTROWS ( Subscribers ), KEEPFILTERS ( NOT ISBLANK ( Subscribers[StopType] ) ) )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 79dac1ce-5b71-4533-b86f-9e1ac18e41c2
+
+	/// Stops dated by StopDate (inactive Calendar relationship).
+	measure 'Stops by Stop Date' = CALCULATE ( [Stops], USERELATIONSHIP ( Subscribers[StopDate], Calendar[Date] ) )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 4cfbe0fd-33a6-4284-8a0a-c0e3b2821747
+
+	/// Subscribers still active at the data cut-off (IsActive = 1).
+	measure 'Active Subscribers' = SUM ( Subscribers[IsActive] )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 88aa826e-b2c7-44ef-be00-3d626b0abadb
+
+	/// Latest order date in the data; guards time intelligence.
+	measure 'Last Order Date' = CALCULATE ( MAX ( Orders[OrderDate] ), REMOVEFILTERS () )
+		formatString: dd mmm yyyy
+		displayFolder: 00 Base
+		lineageTag: b69f56e1-4572-4442-be3e-76aeb261ad99
+
+	/// Latest subscriber start date in the data.
+	measure 'Last Start Date' = CALCULATE ( MAX ( Subscribers[StartDate] ), REMOVEFILTERS () )
+		formatString: dd mmm yyyy
+		displayFolder: 00 Base
+		lineageTag: 84a48d7f-446e-4c65-a35d-9088bfb52157
+
+	/// Data currency label for page footers.
+	measure 'Data As-Of' = "Orders to " & FORMAT ( [Last Order Date], "d mmm yyyy" ) & "  ·  Subscribers to " & FORMAT ( [Last Start Date], "d mmm yyyy" )
+		displayFolder: 00 Base
+		lineageTag: f867647b-c81c-4824-aac9-5e4e87d10d10
+
+	/// Census households (TotHHs) in eligible zips (>= 1,000 households).
+	measure 'Census Households' = CALCULATE ( SUM ( ZipCensus[TotHHs] ), KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )
+		formatString: #,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 028bdf1d-cd67-42ce-9ff5-35ea1fc1c4c3
+
+	/// Distinct households that ordered, restricted to orders from eligible census zips (pattern 1).
+	measure 'Ordering Households' = CALCULATE ( [Households], KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )
+		formatString: #,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: e2d01979-76cb-475a-9b9b-b319dadf16b9
+
+	/// Ordering households / census households (pattern 1). Meaningful per zip.
+	measure 'Household Penetration' = DIVIDE ( [Ordering Households], [Census Households] )
+		formatString: 0.000%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: cb66b8e3-b814-4eab-a838-d7ae5f4677a4
+
+	/// Eligible zips with at least one ordering household: the look-alike model set (oz).
+	measure 'Look-Alike Zips' = CALCULATE ( SUM ( ZipCensus[Is Look-Alike Set] ), REMOVEFILTERS ( ZipCensus ) )
+		formatString: #,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: c80a13dd-bced-4f3e-b330-d36bce42cfc8
+
+	/// All-time penetration rank of the zip in the look-alike set (1 = highest; from ZipCensus[LA Rank]).
+	measure 'Penetration Rank' = IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Rank] ) )
+		formatString: #,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: f56f41d9-9c19-4df5-a5ec-255281e7e4a4
+
+	/// NTILE(3) all-time penetration tier (1 = highest third; pattern 2; from ZipCensus[LA Tertile]).
+	measure 'Penetration Tertile' = IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Tertile] ) )
+		formatString: 0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: ca84b65e-bac0-45e5-a479-86ce3bbfffa5
+
+	/// Household-weighted average of zip median household income (eligible zips).
+	measure 'Avg Median HH Income' = DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[MedianHHInc] ), [Census Households] )
+		formatString: "£"#,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: fb089fdb-0883-496e-b893-20557070f34b
+
+	/// Household-weighted average share of adults with a bachelor's degree or more (eligible zips).
+	measure 'Avg College Share' = DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[pctBachelorsormore] ), [Census Households] )
+		formatString: 0.0%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 0f631885-a9ae-4f65-9fed-7883daf97a82
+
+	/// Mean median household income over the look-alike set (pattern 4, block 1).
+	measure 'Income Mean (LA)' = CALCULATE ( AVERAGEX ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )
+		formatString: "£"#,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 7e87ff26-5bef-46ea-aeec-71abeb53d5c4
+
+	/// Sample standard deviation of median household income over the look-alike set.
+	measure 'Income SD (LA)' = CALCULATE ( STDEVX.S ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )
+		formatString: "£"#,0
+		displayFolder: 02 Market Look-Alike
+		lineageTag: b1d8ae36-2f40-4b19-a847-b59930089e06
+
+	/// Mean college share over the look-alike set.
+	measure 'College Mean (LA)' = CALCULATE ( AVERAGE ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )
+		formatString: 0.00%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 0287e26a-a90e-4c2c-8a53-6f3a827101ec
+
+	/// Sample standard deviation of college share over the look-alike set.
+	measure 'College SD (LA)' = CALCULATE ( STDEV.S ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )
+		formatString: 0.00%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: e4b48c2e-67de-48bf-927d-f4037601aab3
+
+	/// Selected look-alike target zip (default 10021, the reference's best zip).
+	measure 'Target Zip Code' = SELECTEDVALUE ( 'Target Zip'[Target Zip], "10021" )
+		displayFolder: 02 Market Look-Alike
+		lineageTag: ba3ccb81-a268-4e42-b139-b9317bcdd270
+
+	/// z-score of the zip's median household income within the look-alike set (from ZipCensus[LA Income Z]).
+	measure 'Income Z' = IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Income Z] ) )
+		formatString: 0.00
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 73117528-66a6-4b50-a18b-b3170f96e8dc
+
+	/// z-score of the zip's college share within the look-alike set (from ZipCensus[LA College Z]).
+	measure 'College Z' = IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA College Z] ) )
+		formatString: 0.00
+		displayFolder: 02 Market Look-Alike
+		lineageTag: e8796230-dc7b-4667-ba41-9e3775acd044
+
+	/// Unscaled Euclidean distance on income and college share to the target zip (pattern 3; income dominates).
+	measure 'Raw Distance to Target' =
+			VAR t = [Target Zip Code]
+			VAR ti = CONVERT ( CALCULATE ( MAX ( ZipCensus[MedianHHInc] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t ), DOUBLE )
+			VAR tc = CALCULATE ( MAX ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+			RETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && SELECTEDVALUE ( ZipCensus[Is Look-Alike Set] ) = 1, SQRT ( ( CONVERT ( SELECTEDVALUE ( ZipCensus[MedianHHInc] ), DOUBLE ) - ti ) ^ 2 + ( SELECTEDVALUE ( ZipCensus[pctBachelorsormore] ) - tc ) ^ 2 ) )
+		formatString: #,0.00
+		displayFolder: 02 Market Look-Alike
+		lineageTag: e6ea19cd-cb91-4634-b8ad-415273b85188
+
+	/// Euclidean distance on z-scored income and college share to the target zip (pattern 4).
+	measure 'Z Distance to Target' =
+			VAR t = [Target Zip Code]
+			VAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+			VAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+			VAR iz = SELECTEDVALUE ( ZipCensus[LA Income Z] )
+			VAR cz = SELECTEDVALUE ( ZipCensus[LA College Z] )
+			RETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && NOT ISBLANK ( iz ) && NOT ISBLANK ( cz ) && NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), SQRT ( ( iz - tz ) ^ 2 + ( cz - tc ) ^ 2 ) )
+		formatString: 0.000
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 383b98d4-c026-4ea4-a181-13abca9185cc
+
+	/// All-time household penetration of the selected target zip.
+	measure 'Target Penetration' =
+			VAR t = [Target Zip Code]
+			RETURN CALCULATE ( MAX ( ZipCensus[LA Penetration] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+		formatString: 0.000%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: da1ca79b-83e7-4c5d-92fe-b58ba0ce3da5
+
+	/// Average penetration of the 5 nearest look-alike zips to the target on z-scored income and college share, excluding the target (pattern 4, block 3).
+	measure 'Target Neighbour Penetration (k=5)' =
+			VAR t = [Target Zip Code]
+			VAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+			VAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )
+			VAR oz = CALCULATETABLE ( SELECTCOLUMNS ( FILTER ( ZipCensus, NOT ISBLANK ( ZipCensus[LA Income Z] ) && NOT ISBLANK ( ZipCensus[LA College Z] ) ), "@zip", ZipCensus[zcta5], "@pen", ZipCensus[LA Penetration], "@d", SQRT ( ( ZipCensus[LA Income Z] - tz ) ^ 2 + ( ZipCensus[LA College Z] - tc ) ^ 2 ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1, ZipCensus[zcta5] <> t )
+			VAR nn = TOPN ( 5, oz, [@d], ASC, [@zip], ASC )
+			RETURN IF ( NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), AVERAGEX ( nn, [@pen] ) )
+		formatString: 0.000%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: b7e34e02-8d17-407f-a9e3-f4b06fc84169
+
+	/// Target observed penetration minus neighbour-implied penetration (negative = under-penetrated, a prospect).
+	measure 'Target Penetration Gap' = [Target Penetration] - [Target Neighbour Penetration (k=5)]
+		formatString: +0.000%;-0.000%;0.000%
+		displayFolder: 02 Market Look-Alike
+		lineageTag: 1c22cdde-b7c7-4766-a151-2b07a31f6111
+
+	/// Order lines in profiled product groups (excludes FREEBIE and #N/A).
+	measure 'Profiled Lines' = CALCULATE ( COUNTROWS ( OrderLines ), KEEPFILTERS ( Products[IsProfiled] = 1 ) )
+		formatString: #,0
+		displayFolder: 03 Product Profiling
+		lineageTag: dccde5ca-1a79-476f-8bd8-c9d3d3fc55ce
+
+	/// Share of profiled lines in the current product group(s).
+	measure 'Group Line Share' = DIVIDE ( [Profiled Lines], CALCULATE ( [Profiled Lines], REMOVEFILTERS ( Products ) ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: 6ea7e9e7-0f68-4acb-a0c4-e179b60b9daf
+
+	/// Most popular product group by profiled lines in the current context; ties go to the alphabetically first group (pattern 5).
+	measure 'Dominant Group' =
+			VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), "@n", [Profiled Lines] )
+			VAR top1 = TOPN ( 1, FILTER ( t, [@n] > 0 ), [@n], DESC, Products[GroupName], ASC )
+			RETURN MAXX ( top1, Products[GroupName] )
+		displayFolder: 03 Product Profiling
+		lineageTag: 98e9ebdf-6cea-4c7d-8953-11d717a3f694
+
+	/// Share of profiled lines taken by the dominant group.
+	measure 'Dominant Group Share' =
+			VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), "@n", [Profiled Lines] )
+			RETURN DIVIDE ( MAXX ( t, [@n] ), SUMX ( t, [@n] ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: c321bae7-78f1-4e30-9833-3c72582dd1c8
+
+	/// Dominant product group from orders before 2016: the profiling lookup (pattern 6).
+	measure 'Dominant Group Pre-2016' = CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 )
+		displayFolder: 03 Product Profiling
+		lineageTag: fcc50fa8-5a31-4ae8-b3d0-ff8e2992f45b
+
+	/// Dominant product group from 2016 orders: the actual outcome (pattern 6).
+	measure 'Dominant Group 2016' = CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 )
+		displayFolder: 03 Product Profiling
+		lineageTag: c1899bee-6b26-40b2-93c8-c03086ff9fad
+
+	/// Zips with both a pre-2016 lookup and a 2016 actual dominant group.
+	measure 'Profiling Zips Scored' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] )
+			RETURN COUNTROWS ( FILTER ( s, NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) ) )
+		formatString: #,0
+		displayFolder: 03 Product Profiling
+		lineageTag: 59465189-c2f2-439d-ab56-775486572c9c
+
+	/// Share of scored zips whose pre-2016 dominant group equals the 2016 dominant group.
+	measure 'Profiling Accuracy' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: 3e3e1625-f70a-4862-a21e-0e1865f389b4
+
+	/// Accuracy of always predicting the most common 2016 dominant group (baseline for H3).
+	measure 'Profiling Majority Baseline' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			VAR g = GROUPBY ( s, [@act], "@k", COUNTX ( CURRENTGROUP (), 1 ) )
+			RETURN DIVIDE ( MAXX ( g, [@k] ), COUNTROWS ( s ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: 2098cd88-616e-467a-b04f-1afb960684bf
+
+	/// Cohen's kappa of the pre-2016 lookup vs 2016 actual dominant group.
+	measure 'Profiling Kappa' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			VAR n = COUNTROWS ( s )
+			VAR po = DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), n )
+			VAR pe = SUMX ( ALL ( 'Predicted Group'[Predicted Group] ), VAR g = 'Predicted Group'[Predicted Group] RETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = g ) ), n ) * DIVIDE ( COUNTROWS ( FILTER ( s, [@act] = g ) ), n ) )
+			RETURN DIVIDE ( po - pe, 1 - pe )
+		formatString: 0.000
+		displayFolder: 03 Product Profiling
+		lineageTag: bc18652c-73de-4afe-aadd-39b079e6bfca
+
+	/// Average recall over the actual 2016 dominant groups present (for H4).
+	measure 'Profiling Balanced Accuracy' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			VAR g = GROUPBY ( s, [@act], "@k", COUNTX ( CURRENTGROUP (), 1 ), "@hit", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )
+			RETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: 39294494-127c-47fd-b5ee-3677f2c6d6c7
+
+	/// Zips with the selected predicted group (rows, 'Predicted Group') and actual group (columns, 'Actual Group'): the classification matrix of pattern 6.
+	measure 'Confusion Zips' =
+			VAR pg = SELECTEDVALUE ( 'Predicted Group'[Predicted Group] )
+			VAR ag = SELECTEDVALUE ( 'Actual Group'[Actual Group] )
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", [Dominant Group Pre-2016], "@act", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			RETURN COUNTROWS ( FILTER ( s, ( ISBLANK ( pg ) || [@pred] = pg ) && ( ISBLANK ( ag ) || [@act] = ag ) ) )
+		formatString: #,0
+		displayFolder: 03 Product Profiling
+		lineageTag: 3d00d073-da6d-427a-bb22-043ff0a2d244
+
+	/// Confusion cell as a share of its predicted-group row (precision on the diagonal).
+	measure 'Confusion Row %' = DIVIDE ( [Confusion Zips], CALCULATE ( [Confusion Zips], REMOVEFILTERS ( 'Actual Group' ) ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: bf944272-2a34-4129-bdf7-6a01a453f938
+
+	/// BOOK vs Not-BOOK by profiled lines; ties go to BOOK (pattern 7).
+	measure 'Dominant Binary Group' =
+			VAR b = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] = "BOOK" ) )
+			VAR nb = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] <> "BOOK" ) )
+			RETURN IF ( b + nb > 0, IF ( b >= nb, "BOOK", "Not-BOOK" ) )
+		displayFolder: 03 Product Profiling
+		lineageTag: df0c8f99-452c-4982-87f7-5898328a3839
+
+	/// Accuracy of the pre-2016 BOOK / Not-BOOK lookup on 2016 zips (pattern 7).
+	measure 'Binary Accuracy' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), "@act", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: b3c8f047-4860-404d-bd41-749c1b96fb94
+
+	/// Mean of BOOK and Not-BOOK recall for the binary lookup (for H4).
+	measure 'Binary Balanced Accuracy' =
+			VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )
+			VAR s = FILTER ( ADDCOLUMNS ( z, "@pred", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), "@act", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )
+			VAR g = GROUPBY ( s, [@act], "@k", COUNTX ( CURRENTGROUP (), 1 ), "@hit", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )
+			RETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )
+		formatString: 0.0%
+		displayFolder: 03 Product Profiling
+		lineageTag: f38068a5-54f9-4062-9530-e4e2867bada9
+
+	/// Average order value = Revenue / Orders.
+	measure AOV = DIVIDE ( [Revenue], [Orders] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: 7053b10b-ad5f-4c93-be5f-28b742666808
+
+	/// Revenue for the same dates one year earlier, limited to dates up to the last order date (so a part year compares like-for-like); blank for future periods.
+	measure 'Revenue PY' =
+			VAR lastD = [Last Order Date]
+			VAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )
+			RETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [Revenue], DATEADD ( d, -1, YEAR ) ) )
+		formatString: "£"#,0
+		displayFolder: 04 Order Value
+		lineageTag: 08eac5ea-1f82-4003-b6d4-952cbc685d20
+
+	/// Revenue growth vs same period last year.
+	measure 'Revenue YoY %' =
+			VAR py = [Revenue PY]
+			RETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [Revenue] - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Order Value
+		lineageTag: a44ea3c9-4283-496c-9091-87fac54c8a0c
+
+	/// Average order value for the same dates one year earlier, limited to dates up to the last order date; blank for future periods.
+	measure 'AOV PY' =
+			VAR lastD = [Last Order Date]
+			VAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )
+			RETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [AOV], DATEADD ( d, -1, YEAR ) ) )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: 4deb4ceb-c234-45fa-b1e4-3a4874cca73a
+
+	/// Average order value growth vs same period last year (non-stationarity, pattern 10).
+	measure 'AOV YoY %' =
+			VAR py = [AOV PY]
+			RETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [AOV] - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Order Value
+		lineageTag: b71b8d19-8fe8-420f-aa8b-1fbd781eeae3
+
+	/// Orders in the training window Jan-Sep 2015 (decision OQ-09).
+	measure 'Orders Train' = CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )
+		formatString: #,0
+		displayFolder: 04 Order Value
+		lineageTag: fb7c0b6c-8756-4f1d-add9-91be50bfc066
+
+	/// Orders in the test window Jan-Sep 2016.
+	measure 'Orders Test' = CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )
+		formatString: #,0
+		displayFolder: 04 Order Value
+		lineageTag: 4e730856-5184-4780-8daa-3eebb9446d86
+
+	/// Average order value Jan-Sep 2015 (training window).
+	measure 'AOV Train' = CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: fe854989-6458-49b4-a4cb-63680786a132
+
+	/// Average order value Jan-Sep 2016 (test window): the actual the lookup models are scored against.
+	measure 'AOV Test' = CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: 5833a618-fce5-458a-96e7-fff10172c9be
+
+	/// Average order value for all of 2015 (reference only).
+	measure 'AOV Full Year 2015' = CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2015 )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: fbb09d2a-8cfe-4e7e-b6e7-2787c0aafd91
+
+	/// Jan-Sep 2016 AOV vs Jan-Sep 2015 AOV (H5).
+	measure 'AOV LfL Growth %' = DIVIDE ( [AOV Test] - [AOV Train], [AOV Train] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Order Value
+		lineageTag: 028a7870-e9f4-4176-b04b-85c7e2d649c6
+
+	/// Training-window AOV ignoring every slicer: the default prediction for unmatched lookup keys.
+	measure 'AOV Train (All)' = CALCULATE ( [AOV Train], REMOVEFILTERS () )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: 677cf531-5e57-45d1-b5d5-98b946dbe96e
+
+	/// Average predicted order value of test orders using a State lookup trained on Jan-Sep 2015, default for unmatched or blank State (pattern 8).
+	measure 'Pred AOV - State' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[State] )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Orders[State] RETURN CALCULATE ( [Orders Test], Orders[State] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[State] = k ), dflt ) ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: bcb4edda-b904-4b7e-8d53-da0b6338c9ca
+
+	/// Average predicted order value of test orders using a ZipCode lookup (pattern 9).
+	measure 'Pred AOV - ZipCode' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[ZipCode] )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: 91e3eb2d-ad75-482a-98b5-e8d9c48fdebf
+
+	/// Average predicted order value of test orders using a campaign Channel lookup (pattern 9).
+	measure 'Pred AOV - Channel' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Campaigns[Channel] )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Campaigns[Channel] RETURN CALCULATE ( [Orders Test], Campaigns[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Campaigns[Channel] = k ), dflt ) ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: d36fdfe2-76f0-486c-ab68-866d0887b7d3
+
+	/// Average predicted order value of test orders using an order-month lookup (pattern 9).
+	measure 'Pred AOV - Month' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth] )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Orders[OrderMonth] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = k ) * COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = k ), dflt ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: 782882b7-a022-474d-94d8-d3602936fbad
+
+	/// Average predicted order value of test orders using a PaymentType lookup (pattern 9).
+	measure 'Pred AOV - PaymentType' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[PaymentType] )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Orders[PaymentType] RETURN CALCULATE ( [Orders Test], Orders[PaymentType] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[PaymentType] = k ), dflt ) ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: 82cb2a70-dde3-4b10-b897-532dbd9e767c
+
+	/// Average predicted order value of test orders using a two-way Month x ZipCode lookup (pattern 9, block 7; pattern 11).
+	measure 'Pred AOV - Month x ZipCode' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth], Orders[ZipCode] )
+			RETURN DIVIDE ( SUMX ( T, VAR m = Orders[OrderMonth] VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = m, Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = m, Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: f96c2878-90ff-4376-84c6-b97c092320bd
+
+	/// Test-window orders with a known customer and campaign: the score set of the Channel x Payment x Gender model (pattern 12 inner joins).
+	measure 'Orders Test (Known Customer)' = CALCULATE ( [Orders Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )
+		formatString: #,0
+		displayFolder: 04 Order Value\By Key
+		lineageTag: 26e51fd2-a7a6-45ca-9845-5785d4bcade8
+
+	/// Actual test AOV over the pattern-12 score set (known customer and campaign).
+	measure 'AOV Test (Known Customer)' = CALCULATE ( [AOV Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: b921e5ec-048e-4e8a-a2ea-8b9a22cf7ae5
+
+	/// Average predicted order value using a Channel x PaymentType x Gender lookup over orders with a known customer (pattern 12).
+	measure 'Pred AOV - Channel x Payment x Gender' =
+			VAR dflt = [AOV Train (All)]
+			VAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1, KEEPFILTERS ( Orders[CustomerId] <> 0 ) ), Campaigns[Channel], Orders[PaymentType], Customers[Gender] )
+			VAR TT = FILTER ( T, NOT ISBLANK ( Campaigns[Channel] ) )
+			RETURN DIVIDE ( SUMX ( TT, VAR c = Campaigns[Channel] VAR p = Orders[PaymentType] VAR g = Customers[Gender] RETURN CALCULATE ( [Orders Test (Known Customer)], Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ) * IF ( ISBLANK ( p ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[CustomerId] <> 0, Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ), dflt ) ) ), [Orders Test (Known Customer)] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value\By Key
+		lineageTag: 662dd963-8ba7-49b7-920b-6597021227ae
+
+	/// Average predicted test-window order value for the lookup chosen in 'Order Lookup Key' (default Overall).
+	measure 'Predicted AOV (Selected Key)' =
+			SWITCH ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], "Overall" ),
+			    "Overall", IF ( [Orders Test] > 0, [AOV Train (All)] ),
+			    "State", [Pred AOV - State],
+			    "ZipCode", [Pred AOV - ZipCode],
+			    "Channel", [Pred AOV - Channel],
+			    "Month", [Pred AOV - Month],
+			    "PaymentType", [Pred AOV - PaymentType],
+			    "Month x ZipCode", [Pred AOV - Month x ZipCode],
+			    "Channel x Payment x Gender", [Pred AOV - Channel x Payment x Gender]
+			)
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: a490ff41-431e-4fbc-85f1-8cb7a37986a8
+
+	/// Actual test-window AOV over the score set of the selected lookup.
+	measure 'Actual AOV (Selected Key)' = IF ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], "Overall" ) = "Channel x Payment x Gender", [AOV Test (Known Customer)], [AOV Test] )
+		formatString: "£"#,0.00
+		displayFolder: 04 Order Value
+		lineageTag: f703aa8f-7fe1-4ca7-a937-5d628f147c0b
+
+	/// (Predicted - actual) / actual for the selected lookup; negative = under-prediction caused by drift.
+	measure 'AOV Prediction Bias %' = DIVIDE ( [Predicted AOV (Selected Key)] - [Actual AOV (Selected Key)], [Actual AOV (Selected Key)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Order Value
+		lineageTag: cb671cd9-459f-4a03-961e-8aa0cfc1baea
+
+	/// Subscribers who stopped within 365 days of starting (Tenure < 365 and StopType present).
+	measure 'First-Year Stops' = SUM ( Subscribers[Is1YrStop] )
+		formatString: #,0
+		displayFolder: 05 Churn Lookup
+		lineageTag: 675484b6-4583-49dd-a8f3-66a1167fb9e4
+
+	/// First-year stops / starts in the current context (pattern 13).
+	measure 'First-Year Stop Rate' = DIVIDE ( [First-Year Stops], [Subscriber Starts] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: 14c14e35-c55a-469f-8e79-298c99ef08cc
+
+	/// Subscriber starts in 2004 (model set).
+	measure 'Starts Train' = CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )
+		formatString: #,0
+		displayFolder: 05 Churn Lookup
+		lineageTag: b1817adf-2f33-4dbd-b5d5-a69a60b350f4
+
+	/// First-year stop rate of 2004 starts (model set).
+	measure 'Stop Rate Train' = CALCULATE ( [First-Year Stop Rate], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: bbd82ea0-4c41-4f64-ba64-98c513eb5a0c
+
+	/// Subscriber starts in 2005 (score set).
+	measure 'Starts Test' = CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+		formatString: #,0
+		displayFolder: 05 Churn Lookup
+		lineageTag: cb39a9d2-de99-45c6-bd9e-e405e0d079f4
+
+	/// First-year stops among 2005 starts.
+	measure 'First-Year Stops Test' = CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+		formatString: #,0
+		displayFolder: 05 Churn Lookup
+		lineageTag: c4b6fe2e-8478-4a72-94e1-340f66fa53a6
+
+	/// Actual first-year stop rate of 2005 starts.
+	measure 'Stop Rate Test' = DIVIDE ( [First-Year Stops Test], [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: 6ae66951-5f13-4c58-903b-ca5672329b74
+
+	/// 2004 first-year stop rate ignoring every slicer: the default prediction for unmatched keys.
+	measure 'Overall Stop Rate Train' = CALCULATE ( [Stop Rate Train], REMOVEFILTERS () )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: 98b3d667-09f9-4d0b-97f8-683f2b8d8973
+
+	/// Predicted first-year stop rate of 2005 starts from a 2004 Channel lookup (pattern 13-14).
+	measure 'Pred Stop Rate - Channel' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Channel] RETURN CALCULATE ( [Starts Test], Subscribers[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ) ), [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: d9bd849d-1ecb-4bc3-94a3-11b169632fec
+
+	/// Predicted first-year stop rate of 2005 starts from a 2004 Market lookup (pattern 14).
+	measure 'Pred Stop Rate - Market' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Market] RETURN CALCULATE ( [Starts Test], Subscribers[Market] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ) ), [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: 40b09def-b767-46b6-a793-c44c70435ef0
+
+	/// Predicted first-year stop rate of 2005 starts from a 2004 RatePlan lookup (pattern 14).
+	measure 'Pred Stop Rate - RatePlan' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[RatePlan] RETURN CALCULATE ( [Starts Test], Subscribers[RatePlan] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ) ), [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: 96273012-35c8-47f7-9240-81dbada3de4d
+
+	/// Predicted first-year stop rate of 2005 starts from a 2004 MonthlyFee lookup (pattern 14).
+	measure 'Pred Stop Rate - MonthlyFee' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[MonthlyFee] RETURN CALCULATE ( [Starts Test], Subscribers[MonthlyFee] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ) ), [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: b9445c5f-7a97-46d7-b76d-6903194a515c
+
+	/// Predicted first-year stop rate of 2005 starts from a 2004 start-month lookup (pattern 17).
+	measure 'Pred Stop Rate - Start Month' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )
+			RETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[StartMonth] RETURN CALCULATE ( [Starts Test], Subscribers[StartMonth] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ) ), [Starts Test] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: d786a9dd-be41-4c03-8ed4-86b5946b70f3
+
+	/// Out-of-time AUC (Mann-Whitney, ties = 1/2) of the Channel lookup on 2005 starts (patterns 18-19).
+	measure 'AUC - Channel' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			VAR P = SUMX ( T, [@p] )
+			VAR N = SUMX ( T, [@t] - [@p] )
+			RETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: b3c495c5-a8a1-4188-9ff9-443d57bd7fc9
+
+	/// Out-of-time AUC of the Market lookup on 2005 starts.
+	measure 'AUC - Market' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			VAR P = SUMX ( T, [@p] )
+			VAR N = SUMX ( T, [@t] - [@p] )
+			RETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: 6ccc14e0-adf0-4c83-b042-d046917def36
+
+	/// Out-of-time AUC of the RatePlan lookup on 2005 starts.
+	measure 'AUC - RatePlan' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			VAR P = SUMX ( T, [@p] )
+			VAR N = SUMX ( T, [@t] - [@p] )
+			RETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: d9e2676d-5eda-4370-9ed4-43d73503a316
+
+	/// Out-of-time AUC of the MonthlyFee lookup on 2005 starts.
+	measure 'AUC - MonthlyFee' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			VAR P = SUMX ( T, [@p] )
+			VAR N = SUMX ( T, [@t] - [@p] )
+			RETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: 01cc2352-f63e-4945-a50a-b218b5ed74be
+
+	/// Out-of-time AUC of the start-month lookup on 2005 starts.
+	measure 'AUC - Start Month' =
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			VAR P = SUMX ( T, [@p] )
+			VAR N = SUMX ( T, [@t] - [@p] )
+			RETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup\By Key
+		lineageTag: 69e789c4-a7ea-41b6-bc16-78ea5e19d9bf
+
+	/// Lookup attribute chosen in 'Churn Lookup Key' (default Channel).
+	measure 'Selected Churn Key' = SELECTEDVALUE ( 'Churn Lookup Key'[Lookup Key], "Channel" )
+		displayFolder: 05 Churn Lookup
+		lineageTag: c39c422d-ebda-4dab-ab45-78d92f452991
+
+	/// Predicted 2005 first-year stop rate from the selected 2004 lookup.
+	measure 'Predicted Stop Rate (Selected Key)' = SWITCH ( [Selected Churn Key], "Channel", [Pred Stop Rate - Channel], "Market", [Pred Stop Rate - Market], "RatePlan", [Pred Stop Rate - RatePlan], "MonthlyFee", [Pred Stop Rate - MonthlyFee], "Start Month", [Pred Stop Rate - Start Month] )
+		formatString: 0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: e2208766-258b-4c49-8934-124944710023
+
+	/// Predicted minus actual 2005 first-year stop rate for the selected lookup.
+	measure 'Calibration Gap (Selected Key)' = [Predicted Stop Rate (Selected Key)] - [Stop Rate Test]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 05 Churn Lookup
+		lineageTag: 5eacdae6-b2e4-4b19-b150-7047cbffdfda
+
+	/// Out-of-time AUC of the selected lookup.
+	measure 'AUC (Selected Key)' = SWITCH ( [Selected Churn Key], "Channel", [AUC - Channel], "Market", [AUC - Market], "RatePlan", [AUC - RatePlan], "MonthlyFee", [AUC - MonthlyFee], "Start Month", [AUC - Start Month] )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup
+		lineageTag: 186cb83c-f38e-476b-9930-0599ab9841de
+
+	/// Highest out-of-time AUC across the five single-attribute lookups (H7).
+	measure 'Best Single-Key AUC' = MAX ( MAX ( MAX ( [AUC - Channel], [AUC - Market] ), MAX ( [AUC - RatePlan], [AUC - MonthlyFee] ) ), [AUC - Start Month] )
+		formatString: 0.0000
+		displayFolder: 05 Churn Lookup
+		lineageTag: ff386f65-c697-431f-84ce-6b607098e6e3
+
+	/// Attribute whose lookup has the highest out-of-time AUC.
+	measure 'Best Single-Key' =
+			VAR t = { ( "Channel", [AUC - Channel] ), ( "Market", [AUC - Market] ), ( "RatePlan", [AUC - RatePlan] ), ( "MonthlyFee", [AUC - MonthlyFee] ), ( "Start Month", [AUC - Start Month] ) }
+			RETURN MAXX ( TOPN ( 1, t, [Value2], DESC ), [Value1] )
+		displayFolder: 05 Churn Lookup
+		lineageTag: 9d26b82e-b5c7-4d4f-b574-c43f9f6f5f57
+
+	/// First-year stops among 2004 starts.
+	measure 'Stops Train' = CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )
+		formatString: #,0
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: 43490561-677f-4e80-9cbf-c116ad271cf6
+
+	/// 2004 starts without a first-year stop.
+	measure 'Non-Stops Train' = [Starts Train] - [Stops Train]
+		formatString: #,0
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: 69278a1d-b500-44f5-954c-7291728062c1
+
+	/// Odds of a first-year stop among 2004 starts in the current context: p / (1 - p) (pattern 23).
+	measure 'Stop Odds (Train)' =
+			VAR p = [Stop Rate Train]
+			RETURN DIVIDE ( p, 1 - p )
+		formatString: 0.0000
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: 53269973-3417-4f57-8801-d97874808571
+
+	/// Odds of a first-year stop for all 2004 starts.
+	measure 'Overall Odds (Train)' = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS () )
+		formatString: 0.0000
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: 8396ffa2-e38b-46d2-9d74-b232b6f5d120
+
+	/// Segment odds / overall odds: how much the attribute value shifts stop risk (pattern 24).
+	measure 'Likelihood Ratio' = DIVIDE ( [Stop Odds (Train)], [Overall Odds (Train)] )
+		formatString: 0.000
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: e9bf1dbc-9fb3-499e-8653-2bbe7f383287
+
+	/// Naive Bayes odds for one Market x Channel cell: odds(market) x odds(channel) / overall odds (pattern 25).
+	measure 'NB Predicted Odds (Market x Channel)' =
+			IF ( HASONEVALUE ( Subscribers[Market] ) && HASONEVALUE ( Subscribers[Channel] ),
+			    VAR m = SELECTEDVALUE ( Subscribers[Market] )
+			    VAR c = SELECTEDVALUE ( Subscribers[Channel] )
+			    VAR om = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Market] = m )
+			    VAR oc = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Channel] = c )
+			    RETURN DIVIDE ( om * oc, [Overall Odds (Train)] )
+			)
+		formatString: 0.0000
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: bc5a022f-8496-4a5b-9841-0be1f46e42ef
+
+	/// Naive Bayes probability for the cell: odds / (1 + odds).
+	measure 'NB Predicted Probability (Market x Channel)' =
+			VAR o = [NB Predicted Odds (Market x Channel)]
+			RETURN IF ( NOT ISBLANK ( o ), DIVIDE ( o, 1 + o ) )
+		formatString: 0.00%
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: a722c78f-23ad-4a72-a891-78a4973fee40
+
+	/// Actual 2004 cell stop rate minus Naive Bayes probability; large values flag interaction (dependence) between Market and Channel.
+	measure 'NB Residual (Market x Channel)' =
+			VAR p = [NB Predicted Probability (Market x Channel)]
+			RETURN IF ( NOT ISBLANK ( p ), [Stop Rate Train] - p )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 06 Bayesian Evidence
+		lineageTag: e2f434e8-0b2d-4418-8398-0dac1480c4cd
+
+	/// Minimum training rows per lookup cell before falling back (decision OQ-08).
+	measure 'Min Cell Size' = 500
+		formatString: #,0
+		displayFolder: 07 Robustness
+		lineageTag: 219ad5dd-d7fe-4f5f-879f-6d0ff9edab1b
+
+	/// Market x Channel x MonthlyFee cells among 2004 starts (pattern 21).
+	measure 'Lookup Cells (Train)' = COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ) )
+		formatString: #,0
+		displayFolder: 07 Robustness
+		lineageTag: e514b651-72d5-45c3-b4e6-c051b855a557
+
+	/// Lookup cells with fewer than [Min Cell Size] 2004 starts.
+	measure 'Small Cells (Train)' =
+			VAR m = [Min Cell Size]
+			VAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), "@n", [Starts Train] )
+			RETURN COUNTROWS ( FILTER ( c, [@n] < m ) ) + 0
+		formatString: #,0
+		displayFolder: 07 Robustness
+		lineageTag: 2232e8f8-ccc5-46a0-aab5-c8e6e6307482
+
+	/// Share of lookup cells below the minimum size.
+	measure 'Small Cells %' = DIVIDE ( [Small Cells (Train)], [Lookup Cells (Train)] )
+		formatString: 0.0%
+		displayFolder: 07 Robustness
+		lineageTag: d3982e91-eb74-4c28-9bf7-d1dfe6c8dc04
+
+	/// Share of 2004 starts that sit in lookup cells below the minimum size.
+	measure 'Starts in Small Cells %' =
+			VAR m = [Min Cell Size]
+			VAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), "@n", [Starts Train] )
+			RETURN DIVIDE ( SUMX ( FILTER ( c, [@n] < m ), [@n] ), SUMX ( c, [@n] ) ) + 0
+		formatString: 0.00%
+		displayFolder: 07 Robustness
+		lineageTag: 42a92f01-463b-46ad-8bbe-5f12a28600fd
+
+	/// Share of 2004 starts in the single largest lookup cell (concentration, pattern 22).
+	measure 'Largest Cell Share' =
+			VAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), "@n", [Starts Train] )
+			RETURN DIVIDE ( MAXX ( c, [@n] ), SUMX ( c, [@n] ) )
+		formatString: 0.0%
+		displayFolder: 07 Robustness
+		lineageTag: 31cae996-b9f6-471f-8e95-fc2928d5c02f
+
+	/// Selected share of 2005 starts to contact (default 20%).
+	measure 'Contact % Value' = SELECTEDVALUE ( 'Contact %'[Contact %], 0.2 )
+		formatString: 0%
+		displayFolder: 08 Targeting
+		lineageTag: 330b20be-4999-48cd-8912-68d4f3e98add
+
+	/// Selected cost per retention offer (default £20).
+	measure 'Offer Cost Value' = SELECTEDVALUE ( 'Offer Cost'[Offer Cost], 20 )
+		formatString: "£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: 57db62a3-2a24-4aeb-b483-674e61862d12
+
+	/// Selected share of contacted would-be stoppers retained (default 20%).
+	measure 'Save Rate Value' = SELECTEDVALUE ( 'Save Rate'[Save Rate], 0.2 )
+		formatString: 0.0%
+		displayFolder: 08 Targeting
+		lineageTag: 91582007-b08f-4215-a5f7-47a5b61ef4f1
+
+	/// Selected months of fee that a retained subscriber is worth (default 12).
+	measure 'Value Months Value' = SELECTEDVALUE ( 'Value Months'[Value Months], 12 )
+		formatString: 0
+		displayFolder: 08 Targeting
+		lineageTag: 1182fee7-818e-4644-877e-0f0bc332e504
+
+	/// Value Months x average monthly fee of 2005 first-year stoppers.
+	measure 'Value per Saved Subscriber' = [Value Months Value] * CALCULATE ( AVERAGE ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005, Subscribers[Is1YrStop] = 1 )
+		formatString: "£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: 866a7ca8-72cf-4e93-8998-6e47eb87010c
+
+	/// Number of 2005 starts contacted = Contact % x starts.
+	measure Contacted = ROUND ( [Contact % Value] * [Starts Test], 0 )
+		formatString: #,0
+		displayFolder: 08 Targeting
+		lineageTag: ab7ad00f-41d2-4efb-853f-82e8b21cc2c6
+
+	/// Contacted x offer cost.
+	measure 'Programme Cost' = [Contacted] * [Offer Cost Value]
+		formatString: "£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: 84ab5a05-2f64-48d4-a73f-a5fecbc019ae
+
+	/// Minimum first-year stop probability at which contacting a subscriber pays back: cost / (save rate x value).
+	measure 'Break-even Stop Risk' = DIVIDE ( [Offer Cost Value], [Save Rate Value] * [Value per Saved Subscriber] )
+		formatString: 0.0%
+		displayFolder: 08 Targeting
+		lineageTag: 77e8dd8b-fdd4-415a-a665-ad7c174a2b3e
+
+	/// Expected stoppers reached if contacts were chosen at random.
+	measure 'Stoppers Reached (Random)' = [Contacted] * [Stop Rate Test]
+		formatString: #,0
+		displayFolder: 08 Targeting
+		lineageTag: f76545d1-3187-4cc6-a19a-42341481ba4b
+
+	/// 2005 first-year stoppers reached when contacting the highest-risk starts by the Channel lookup (ties shared pro rata).
+	measure 'Reached - Channel' =
+			VAR budget = [Contacted]
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			RETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )
+		formatString: #,0
+		displayFolder: 08 Targeting\By Key
+		lineageTag: b5f569d5-98df-4cf4-9c31-331dfc4c8b84
+
+	/// Stoppers reached using the Market lookup.
+	measure 'Reached - Market' =
+			VAR budget = [Contacted]
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			RETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )
+		formatString: #,0
+		displayFolder: 08 Targeting\By Key
+		lineageTag: 7f26dd8a-37f0-43b5-91e1-d60dbbc59d09
+
+	/// Stoppers reached using the RatePlan lookup.
+	measure 'Reached - RatePlan' =
+			VAR budget = [Contacted]
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			RETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )
+		formatString: #,0
+		displayFolder: 08 Targeting\By Key
+		lineageTag: 498ffcbf-6170-4cc0-9741-a1141fe5a37d
+
+	/// Stoppers reached using the MonthlyFee lookup.
+	measure 'Reached - MonthlyFee' =
+			VAR budget = [Contacted]
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			RETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )
+		formatString: #,0
+		displayFolder: 08 Targeting\By Key
+		lineageTag: b0fcc4c4-e8fc-41ac-b180-1f8895f0d25a
+
+	/// Stoppers reached using the start-month lookup.
+	measure 'Reached - Start Month' =
+			VAR budget = [Contacted]
+			VAR dflt = [Overall Stop Rate Train]
+			VAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), "@s", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), "@p", [First-Year Stops Test], "@t", [Starts Test] )
+			RETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )
+		formatString: #,0
+		displayFolder: 08 Targeting\By Key
+		lineageTag: 45c8249f-2ce1-414e-856a-e007c7200e72
+
+	/// Stoppers reached by contacting the highest-risk starts according to the selected lookup.
+	measure 'Stoppers Reached (Model)' = SWITCH ( [Selected Churn Key], "Channel", [Reached - Channel], "Market", [Reached - Market], "RatePlan", [Reached - RatePlan], "MonthlyFee", [Reached - MonthlyFee], "Start Month", [Reached - Start Month] )
+		formatString: #,0
+		displayFolder: 08 Targeting
+		lineageTag: ff3f8bab-ef24-4f9a-81b4-fd387fb4e9d5
+
+	/// Stoppers reached by the model / by random contact at the same depth (H11).
+	measure 'Targeting Lift' = DIVIDE ( [Stoppers Reached (Model)], [Stoppers Reached (Random)] )
+		formatString: 0.00x
+		displayFolder: 08 Targeting
+		lineageTag: 35b1e705-b824-4e82-8be2-455c3ef4180d
+
+	/// Share of all 2005 first-year stoppers reached by the model at the selected depth (cumulative gains).
+	measure 'Capture Rate (Model)' = DIVIDE ( [Stoppers Reached (Model)], [First-Year Stops Test] )
+		formatString: 0.0%
+		displayFolder: 08 Targeting
+		lineageTag: d97881c8-708a-4c40-a906-c32189b2a0df
+
+	/// Stoppers reached x save rate.
+	measure 'Expected Saves (Model)' = [Stoppers Reached (Model)] * [Save Rate Value]
+		formatString: #,0
+		displayFolder: 08 Targeting
+		lineageTag: 26666a19-2f74-48df-aada-2e4cb0674daa
+
+	/// Expected saves x value per saved subscriber.
+	measure 'Value Saved (Model)' = [Expected Saves (Model)] * [Value per Saved Subscriber]
+		formatString: "£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: 76d4f15b-5ec6-425c-a229-236207e07192
+
+	/// Value saved minus programme cost when targeting with the selected lookup.
+	measure 'Net Value (Model)' = [Value Saved (Model)] - [Programme Cost]
+		formatString: "£"#,0;-"£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: e72c21a0-b162-4e33-addf-cf4b55e4ca63
+
+	/// Net value if the same number of starts were contacted at random.
+	measure 'Net Value (Random)' = [Stoppers Reached (Random)] * [Save Rate Value] * [Value per Saved Subscriber] - [Programme Cost]
+		formatString: "£"#,0;-"£"#,0
+		displayFolder: 08 Targeting
+		lineageTag: 862315d8-6832-49ef-a9d0-f8338096acc0
+
+	/// Orders with CustomerId 0 (no customer record).
+	measure 'Anonymous Orders' = CALCULATE ( [Orders], KEEPFILTERS ( Orders[CustomerId] = 0 ) ) + 0
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 95c4b6a2-3c11-4bd1-9eb4-4d601e78f21d
+
+	/// Orders with TotalPrice = 0.
+	measure 'Zero-Value Orders' = SUM ( Orders[IsZeroValue] ) + 0
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 44f6d858-cfa3-4150-9330-edabcaf45bf8
+
+	/// Orders whose ZipCode has no census (zcta5) match.
+	measure 'Orders Without Census Zip' = CALCULATE ( [Orders], ISBLANK ( ZipCensus[zcta5] ) ) + 0
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 6dc20427-118f-4553-a81b-3a5ea49d0588
+
+	/// Distinct order zip codes not found in the census table.
+	measure 'Unmatched Order Zips' = COUNTROWS ( EXCEPT ( VALUES ( Orders[ZipCode] ), ALL ( ZipCensus[zcta5] ) ) ) + 0
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 93efc084-a700-4f0d-94c4-e38afac115e5
+
+	/// Order lines in FREEBIE or #N/A product groups, excluded from profiling.
+	measure 'Excluded Lines (Not Profiled)' = CALCULATE ( [Order Lines], KEEPFILTERS ( Products[IsProfiled] = 0 ) ) + 0
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 06725149-288d-4315-b25e-f6fb993613b4
+
+	/// Census zips with at least 1,000 households.
+	measure 'Eligible Census Zips' = SUM ( ZipCensus[IsEligible] )
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: 82b67f82-b88c-4349-ae62-960c8d2b4868
+
+	/// Subscriber rows whose Tenure is missing, negative or inconsistent with start/stop dates (cut-off 28-Dec-2006).
+	measure 'Invalid Tenure Rows' = [Subscriber Starts] - SUM ( Subscribers[TenureValid] )
+		formatString: #,0
+		displayFolder: 10 Data Quality
+		lineageTag: f1789942-47ef-4964-ba53-3b12abe5854b
+
+	/// Executive summary sentence.
+	measure 'Headline - Executive' = "Revenue £" & FORMAT ( CALCULATE ( [Revenue], REMOVEFILTERS () ) / 1000000, "#,0.0" ) & "M from " & FORMAT ( CALCULATE ( [Orders], REMOVEFILTERS () ), "#,0" ) & " orders; first-year stop rate " & FORMAT ( [Overall Stop Rate Train], "0.0%" ) & " for 2004 starts. Best single-attribute churn model: " & [Best Single-Key] & " (AUC " & FORMAT ( [Best Single-Key AUC], "0.000" ) & ")."
+		displayFolder: 01 Narrative
+		lineageTag: 2fa765ce-7ca5-46af-80be-256ba01e1717
+
+	/// Look-alike page sentence for the selected target zip.
+	measure 'Headline - Look-Alike' =
+			VAR g = [Target Penetration Gap]
+			RETURN "Zip " & [Target Zip Code] & ": penetration " & FORMAT ( [Target Penetration], "0.00%" ) & " vs " & FORMAT ( [Target Neighbour Penetration (k=5)], "0.00%" ) & " implied by its 5 nearest look-alikes — " & IF ( g < 0, "under-penetrated: a growth prospect.", "at or above its look-alike potential." )
+		displayFolder: 01 Narrative
+		lineageTag: b491d5ba-6e80-4492-8f6e-f34a8467491a
+
+	/// Product profiling page sentence.
+	measure 'Headline - Profiling' = "The pre-2016 lookup predicts each zip's 2016 dominant product group correctly in " & FORMAT ( [Profiling Accuracy], "0.0%" ) & " of " & FORMAT ( [Profiling Zips Scored], "#,0" ) & " zips (baseline " & FORMAT ( [Profiling Majority Baseline], "0.0%" ) & ", kappa " & FORMAT ( [Profiling Kappa], "0.00" ) & ")."
+		displayFolder: 01 Narrative
+		lineageTag: 8ab3350d-3f0e-4085-b336-ccb0cf99f0ef
+
+	/// Order value page sentence.
+	measure 'Headline - Order Value' = "Average order value rose " & FORMAT ( [AOV LfL Growth %], "0.0%" ) & " Jan-Sep 2016 vs 2015; the " & SELECTEDVALUE ( 'Order Lookup Key'[Order Key], "Overall" ) & " lookup is off by " & FORMAT ( [AOV Prediction Bias %], "+0.0%;-0.0%" ) & " because value is drifting upward."
+		displayFolder: 01 Narrative
+		lineageTag: cc029a3f-0c67-4197-a6ee-a4f559c261e6
+
+	/// Churn lookup page sentence.
+	measure 'Headline - Churn' = "The " & [Selected Churn Key] & " lookup trained on 2004 predicts a " & FORMAT ( [Predicted Stop Rate (Selected Key)], "0.0%" ) & " first-year stop rate for 2005 starts (actual " & FORMAT ( [Stop Rate Test], "0.0%" ) & ") and ranks risk with AUC " & FORMAT ( [AUC (Selected Key)], "0.000" ) & "."
+		displayFolder: 01 Narrative
+		lineageTag: 74af9629-5670-4fdf-a00d-f54ff2cb7b48
+
+	/// Retention targeting page sentence.
+	measure 'Headline - Targeting' = "Contacting the riskiest " & FORMAT ( [Contact % Value], "0%" ) & " of new starts reaches " & FORMAT ( [Stoppers Reached (Model)], "#,0" ) & " would-be stoppers (" & FORMAT ( [Targeting Lift], "0.00" ) & "x random) for a net value of " & FORMAT ( [Net Value (Model)], "£#,0;-£#,0" ) & "."
+		displayFolder: 01 Narrative
+		lineageTag: 327cffb2-77d4-471c-b441-b9f7e72fb7c0
+
+	/// Alert colour (corporate red).
+	measure 'Colour Alert' = "#E60000"
+		displayFolder: 11 Helpers
+		lineageTag: 319847e0-6973-48e9-9bdc-b7b64f330c79
+
+	/// Favourable colour (teal).
+	measure 'Colour Positive' = "#007C92"
+		displayFolder: 11 Helpers
+		lineageTag: a16cab45-6c04-4232-8a31-208b4c8a65a2
+
+	/// Neutral colour (dark grey).
+	measure 'Colour Neutral' = "#4A4D4E"
+		displayFolder: 11 Helpers
+		lineageTag: 9e216621-27eb-424f-9d18-41c748bbfd64
+
+	/// Conditional colour for the look-alike gap: red when under-penetrated (prospect), teal otherwise.
+	measure 'Colour Penetration Gap' = IF ( [Target Penetration Gap] < 0, [Colour Alert], [Colour Positive] )
+		displayFolder: 11 Helpers
+		lineageTag: 56e39f90-279f-436b-894e-0450e78dbb9d
+
+	/// Teal when targeting net value is positive, red otherwise.
+	measure 'Colour Net Value' = IF ( [Net Value (Model)] >= 0, [Colour Positive], [Colour Alert] )
+		displayFolder: 11 Helpers
+		lineageTag: 4c9ed136-28ae-473e-9713-40c9115c210c
+
+	column _
+		isHidden
+		lineageTag: f5aa8171-1860-4bbd-8c14-bf495aa7fe51
+		isNameInferred
+		sourceColumn: [_]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("_", BLANK())
+

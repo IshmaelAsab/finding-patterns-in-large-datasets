@@ -1,104 +1,68 @@
+/// Order line items (product, ship/bill dates, unit price, units, line total).
 table OrderLines
-	lineageTag: 0ed4284c-8659-400f-b3df-4ab529f2517e
+	lineageTag: 52efd46b-bb1f-4e15-a947-e88ea79ea1b9
 
 	column OrderLineId
 		dataType: int64
-		formatString: 0
-		lineageTag: 81f1d05e-6c62-435c-9680-6c636d05ff12
-		summarizeBy: count
+		lineageTag: 436edbd9-5e3f-45fa-a4ba-ac647fd87c0f
 		sourceColumn: OrderLineId
-
-		annotation SummarizationSetBy = Automatic
 
 	column OrderId
 		dataType: int64
-		formatString: 0
-		lineageTag: a62c274a-6dc5-4b5e-8ccb-471f2ed4e632
-		summarizeBy: none
+		isHidden
+		lineageTag: 80f261b6-c8a0-416a-9a66-3b498448626e
 		sourceColumn: OrderId
-
-		annotation SummarizationSetBy = Automatic
 
 	column ProductId
 		dataType: int64
-		formatString: 0
-		lineageTag: 2c6a5659-afe3-410c-814c-f7c8171266e2
-		summarizeBy: none
+		isHidden
+		lineageTag: 5860add0-0a59-4eeb-af01-9be2c76784bc
 		sourceColumn: ProductId
-
-		annotation SummarizationSetBy = Automatic
 
 	column ShipDate
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 9aa03206-0a9c-44cc-b101-7f527650b21c
+		lineageTag: 8323b394-6916-4175-b1cb-d9bd172949d8
 		summarizeBy: none
 		sourceColumn: ShipDate
 
-		variation Variation
-			isDefault
-			relationship: 6c2abc0a-27fb-4355-b24c-14e5157eef2a
-			defaultHierarchy: LocalDateTable_cecf17dc-dbe9-4703-8b6d-ba0be981dc84.'Date Hierarchy'
+		annotation UnderlyingDateTimeDataType = Date
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column BillDate
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: a16c36d1-9595-4b91-8148-7ab7ea7e983c
+		lineageTag: 2a18c435-33bc-4bca-b642-f78404a4ed7d
 		summarizeBy: none
 		sourceColumn: BillDate
 
-		variation Variation
-			isDefault
-			relationship: e371140b-1393-4eb4-ba53-aac5928f2a4d
-			defaultHierarchy: LocalDateTable_2953f48b-bbf3-4255-b282-c0374a595436.'Date Hierarchy'
+		annotation UnderlyingDateTimeDataType = Date
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column UnitPrice
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
-		lineageTag: 179f695d-8e54-4a8a-932e-7f2e1373015a
-		summarizeBy: sum
+		formatString: "£"#,0.00
+		lineageTag: ce886ff3-03ad-4d73-83bd-1f4bc91ef7eb
 		sourceColumn: UnitPrice
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	column NumUnits
 		dataType: int64
-		formatString: 0
-		lineageTag: aa30d692-02b9-4d79-816a-8b47506cf225
-		summarizeBy: sum
+		lineageTag: f08faca5-4669-4d81-9f3e-e81d3ddf42ac
 		sourceColumn: NumUnits
-
-		annotation SummarizationSetBy = Automatic
 
 	column TotalPrice
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
-		lineageTag: 48d41a38-92bd-43cb-9966-c6ca8d8eb853
-		summarizeBy: sum
+		formatString: "£"#,0.00
+		lineageTag: 3e1c0e61-caa2-4a91-ae66-3eb0e495ca2a
 		sourceColumn: TotalPrice
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	partition OrderLines = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("localhost", "SQLBook"),
-				    dbo_OrderLines = Source{[Schema="dbo",Item="OrderLines"]}[Data]
+				    Source = fnLoadTsv("OrderLines.tsv", {{"OrderLineId", Int64.Type}, {"OrderId", Int64.Type}, {"ProductId", Int64.Type}, {"ShipDate", type date}, {"BillDate", type date}, {"UnitPrice", Currency.Type}, {"NumUnits", Int64.Type}, {"TotalPrice", Currency.Type}})
 				in
-				    dbo_OrderLines
-
-	annotation PBI_ResultType = Table
+				    Source
 

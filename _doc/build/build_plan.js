@@ -11,7 +11,7 @@ const {
 // ---------- Brand palette (corporate red theme, no brand names) ----------
 const RED = "E60000", DARK = "4A4D4E", INK = "25282B", TEAL = "007C92", LIGHT = "F4F4F4", MID = "BEBEBE", WHITE = "FFFFFF";
 const FONT = "Arial";
-const VERSION = "0.2", ISSUED = "14 November 2026", STATUS = "Open questions resolved — awaiting plan approval";
+const VERSION = "0.3", ISSUED = "14 November 2026", STATUS = "Phase 1 complete — awaiting approval for Phase 2";
 
 // ---------- helpers ----------
 const C = [];
@@ -116,7 +116,7 @@ C.push(table(["Dimension", "Plan"], [
   ["Pillars", "P1 Market Look-Alike · P2 Product Profiling · P3 Order-Value Prediction · P4 Churn-Risk Scoring · P5 Bayesian Evidence · P6 Model Robustness & Benchmarking · P7 Targeting Decision"],
   ["Deliverables", "Governed semantic model with _Measures; DAX validation in Python (100% pass at 1e-9); numbered Python notebooks; Python outputs integrated into Power BI; board-level report (corporate-red theme); master documentation and a decision-science walkthrough (.docx + .pdf)."],
   ["Constraints", "Strict phase gates with approval. Both the Power BI model and Python read only the offline extracts in _Data\\raw (no database connection). Backups before every model or report change. No brand names, logos or meta-references."],
-  ["Status", "Phase 0 (review and plan) complete. All 12 open questions answered on 14-Nov-2026 (Section 8). Awaiting formal approval to start Phase 1."],
+  ["Status", "Phase 0 approved 14-Nov-2026. Phase 1 (model foundations) complete: offline-sourced model, 9 relationships, 11 helper tables, 150 measures in 14 numbered folders, all tested. Awaiting approval to start Phase 2 (DAX validation in Python)."],
 ], [2400, 6960]));
 
 // ======================= 1 SOLUTION OVERVIEW ==========================
@@ -317,7 +317,19 @@ C.push(table(["Outcome", "Success test", "Decision it informs"], [
   ["Every DAX measure validated in Python", "100% pass at 1e-9 tolerance", "Board can rely on the numbers"],
 ], [3300, 3100, 2960]));
 C.push(caption("Table 9 — Expected outcomes and success tests"));
-C.push(H2("5.1 Strategic summary"));
+C.push(H2("5.1 Early evidence from Phase 1 (provisional)"));
+C.push(P("The DAX measures built in Phase 1 already reproduce the reference models on this data. These figures are provisional: they will be independently re-computed in Python (Phase 2) and tested formally with confidence intervals and decision rules (Phase 3) before any hypothesis verdict is recorded."));
+C.push(table(["Area", "Phase 1 DAX result", "Early read", "Hypothesis"], [
+  ["Look-alike", "Zip 10021 has the highest penetration (8.19%) among 10,170 look-alike zips; its 5 nearest z-score neighbours average 2.79%.", "Same seed zip as the reference; strong market stands well above its look-alikes.", "H1, H2"],
+  ["Profiling", "Pre-2016 lookup matches the 2016 dominant group in 37.4% of 4,727 zips vs a 40.3% majority baseline; kappa 0.05. BOOK vs Not-BOOK accuracy 55.4%.", "The multi-class lookup does not beat the baseline: likely a rejection, which is itself a finding.", "H3, H4"],
+  ["Order value", "AOV Jan-Sep 2016 £113.19 vs £87.05 Jan-Sep 2015 (+30.0%). All eight lookups under-predict 2016 by 19-23%.", "Strong drift; models must be judged on ranking, not level.", "H5, H6"],
+  ["Churn lookups", "Out-of-time AUC (2005 starts): MonthlyFee 0.599, Market 0.563, Channel 0.547, RatePlan 0.533, Start Month 0.511.", "Matches the reference ranking: MonthlyFee strongest, start month near random.", "H7"],
+  ["Naive Bayes", "Market x Channel independence holds in most cells; largest residual Gotham-Chain +11.8 points.", "Interactions are concentrated in a few cells.", "H9"],
+  ["Robustness", "228 Market x Channel x Fee cells (2004); 110 below 500 starts but holding only 1.5% of starts; largest cell 15.0%.", "Sparse cells are many but small; fallback rule will affect few subscribers.", "H8"],
+  ["Targeting", "At 20% contact the MonthlyFee lookup reaches 96,109 stoppers (1.40x random). Break-even stop risk 19.8% at £20 offer, 20% save, 12 x fee.", "Base rate (26.6%) is above break-even, so even broad contact pays at default economics.", "H11"],
+], [1300, 3700, 3000, 1360]));
+C.push(caption("Table 9a — Provisional Phase 1 results (to be validated)"));
+C.push(H2("5.2 Strategic summary"));
 C.push(P("The solution gives leadership three things: a ranked list of where to grow, a ranked list of whom to keep, and evidence of how much to trust each ranking. It is deliberately explainable: every score can be traced to a lookup cell or an odds ratio a manager can read."));
 
 // ======================= 6 TECHNICAL SPEC ==========================
@@ -332,6 +344,26 @@ C.push(table(["Change", "Detail"], [
   ["Python tables (Phase 4)", "Zip Analytics (1 row per zip: penetration, tertile, neighbours, implied penetration, flag, dominant group); Subscriber Segment Scores (1 row per Market × Channel × RatePlan × FeeBand × StartMonth: model scores); Model Results (long: result_set, item, series, value, sort orders); Hypothesis Results."],
 ], [2000, 7360]));
 C.push(caption("Table 10 — Proposed model changes"));
+C.push(H3("As built in Phase 1 (14-Nov-2026)"));
+C.push(table(["Item", "As built"], [
+  ["Backup", "_backup\\phase1_before_20261114 (SemanticModel and Report definitions) and a zip of the same."],
+  ["Source", "Every table reads _Data\\raw\\*.tsv through the DataFolder parameter and the shared fnLoadTsv function (empty field = null, bcp NUL marker = empty text, en-US typing). Row counts and revenue reconcile exactly to the original SQL-sourced model."],
+  ["Staging queries", "stgCensus, stgOrderKeys, stgCustomerKeys, stgZipHouseholds: one file per query so ZipCensus only combines staging results (Power Query formula firewall)."],
+  ["Tables", "9 data tables (Calendar, Campaigns, Customers, OrderLines, Orders, Products, Subscribers, ZipCensus, ZipCounty) and 11 helper tables (_Measures, Pillars, Contact %, Offer Cost, Save Rate, Value Months, Target Zip, Predicted Group, Actual Group, Churn Lookup Key, Order Lookup Key)."],
+  ["Removed", "6 auto date tables and the template (auto date/time off); 644 of 666 ZipCensus columns (22 kept, including MedianHValue for clustering); Customers[FirstName]; 14 unused Calendar weekday-count and holiday-flag columns."],
+  ["Power Query columns", "Orders: OrderYear, OrderMonth, IsJanSep, IsZeroValue. Products: IsProfiled. Subscribers: StartYear, StartMonth, Is1YrStop, ModelSet(+Sort), FeeBand(+Sort), TenureValid. ZipCensus: IsEligible and static look-alike columns LA Households, Is Look-Alike Set, LA Penetration, LA Rank, LA Tertile, LA Income Z, LA College Z. Calendar: Year Month, YearMonthKey."],
+  ["Relationships", "9 single-direction: OrderLines to Orders and Products; Orders to Campaigns, Customers, ZipCensus, ZipCounty and Calendar; Subscribers StartDate to Calendar (active) and StopDate to Calendar (inactive). Calendar marked as date table."],
+  ["Measures", "150 in _Measures, each with description, format string and numbered folder. Folder 09 Statistics is reserved for Python-fed statistics in Phase 4."],
+  ["Deferred to Phase 4", "Decile, Percentile, Model Selector and KPI Order helper tables: they only make sense once Python outputs (scored deciles, model results) are integrated."],
+  ["Catalogue", "_staging\\extract_tmdl_catalog.py parses the saved TMDL into _staging\\catalog (measures, columns, tables, relationships). _Data\\build_manifest.py rebuilt the manifest for all 9 extracts."],
+], [2000, 7360]));
+C.push(caption("Table 10a — Model as built in Phase 1"));
+C.push(H3("Design decisions taken during Phase 1"));
+B("**Static look-alike columns in Power Query, not DAX.** Ranking 10,170 zips inside a measure, or as calculated columns, timed out. They are computed once per refresh in Power Query; the dynamic DAX penetration equals the static column for every zip (maximum difference 0).");
+B("**Profiling excludes #N/A as well as FREEBIE** (9 lines), a small deviation from the reference SQL, which excludes only FREEBIE.");
+B("**Lookups are trained on the full population** (REMOVEFILTERS), so report slicers select the evaluation segment without turning a one-key lookup into a multi-key one.");
+B("**AUC is the Mann-Whitney statistic with ties counted one half**, computed exactly from lookup cells; Python will reproduce the same definition.");
+B("**Prior-year measures stop at the last order date**, so 2016 (to 20-Sep) is compared with 1-Jan to 20-Sep 2015.");
 C.push(H2("6.2 Measures by display folder"));
 C.push(P("All measures live in _Measures, each with a description and format string, using DIVIDE for ratios and variables over repetition. Time intelligence is guarded with a last-data-date check so future dates return blank."));
 C.push(table(["Folder", "Measures (indicative)"], [
@@ -348,7 +380,7 @@ C.push(table(["Folder", "Measures (indicative)"], [
   ["10 Data Quality", "Raw vs Model Rows; Excluded Rows by Rule; Unmatched Zips; Anonymous Orders"],
   ["11 Helpers", "Colour rules (alert/positive); selected-value labels; sort helpers"],
 ], [2000, 7360]));
-C.push(caption("Table 11 — Measure catalogue by folder (final list confirmed in Phase 1)"));
+C.push(caption("Table 11 — Measure catalogue by folder (indicative; as built: 00 Base 13, 01 Narrative 6, 02 Look-Alike 20, 03 Profiling 16, 04 Order Value 24, 05 Churn 24, 06 Bayesian 8, 07 Robustness 6, 08 Targeting 21, 10 Data Quality 7, 11 Helpers 5 = 150)"));
 C.push(H2("6.3 Folder structure"));
 C.push(table(["Folder", "Contents"], [
   ["_Data\\raw", "Offline TSV extracts (9 files) + regenerated _manifest.csv (rows, bytes, SHA-256). Single source for both Power BI and Python."],
@@ -394,12 +426,15 @@ C.push(table(["Risk", "Likelihood", "Impact", "Mitigation"], [
   ["Python packages missing (pandas not installed)", "High", "Low", "Create a virtual environment from requirements.txt in Phase 2"],
   ["Large model (5.07M Subscribers rows imported from a 316 MB TSV)", "Medium", "Medium", "Import only needed columns; type in Power Query; integer keys; refresh only changed tables"],
   ["Offline extracts drift from the source database", "Low", "Medium", "Re-run run_extract.cmd and compare manifest checksums before each refresh"],
+  ["Large refreshes exceed the modelling-tool time limit", "High", "Low", "Run full refreshes in Power BI Desktop; use the tool for metadata and DAX queries only"],
+  ["Power Query formula firewall when combining files", "Medium", "Medium", "One source per staging query; combine only staging results"],
 ], [3200, 1100, 1000, 4060]));
 C.push(caption("Table 14 — Risk register"));
 C.push(H2("7.4 Delivery log"));
 C.push(table(["Date", "Phase", "Entry"], [
   ["14-Nov-2026", "0", "Project reviewed; live model audited (15 tables, 0 measures, 9 relationships, 1 blank page); offline extracts reconciled to model row counts; 27 reference patterns reviewed; catalogue T01–T29, hypotheses H1–H11 and roadmap drafted. Awaiting sign-off."],
   ["14-Nov-2026", "0", "v0.2: all 12 open questions answered (Table 15). Scope confirmed as data mining models; telco file and its benchmark technique removed; model to read offline TSVs; ZipCounty added; removals approved; thresholds, 500-row minimum cell, Jan–Sep like-for-like test, £20 / 20% economics and per-phase commits approved. Awaiting formal plan approval."],
+  ["14-Nov-2026", "1", "Plan approved. Backup taken; model repointed to offline TSVs; auto date tables and unused columns removed; ZipCounty added; 9 relationships, 11 helper tables and 150 measures created and tested at total, year, zip, market x channel, product group and lookup-key grains. Fixes during testing: month lookups, prior-year windows, households performance, headline format, firewall-safe staging queries. TMDL verified on disk; catalogue and manifest generated. Awaiting approval for Phase 2."],
 ], [1500, 900, 6960]));
 
 // ======================= 8 OPEN QUESTIONS ==========================

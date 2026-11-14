@@ -1,0 +1,14 @@
+/// What-if: share of test-period starts contacted by the retention programme (default 20%).
+table 'Contact %'
+	lineageTag: 8230a776-42cc-404b-ac09-1ae894861d99
+
+	column 'Contact %'
+		formatString: 0%
+		lineageTag: 7da36344-c9fe-4c7e-965c-3efb96b191c9
+		isNameInferred
+		sourceColumn: [Contact %]
+
+	partition 'Contact %' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(1, 20, 1), "Contact %", [Value] / 20)
+

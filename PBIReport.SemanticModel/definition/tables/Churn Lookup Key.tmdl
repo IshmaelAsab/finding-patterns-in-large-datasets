@@ -1,0 +1,20 @@
+/// Selector for the single-attribute first-year stop lookup model (reference patterns 14-19).
+table 'Churn Lookup Key'
+	lineageTag: 2a28d2dd-5af3-468b-944f-62023d002829
+
+	column 'Lookup Key'
+		lineageTag: f04b177b-63fd-430a-b92b-7eb9c01359d5
+		isNameInferred
+		sourceColumn: [Lookup Key]
+		sortByColumn: 'Lookup Key Sort'
+
+	column 'Lookup Key Sort'
+		isHidden
+		lineageTag: d5d693e8-c788-4212-8daf-43834de46c94
+		isNameInferred
+		sourceColumn: [Lookup Key Sort]
+
+	partition 'Churn Lookup Key' = calculated
+		mode: import
+		source = DATATABLE("Lookup Key", STRING, "Lookup Key Sort", INTEGER, {{"Channel", 1}, {"Market", 2}, {"RatePlan", 3}, {"MonthlyFee", 4}, {"Start Month", 5}})
+

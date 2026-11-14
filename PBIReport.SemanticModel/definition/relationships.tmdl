@@ -1,42 +1,37 @@
-relationship 7cec0a94-914b-4ceb-8457-fc492175f872
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Calendar.Date
-	toColumn: LocalDateTable_63a361d3-b3c3-4aaa-8909-2d3841856d73.Date
-
-relationship 6c2abc0a-27fb-4355-b24c-14e5157eef2a
-	joinOnDateBehavior: datePartOnly
-	fromColumn: OrderLines.ShipDate
-	toColumn: LocalDateTable_cecf17dc-dbe9-4703-8b6d-ba0be981dc84.Date
-
-relationship e371140b-1393-4eb4-ba53-aac5928f2a4d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: OrderLines.BillDate
-	toColumn: LocalDateTable_2953f48b-bbf3-4255-b282-c0374a595436.Date
-
-relationship 6230fb81-99c2-4f92-bc7f-2a1108a238af
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Orders.OrderDate
-	toColumn: LocalDateTable_b26494ad-9c76-4e9f-9d5d-460c4b7dcb1d.Date
-
-relationship 41cbb3bc-06f2-422d-b0c5-68544e36d3b5
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Subscribers.StartDate
-	toColumn: LocalDateTable_44d392ff-0fe5-412d-b644-b311953a0f7a.Date
-
-relationship 4fa1e943-e03b-42a6-95a6-66ce57656a2d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Subscribers.StopDate
-	toColumn: LocalDateTable_22223d3d-03da-45ab-8fd2-5e8f5c9b7d84.Date
-
-relationship AutoDetected_72f4c65b-6734-49bf-a792-3ffdf198bfb3
-	fromColumn: Orders.CampaignId
-	toColumn: Campaigns.CampaignId
-
-relationship AutoDetected_d667a2f0-7800-49fe-b5c1-54b5119e4b1d
+relationship OrderLines_OrderId_Orders_OrderId
 	fromColumn: OrderLines.OrderId
 	toColumn: Orders.OrderId
 
-relationship AutoDetected_d35c2a44-8c0d-4be1-a1cc-0deaf872f0e0
+relationship OrderLines_ProductId_Products_ProductId
 	fromColumn: OrderLines.ProductId
 	toColumn: Products.ProductId
+
+relationship Orders_CampaignId_Campaigns_CampaignId
+	fromColumn: Orders.CampaignId
+	toColumn: Campaigns.CampaignId
+
+relationship Orders_CustomerId_Customers_CustomerId
+	fromColumn: Orders.CustomerId
+	toColumn: Customers.CustomerId
+
+relationship Orders_ZipCode_ZipCensus_zcta5
+	fromColumn: Orders.ZipCode
+	toColumn: ZipCensus.zcta5
+
+relationship Orders_ZipCode_ZipCounty_ZipCode
+	fromColumn: Orders.ZipCode
+	toColumn: ZipCounty.ZipCode
+
+relationship Orders_OrderDate_Calendar_Date
+	fromColumn: Orders.OrderDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StartDate_Calendar_Date
+	fromColumn: Subscribers.StartDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StopDate_Calendar_Date
+	isActive: false
+	fromColumn: Subscribers.StopDate
+	toColumn: Calendar.Date
 

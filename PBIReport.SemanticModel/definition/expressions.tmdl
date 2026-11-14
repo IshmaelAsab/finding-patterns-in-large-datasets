@@ -1,0 +1,23 @@
+/// Folder holding the offline UTF-8 tab-separated extracts (_Data\raw). Change this one value to move the data.
+expression DataFolder = "C:\Users\hp\Projects\finding-patterns-in-large-datasets\_Data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 608f775a-cde1-44c9-9abc-5a9d36c2bd5c
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+/// Loads one offline extract: tab-separated UTF-8 with header. Keeps and types the listed columns (culture en-US). Empty fields become null (SQL NULL); bcp NUL markers become empty text (SQL empty string).
+expression fnLoadTsv =
+		(fileName as text, columnTypes as list) as table =>
+		let
+		    Nul = Character.FromNumber(0),
+		    Source = Csv.Document(File.Contents(DataFolder & fileName), [Delimiter = "#(tab)", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Wanted = List.Transform(columnTypes, each _{0}),
+		    Selected = Table.SelectColumns(Promoted, Wanted),
+		    Cleaned = Table.TransformColumns(Selected, List.Transform(Wanted, (c) => {c, each if _ = "" then null else if Text.Contains(_, Nul) then Text.Replace(_, Nul, "") else _})),
+		    Typed = Table.TransformColumnTypes(Cleaned, columnTypes, "en-US")
+		in
+		    Typed
+	lineageTag: 72c8cfda-3e65-4643-826e-c4fa296ff74a
+	queryGroup: Functions
+

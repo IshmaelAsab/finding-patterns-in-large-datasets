@@ -1,118 +1,100 @@
+/// Order headers (Oct-2009 to 20-Sep-2016). Adds OrderYear, OrderMonth, IsJanSep (like-for-like test window) and IsZeroValue in Power Query.
 table Orders
-	lineageTag: 1200a4bc-8835-4a3a-bbba-22ad756a485a
+	lineageTag: fe0be69c-3507-48f3-924d-e0739886ee42
 
 	column OrderId
 		dataType: int64
-		formatString: 0
-		lineageTag: 0c394b9a-3906-41de-a19c-acc1ae963c30
-		summarizeBy: none
+		lineageTag: 25b0162a-50b7-4a6c-8c04-6b6722266f3c
 		sourceColumn: OrderId
-
-		annotation SummarizationSetBy = Automatic
 
 	column CustomerId
 		dataType: int64
-		formatString: 0
-		lineageTag: d06f62f5-2919-47d1-b48a-9a74c9dd18af
-		summarizeBy: count
+		isHidden
+		lineageTag: d1dceda1-f7cc-44ee-aa50-5b5831519bc1
 		sourceColumn: CustomerId
-
-		annotation SummarizationSetBy = Automatic
 
 	column CampaignId
 		dataType: int64
-		formatString: 0
-		lineageTag: 2954d2d0-77b9-4f55-8308-b8cac916e1da
-		summarizeBy: none
+		isHidden
+		lineageTag: d11bb231-01ba-4126-895f-6a33a59dccca
 		sourceColumn: CampaignId
-
-		annotation SummarizationSetBy = Automatic
 
 	column OrderDate
 		dataType: dateTime
-		formatString: Long Date
-		lineageTag: 1a5ceb89-f4b4-4147-a9e0-451c93e807a4
+		formatString: dd mmm yyyy
+		lineageTag: cf25b23e-a4f1-4ae6-b31a-89dc0d73cf68
 		summarizeBy: none
 		sourceColumn: OrderDate
 
-		variation Variation
-			isDefault
-			relationship: 6230fb81-99c2-4f92-bc7f-2a1108a238af
-			defaultHierarchy: LocalDateTable_b26494ad-9c76-4e9f-9d5d-460c4b7dcb1d.'Date Hierarchy'
+		annotation UnderlyingDateTimeDataType = Date
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column City
 		dataType: string
-		lineageTag: 14c1e0fd-f652-4d27-8e51-49c7446cd914
-		summarizeBy: none
+		lineageTag: 5c8e6d81-600d-4af8-a6a2-9c21651f55f9
 		sourceColumn: City
-
-		annotation SummarizationSetBy = Automatic
 
 	column State
 		dataType: string
-		lineageTag: ad973b55-7eb4-49b7-a1f7-4c7b38e09f52
-		summarizeBy: none
+		lineageTag: 27647480-0afa-479a-98a7-8ab4c66783a9
 		sourceColumn: State
-
-		annotation SummarizationSetBy = Automatic
 
 	column ZipCode
 		dataType: string
-		lineageTag: bad2bd00-9444-40b5-bfb0-285a86c53919
-		summarizeBy: none
+		lineageTag: 40f43433-89ec-406e-a4a1-c0e39a838af3
 		sourceColumn: ZipCode
-
-		annotation SummarizationSetBy = Automatic
 
 	column PaymentType
 		dataType: string
-		lineageTag: 8e2d7223-9579-48ab-a487-7160cbd4c7ca
-		summarizeBy: none
+		lineageTag: 5cf8f548-8752-48a2-9eb7-bb01582198be
 		sourceColumn: PaymentType
-
-		annotation SummarizationSetBy = Automatic
 
 	column TotalPrice
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
-		lineageTag: 42fb289c-f1a0-4ba1-95ad-6202fa76d806
-		summarizeBy: sum
+		formatString: "£"#,0.00
+		lineageTag: d421a1d6-6018-4a4f-839b-ecca30dcbe8d
 		sourceColumn: TotalPrice
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	column NumOrderLines
 		dataType: int64
-		formatString: 0
-		lineageTag: 60076b55-e0b0-4165-b34e-2cf6b3f16640
-		summarizeBy: sum
+		lineageTag: cafd0d98-9e87-4cb1-bb14-af55c8dd2494
 		sourceColumn: NumOrderLines
-
-		annotation SummarizationSetBy = Automatic
 
 	column NumUnits
 		dataType: int64
-		formatString: 0
-		lineageTag: dfd619f1-3cc1-444a-886e-f532c2803578
-		summarizeBy: sum
+		lineageTag: a0aad71f-4955-4576-a7d6-a2ca88134933
 		sourceColumn: NumUnits
 
-		annotation SummarizationSetBy = Automatic
+	column OrderYear
+		dataType: int64
+		lineageTag: ffab5784-5720-468a-b941-df0b9bb841a6
+		sourceColumn: OrderYear
+
+	column OrderMonth
+		dataType: int64
+		lineageTag: 5d947244-442e-4ea3-9419-224f89db8163
+		sourceColumn: OrderMonth
+
+	column IsJanSep
+		dataType: int64
+		lineageTag: 50edbbd9-5751-4121-ab1a-d344e51fc17e
+		sourceColumn: IsJanSep
+
+	column IsZeroValue
+		dataType: int64
+		lineageTag: 660ff3c2-a2e3-4a6b-bb79-f455207c2d38
+		sourceColumn: IsZeroValue
 
 	partition Orders = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("localhost", "SQLBook"),
-				    dbo_Orders = Source{[Schema="dbo",Item="Orders"]}[Data]
+				    Source = fnLoadTsv("Orders.tsv", {{"OrderId", Int64.Type}, {"CustomerId", Int64.Type}, {"CampaignId", Int64.Type}, {"OrderDate", type date}, {"City", type text}, {"State", type text}, {"ZipCode", type text}, {"PaymentType", type text}, {"TotalPrice", Currency.Type}, {"NumOrderLines", Int64.Type}, {"NumUnits", Int64.Type}}),
+				    OrderYear = Table.AddColumn(Source, "OrderYear", each Date.Year([OrderDate]), Int64.Type),
+				    OrderMonth = Table.AddColumn(OrderYear, "OrderMonth", each Date.Month([OrderDate]), Int64.Type),
+				    IsJanSep = Table.AddColumn(OrderMonth, "IsJanSep", each if [OrderMonth] <= 9 then 1 else 0, Int64.Type),
+				    IsZeroValue = Table.AddColumn(IsJanSep, "IsZeroValue", each if [TotalPrice] = 0 then 1 else 0, Int64.Type)
 				in
-				    dbo_Orders
-
-	annotation PBI_ResultType = Table
+				    IsZeroValue
 

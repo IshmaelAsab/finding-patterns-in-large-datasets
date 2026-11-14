@@ -1,66 +1,49 @@
+/// Products and product groups. IsProfiled = 1 excludes FREEBIE and #N/A from profiling models (reference rule).
 table Products
-	lineageTag: 40456847-729b-4aae-8dc7-f43a5e47a35c
+	lineageTag: 083b30dd-d248-43c0-b8b1-8777f63ca950
 
 	column ProductId
 		dataType: int64
-		formatString: 0
-		lineageTag: ebe85004-14e5-47bc-91be-cb02eee5f15b
-		summarizeBy: none
+		lineageTag: c3d3f432-41f2-4214-a1eb-439fd9a28b8e
 		sourceColumn: ProductId
-
-		annotation SummarizationSetBy = Automatic
 
 	column Name
 		dataType: string
-		lineageTag: 3955469d-97cd-4bca-89a5-9d5164b7ac8d
-		summarizeBy: none
+		lineageTag: ed9733e2-7342-498e-a6e2-6eafd675acd1
 		sourceColumn: Name
-
-		annotation SummarizationSetBy = Automatic
 
 	column GroupCode
 		dataType: string
-		lineageTag: fb89a7b9-fbe3-473e-b408-16f9b211841c
-		summarizeBy: none
+		lineageTag: dd35fbab-9eff-4525-b16f-b2ddb1cfd120
 		sourceColumn: GroupCode
-
-		annotation SummarizationSetBy = Automatic
 
 	column GroupName
 		dataType: string
-		lineageTag: 00fe06c4-8803-4e52-a15c-1374bfb1b311
-		summarizeBy: none
+		lineageTag: c1111b99-d65b-4615-95ea-83247d3e55e4
 		sourceColumn: GroupName
-
-		annotation SummarizationSetBy = Automatic
 
 	column IsInStock
 		dataType: string
-		lineageTag: 5b3dfda2-9757-45f8-8bd4-6d0d8f949c0c
-		summarizeBy: none
+		lineageTag: f68436e4-e684-4dee-9974-d1524e535a22
 		sourceColumn: IsInStock
-
-		annotation SummarizationSetBy = Automatic
 
 	column FullPrice
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
-		lineageTag: 5aa3fbd0-fc6e-4deb-980f-cec17f53fdb8
-		summarizeBy: none
+		formatString: "£"#,0.00
+		lineageTag: c354ed9a-fee6-4128-8da0-cb51086bb1f8
 		sourceColumn: FullPrice
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+	column IsProfiled
+		dataType: int64
+		lineageTag: 0a047d09-4612-4eaa-8561-a6230033f978
+		sourceColumn: IsProfiled
 
 	partition Products = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("localhost", "SQLBook"),
-				    dbo_Products = Source{[Schema="dbo",Item="Products"]}[Data]
+				    Source = fnLoadTsv("Products.tsv", {{"ProductId", Int64.Type}, {"Name", type text}, {"GroupCode", type text}, {"GroupName", type text}, {"IsInStock", type text}, {"FullPrice", Currency.Type}}),
+				    IsProfiled = Table.AddColumn(Source, "IsProfiled", each if [GroupName] = "FREEBIE" or [GroupName] = "#N/A" or [GroupName] = null then 0 else 1, Int64.Type)
 				in
-				    dbo_Products
-
-	annotation PBI_ResultType = Table
+				    IsProfiled
 

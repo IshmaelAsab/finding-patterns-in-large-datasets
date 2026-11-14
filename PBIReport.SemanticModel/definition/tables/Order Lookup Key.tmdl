@@ -1,0 +1,20 @@
+/// Selector for the order-value lookup model (reference patterns 8-12).
+table 'Order Lookup Key'
+	lineageTag: e994f59b-ce26-4344-addd-cc2860f6a7c8
+
+	column 'Order Key'
+		lineageTag: 0cd0bbc1-ebfa-46b7-ba3c-47d8fa7a36b6
+		isNameInferred
+		sourceColumn: [Order Key]
+		sortByColumn: 'Order Key Sort'
+
+	column 'Order Key Sort'
+		isHidden
+		lineageTag: 45b80250-f6c0-4111-ad32-cad0fc485871
+		isNameInferred
+		sourceColumn: [Order Key Sort]
+
+	partition 'Order Lookup Key' = calculated
+		mode: import
+		source = DATATABLE("Order Key", STRING, "Order Key Sort", INTEGER, {{"Overall", 1}, {"State", 2}, {"ZipCode", 3}, {"Channel", 4}, {"Month", 5}, {"PaymentType", 6}, {"Month x ZipCode", 7}, {"Channel x Payment x Gender", 8}})
+

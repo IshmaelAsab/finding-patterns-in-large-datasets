@@ -1,0 +1,14 @@
+/// What-if: cost per retention offer in GBP (default 20).
+table 'Offer Cost'
+	lineageTag: 171e0e35-e85a-4c40-914a-4210b47f009d
+
+	column 'Offer Cost'
+		formatString: "£"#,0
+		lineageTag: 37b0cd01-90b1-4fba-ab45-b252807b3e8c
+		isNameInferred
+		sourceColumn: [Offer Cost]
+
+	partition 'Offer Cost' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 100, 5), "Offer Cost", [Value])
+

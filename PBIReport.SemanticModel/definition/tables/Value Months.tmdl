@@ -1,0 +1,13 @@
+/// What-if: months of monthly fee counted as the value of a retained subscriber (default 12).
+table 'Value Months'
+	lineageTag: aceba0d2-af85-4e5c-9b21-5c662566cb5c
+
+	column 'Value Months'
+		lineageTag: 2c084b1b-ebb3-4166-a762-65caee1b9cf5
+		isNameInferred
+		sourceColumn: [Value Months]
+
+	partition 'Value Months' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(3, 36, 3), "Value Months", [Value])
+
