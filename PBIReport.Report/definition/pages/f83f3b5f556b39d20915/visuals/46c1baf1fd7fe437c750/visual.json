@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "46c1baf1fd7fe437c750",
   "position": {
     "x": 16,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Subscribers.Market",
-              "nativeQueryRef": "Market",
-              "active": true
+              "nativeQueryRef": "Market"
             }
           ]
         }

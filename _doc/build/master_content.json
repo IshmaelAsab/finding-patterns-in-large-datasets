@@ -1,0 +1,5803 @@
+{
+ "totals": {
+  "Active Subscribers": "2390959",
+  "Customers": "189559",
+  "Data As-Of": "Orders to 20 Sep 2016  ·  Subscribers to 28 Dec 2006",
+  "Households": "156258",
+  "Last Order Date": "2016-09-20T00:00:00",
+  "Last Start Date": "2006-12-28T00:00:00",
+  "Order Lines": "286017",
+  "Orders": "192983",
+  "Revenue": "13708896.3",
+  "Stops": "2677076",
+  "Stops by Stop Date": "2677076",
+  "Subscriber Starts": "5068035",
+  "Units": "435384",
+  "Headline - Churn": "The Channel lookup trained on 2004 predicts a 27.2% first-year stop rate for 2005 starts (actual 26.6%) and ranks risk with AUC 0.547.",
+  "Headline - Executive": "Revenue £13.7M from 192,983 orders; first-year stop rate 28.0% for 2004 starts. Best single-attribute churn model: MonthlyFee (AUC 0.599).",
+  "Headline - Hypotheses": "8 of 11 hypotheses supported, 1 partly supported, 2 rejected under rules fixed before the analysis.",
+  "Headline - Look-Alike": "Zip 10021: penetration 8.19% vs 2.79% implied by its 5 nearest look-alikes — at or above its look-alike potential.",
+  "Headline - Order Value": "Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Overall lookup is off by -23.1% because value is drifting upward.",
+  "Headline - Profiling": "The pre-2016 lookup predicts each zip's 2016 dominant product group correctly in 37.4% of 4,727 zips (baseline 40.3%, kappa 0.05).",
+  "Headline - Prospects": "548 prospect zips (5.4% of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add 32,356 ordering households.",
+  "Headline - Retention Plan": "Contact 42 of 84 segments (39% of new starts): realised net value £12,322,164 on 2005 starts at a £20 offer and 20% save rate.",
+  "Headline - Targeting": "Contacting the riskiest 20% of new starts reaches 76,649 would-be stoppers (1.12x random) for a net value of £2,583,394.",
+  "Avg College Share": "0.29458437578201546",
+  "Avg Median HH Income": "57359.5043",
+  "Census Households": "109756482",
+  "College Mean (LA)": "0.3233204523107165",
+  "College SD (LA)": "0.16880582599004942",
+  "College Z": null,
+  "Household Penetration": "0.0013573412456860635",
+  "Income Mean (LA)": "61826.479449360864",
+  "Income SD (LA)": "25866.464532501763",
+  "Income Z": null,
+  "Look-Alike Zips": "10170",
+  "Ordering Households": "148977",
+  "Penetration Rank": null,
+  "Penetration Tertile": null,
+  "Raw Distance to Target": null,
+  "Target Neighbour Penetration (k=5)": "0.02790214225464488",
+  "Target Penetration": "0.0818753475638448",
+  "Target Penetration Gap": "0.053973205309199926",
+  "Target Zip Code": "10021",
+  "Z Distance to Target": null,
+  "Binary Accuracy": "0.5536280939284959",
+  "Binary Balanced Accuracy": "0.5323697191935006",
+  "Confusion Row %": "1.0",
+  "Confusion Zips": "4727",
+  "Dominant Binary Group": "Not-BOOK",
+  "Dominant Group": "BOOK",
+  "Dominant Group 2016": "BOOK",
+  "Dominant Group Pre-2016": "BOOK",
+  "Dominant Group Share": "0.4389090274681606",
+  "Group Line Share": "1.0",
+  "Profiled Lines": "257935",
+  "Profiling Accuracy": "0.3740215781679712",
+  "Profiling Balanced Accuracy": "0.1807415925955687",
+  "Profiling Kappa": "0.050447061711535415",
+  "Profiling Majority Baseline": "0.4025809181298921",
+  "Profiling Zips Scored": "4727",
+  "AOV": "71.0368",
+  "AOV Full Year 2015": "86.0693",
+  "AOV LfL Growth %": "0.30037887839129473",
+  "AOV PY": "66.11",
+  "AOV Prediction Bias %": "-0.23099335384691497",
+  "AOV Test": "113.1933",
+  "AOV Train": "87.0464",
+  "AOV Train (All)": "87.0464",
+  "AOV YoY %": "0.07452427771895326",
+  "Actual AOV (Selected Key)": "113.1933",
+  "Orders Test": "15497",
+  "Orders Train": "18736",
+  "Predicted AOV (Selected Key)": "87.0464",
+  "Revenue PY": "10873568.38",
+  "Revenue YoY %": "0.2607541352492051",
+  "AOV Test (Known Customer)": "112.6646",
+  "Orders Test (Known Customer)": "15030",
+  "Pred AOV - Channel": "88.2608",
+  "Pred AOV - Channel x Payment x Gender": "89.5983",
+  "Pred AOV - Month": "88.0489",
+  "Pred AOV - Month x ZipCode": "91.2989",
+  "Pred AOV - PaymentType": "89.5767",
+  "Pred AOV - State": "86.7929",
+  "Pred AOV - ZipCode": "88.843",
+  "AUC (Selected Key)": "0.5466577986228116",
+  "Best Single-Key": "MonthlyFee",
+  "Best Single-Key AUC": "0.5992155589657415",
+  "Calibration Gap (Selected Key)": "0.005758393300761333",
+  "First-Year Stop Rate": "0.18791168569277836",
+  "First-Year Stops": "952343",
+  "First-Year Stops Test": "343617",
+  "Overall Stop Rate Train": "0.27961089487169577",
+  "Predicted Stop Rate (Selected Key)": "0.2715473397812818",
+  "Selected Churn Key": "Channel",
+  "Starts Test": "1292819",
+  "Starts Train": "1112707",
+  "Stop Rate Test": "0.2657889464805205",
+  "Stop Rate Train": "0.27961089487169577",
+  "AUC - Channel": "0.5466577986228116",
+  "AUC - Market": "0.5631064268509417",
+  "AUC - MonthlyFee": "0.5992155589657415",
+  "AUC - RatePlan": "0.5328872528075708",
+  "AUC - Start Month": "0.5106672671671476",
+  "Pred Stop Rate - Channel": "0.2715473397812818",
+  "Pred Stop Rate - Market": "0.27114462139474554",
+  "Pred Stop Rate - MonthlyFee": "0.231163007816417",
+  "Pred Stop Rate - RatePlan": "0.2784868760518231",
+  "Pred Stop Rate - Start Month": "0.2898131223861918",
+  "Likelihood Ratio": "1.0",
+  "NB Predicted Odds (Market x Channel)": null,
+  "NB Predicted Probability (Market x Channel)": null,
+  "NB Residual (Market x Channel)": null,
+  "Non-Stops Train": "801582",
+  "Overall Odds (Train)": "0.3881387057094595",
+  "Stop Odds (Train)": "0.3881387057094595",
+  "Stops Train": "311125",
+  "Largest Cell Share": "0.14987503448796494",
+  "Lookup Cells (Train)": "228",
+  "Min Cell Size": "500",
+  "Small Cells %": "0.4824561403508772",
+  "Small Cells (Train)": "110",
+  "Starts in Small Cells %": "0.014603125530800112",
+  "Break-even Stop Risk": "0.19768525016290964",
+  "Capture Rate (Model)": "0.22306590421752132",
+  "Contact % Value": "0.2",
+  "Contacted": "258564.0",
+  "Expected Saves (Model)": "15329.847361902404",
+  "Net Value (Model)": "2583394.336739484",
+  "Net Value (Random)": "1781535.458022818",
+  "Offer Cost Value": "20",
+  "Programme Cost": "5171280.0",
+  "Save Rate Value": "0.2",
+  "Stoppers Reached (Model)": "76649.23680951202",
+  "Stoppers Reached (Random)": "68723.45315778929",
+  "Targeting Lift": "1.1153286583770041",
+  "Value Months Value": "12",
+  "Value Saved (Model)": "7754674.336739484",
+  "Value per Saved Subscriber": "505.8546346659217",
+  "Reached - Channel": "76649.23680951202",
+  "Reached - Market": "78244.54597135108",
+  "Reached - MonthlyFee": "96109.22152082091",
+  "Reached - RatePlan": "83589.29161651336",
+  "Reached - Start Month": "68202.23007496363",
+  "Best Model (Python)": "Logistic regression",
+  "Best Model AUC (Python)": "0.6187358853979523",
+  "Hypotheses Partly Supported": "1",
+  "Hypotheses Rejected": "2",
+  "Hypotheses Supported": "8",
+  "Hypotheses Tested": "11",
+  "Hypothesis Evidence": null,
+  "Hypothesis Verdict": null,
+  "Model AUC (Python)": "7.015860713078179",
+  "Model AUC CI High": "7.028482804643239",
+  "Model AUC CI Low": "7.003238621513118",
+  "Result Value": "3333515518.659646",
+  "Result Value %": "3333515518.659646",
+  "Result Value 2": "204809.0718581305",
+  "Result Value £": "3333515518.659646",
+  "Verdict Colour": "#4A4D4E",
+  "Anonymous Orders": "3424",
+  "Eligible Census Zips": "16803",
+  "Excluded Lines (Not Profiled)": "28082",
+  "Invalid Tenure Rows": "182",
+  "Orders Without Census Zip": "6513",
+  "Unmatched Order Zips": "3772",
+  "Zero-Value Orders": "9128",
+  "Colour Alert": "#E60000",
+  "Colour Net Value": "#007C92",
+  "Colour Neutral": "#4A4D4E",
+  "Colour Penetration Gap": "#007C92",
+  "Colour Positive": "#007C92",
+  "Contact Share of Starts": "0.3899942683391875",
+  "Expected Net Value (Contact Plan)": "11769540.215694014",
+  "Households At Stake": "32356.015497039258",
+  "Implied Penetration": "0.0019055833371375002",
+  "Look-Alike Zips (Python)": "10170",
+  "Observed Penetration (Python)": "0.0017076343304629588",
+  "Penetration Gap (Python)": "-0.00019794900667454134",
+  "Prospect Share": "0.053883972468043266",
+  "Prospect Zips": "548",
+  "Realised Net Value (Contact Plan)": "12322164.0",
+  "Retention Segments": "84",
+  "Segment Actual Stop Rate": "0.2657889464805205",
+  "Segment Predicted Risk": "0.2267664682178111",
+  "Segments To Contact": "42",
+  "Starts In Contact Segments": "504192"
+ },
+ "measures": [
+  {
+   "measure": "Active Subscribers",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Subscribers still active at the data cut-off (IsActive = 1).",
+   "expression": "SUM ( Subscribers[IsActive] )"
+  },
+  {
+   "measure": "Customers",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Distinct known customers with orders (excludes anonymous CustomerId 0).",
+   "expression": "CALCULATE ( DISTINCTCOUNT ( Orders[CustomerId] ), KEEPFILTERS ( Orders[CustomerId] <> 0 ) )"
+  },
+  {
+   "measure": "Data As-Of",
+   "display_folder": "00 Base",
+   "format_string": null,
+   "description": "Data currency label for page footers.",
+   "expression": "\"Orders to \" & FORMAT ( [Last Order Date], \"d mmm yyyy\" ) & \"  ·  Subscribers to \" & FORMAT ( [Last Start Date], \"d mmm yyyy\" )"
+  },
+  {
+   "measure": "Households",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Distinct households of known customers who ordered in the current context (blank household from anonymous orders excluded).",
+   "expression": "COUNTROWS ( FILTER ( SUMMARIZE ( Orders, Customers[HouseholdId] ), NOT ISBLANK ( Customers[HouseholdId] ) ) )"
+  },
+  {
+   "measure": "Last Order Date",
+   "display_folder": "00 Base",
+   "format_string": "dd mmm yyyy",
+   "description": "Latest order date in the data; guards time intelligence.",
+   "expression": "CALCULATE ( MAX ( Orders[OrderDate] ), REMOVEFILTERS () )"
+  },
+  {
+   "measure": "Last Start Date",
+   "display_folder": "00 Base",
+   "format_string": "dd mmm yyyy",
+   "description": "Latest subscriber start date in the data.",
+   "expression": "CALCULATE ( MAX ( Subscribers[StartDate] ), REMOVEFILTERS () )"
+  },
+  {
+   "measure": "Order Lines",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Number of order lines.",
+   "expression": "COUNTROWS ( OrderLines )"
+  },
+  {
+   "measure": "Orders",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Number of orders.",
+   "expression": "COUNTROWS ( Orders )"
+  },
+  {
+   "measure": "Revenue",
+   "display_folder": "00 Base",
+   "format_string": "\"£\"#,0",
+   "description": "Sum of order totals (Orders[TotalPrice]).",
+   "expression": "SUM ( Orders[TotalPrice] )"
+  },
+  {
+   "measure": "Stops",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Subscribers with a recorded stop (StopType present), dated by StartDate.",
+   "expression": "CALCULATE ( COUNTROWS ( Subscribers ), KEEPFILTERS ( NOT ISBLANK ( Subscribers[StopType] ) ) )"
+  },
+  {
+   "measure": "Stops by Stop Date",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Stops dated by StopDate (inactive Calendar relationship).",
+   "expression": "CALCULATE ( [Stops], USERELATIONSHIP ( Subscribers[StopDate], Calendar[Date] ) )"
+  },
+  {
+   "measure": "Subscriber Starts",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Subscribers (one row per start); dated by StartDate.",
+   "expression": "COUNTROWS ( Subscribers )"
+  },
+  {
+   "measure": "Units",
+   "display_folder": "00 Base",
+   "format_string": "#,0",
+   "description": "Units ordered (Orders[NumUnits]).",
+   "expression": "SUM ( Orders[NumUnits] )"
+  },
+  {
+   "measure": "Headline - Churn",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Churn lookup page sentence.",
+   "expression": "\"The \" & [Selected Churn Key] & \" lookup trained on 2004 predicts a \" & FORMAT ( [Predicted Stop Rate (Selected Key)], \"0.0%\" ) & \" first-year stop rate for 2005 starts (actual \" & FORMAT ( [Stop Rate Test], \"0.0%\" ) & \") and ranks risk with AUC \" & FORMAT ( [AUC (Selected Key)], \"0.000\" ) & \".\""
+  },
+  {
+   "measure": "Headline - Executive",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Executive summary sentence.",
+   "expression": "\"Revenue £\" & FORMAT ( CALCULATE ( [Revenue], REMOVEFILTERS () ) / 1000000, \"#,0.0\" ) & \"M from \" & FORMAT ( CALCULATE ( [Orders], REMOVEFILTERS () ), \"#,0\" ) & \" orders; first-year stop rate \" & FORMAT ( [Overall Stop Rate Train], \"0.0%\" ) & \" for 2004 starts. Best single-attribute churn model: \" & [Best Single-Key] & \" (AUC \" & FORMAT ( [Best Single-Key AUC], \"0.000\" ) & \").\""
+  },
+  {
+   "measure": "Headline - Hypotheses",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Hypothesis scorecard sentence.",
+   "expression": "FORMAT ( [Hypotheses Supported], \"0\" ) & \" of \" & FORMAT ( [Hypotheses Tested], \"0\" ) & \" hypotheses supported, \" & FORMAT ( [Hypotheses Partly Supported], \"0\" ) & \" partly supported, \" & FORMAT ( [Hypotheses Rejected], \"0\" ) & \" rejected under rules fixed before the analysis.\""
+  },
+  {
+   "measure": "Headline - Look-Alike",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Look-alike page sentence for the selected target zip.",
+   "expression": "VAR g = [Target Penetration Gap]\nRETURN \"Zip \" & [Target Zip Code] & \": penetration \" & FORMAT ( [Target Penetration], \"0.00%\" ) & \" vs \" & FORMAT ( [Target Neighbour Penetration (k=5)], \"0.00%\" ) & \" implied by its 5 nearest look-alikes — \" & IF ( g < 0, \"under-penetrated: a growth prospect.\", \"at or above its look-alike potential.\" )"
+  },
+  {
+   "measure": "Headline - Order Value",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Order value page sentence.",
+   "expression": "\"Average order value rose \" & FORMAT ( [AOV LfL Growth %], \"0.0%\" ) & \" Jan-Sep 2016 vs 2015; the \" & SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ) & \" lookup is off by \" & FORMAT ( [AOV Prediction Bias %], \"+0.0%;-0.0%\" ) & \" because value is drifting upward.\""
+  },
+  {
+   "measure": "Headline - Profiling",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Product profiling page sentence.",
+   "expression": "\"The pre-2016 lookup predicts each zip's 2016 dominant product group correctly in \" & FORMAT ( [Profiling Accuracy], \"0.0%\" ) & \" of \" & FORMAT ( [Profiling Zips Scored], \"#,0\" ) & \" zips (baseline \" & FORMAT ( [Profiling Majority Baseline], \"0.0%\" ) & \", kappa \" & FORMAT ( [Profiling Kappa], \"0.00\" ) & \").\""
+  },
+  {
+   "measure": "Headline - Prospects",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Look-alike prospects sentence (Python results).",
+   "expression": "FORMAT ( [Prospect Zips], \"#,0\" ) & \" prospect zips (\" & FORMAT ( [Prospect Share], \"0.0%\" ) & \" of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add \" & FORMAT ( [Households At Stake], \"#,0\" ) & \" ordering households.\""
+  },
+  {
+   "measure": "Headline - Retention Plan",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Retention plan sentence (Python segment scores).",
+   "expression": "\"Contact \" & FORMAT ( [Segments To Contact], \"0\" ) & \" of \" & FORMAT ( [Retention Segments], \"0\" ) & \" segments (\" & FORMAT ( [Contact Share of Starts], \"0%\" ) & \" of new starts): realised net value \" & FORMAT ( [Realised Net Value (Contact Plan)], \"£#,0;-£#,0\" ) & \" on 2005 starts at a £20 offer and 20% save rate.\""
+  },
+  {
+   "measure": "Headline - Targeting",
+   "display_folder": "01 Narrative",
+   "format_string": null,
+   "description": "Retention targeting page sentence.",
+   "expression": "\"Contacting the riskiest \" & FORMAT ( [Contact % Value], \"0%\" ) & \" of new starts reaches \" & FORMAT ( [Stoppers Reached (Model)], \"#,0\" ) & \" would-be stoppers (\" & FORMAT ( [Targeting Lift], \"0.00\" ) & \"x random) for a net value of \" & FORMAT ( [Net Value (Model)], \"£#,0;-£#,0\" ) & \".\""
+  },
+  {
+   "measure": "Avg College Share",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.0%",
+   "description": "Household-weighted average share of adults with a bachelor's degree or more (eligible zips).",
+   "expression": "DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[pctBachelorsormore] ), [Census Households] )"
+  },
+  {
+   "measure": "Avg Median HH Income",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "\"£\"#,0",
+   "description": "Household-weighted average of zip median household income (eligible zips).",
+   "expression": "DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[MedianHHInc] ), [Census Households] )"
+  },
+  {
+   "measure": "Census Households",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "#,0",
+   "description": "Census households (TotHHs) in eligible zips (>= 1,000 households).",
+   "expression": "CALCULATE ( SUM ( ZipCensus[TotHHs] ), KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )"
+  },
+  {
+   "measure": "College Mean (LA)",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.00%",
+   "description": "Mean college share over the look-alike set.",
+   "expression": "CALCULATE ( AVERAGE ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+   "measure": "College SD (LA)",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.00%",
+   "description": "Sample standard deviation of college share over the look-alike set.",
+   "expression": "CALCULATE ( STDEV.S ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+   "measure": "College Z",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.00",
+   "description": "z-score of the zip's college share within the look-alike set (from ZipCensus[LA College Z]).",
+   "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA College Z] ) )"
+  },
+  {
+   "measure": "Household Penetration",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.000%",
+   "description": "Ordering households / census households (pattern 1). Meaningful per zip.",
+   "expression": "DIVIDE ( [Ordering Households], [Census Households] )"
+  },
+  {
+   "measure": "Income Mean (LA)",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "\"£\"#,0",
+   "description": "Mean median household income over the look-alike set (pattern 4, block 1).",
+   "expression": "CALCULATE ( AVERAGEX ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+   "measure": "Income SD (LA)",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "\"£\"#,0",
+   "description": "Sample standard deviation of median household income over the look-alike set.",
+   "expression": "CALCULATE ( STDEVX.S ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+   "measure": "Income Z",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.00",
+   "description": "z-score of the zip's median household income within the look-alike set (from ZipCensus[LA Income Z]).",
+   "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Income Z] ) )"
+  },
+  {
+   "measure": "Look-Alike Zips",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "#,0",
+   "description": "Eligible zips with at least one ordering household: the look-alike model set (oz).",
+   "expression": "CALCULATE ( SUM ( ZipCensus[Is Look-Alike Set] ), REMOVEFILTERS ( ZipCensus ) )"
+  },
+  {
+   "measure": "Ordering Households",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "#,0",
+   "description": "Distinct households that ordered, restricted to orders from eligible census zips (pattern 1).",
+   "expression": "CALCULATE ( [Households], KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )"
+  },
+  {
+   "measure": "Penetration Rank",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "#,0",
+   "description": "All-time penetration rank of the zip in the look-alike set (1 = highest; from ZipCensus[LA Rank]).",
+   "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Rank] ) )"
+  },
+  {
+   "measure": "Penetration Tertile",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0",
+   "description": "NTILE(3) all-time penetration tier (1 = highest third; pattern 2; from ZipCensus[LA Tertile]).",
+   "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Tertile] ) )"
+  },
+  {
+   "measure": "Raw Distance to Target",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "#,0.00",
+   "description": "Unscaled Euclidean distance on income and college share to the target zip (pattern 3; income dominates).",
+   "expression": "VAR t = [Target Zip Code]\nVAR ti = CONVERT ( CALCULATE ( MAX ( ZipCensus[MedianHHInc] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t ), DOUBLE )\nVAR tc = CALCULATE ( MAX ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nRETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && SELECTEDVALUE ( ZipCensus[Is Look-Alike Set] ) = 1, SQRT ( ( CONVERT ( SELECTEDVALUE ( ZipCensus[MedianHHInc] ), DOUBLE ) - ti ) ^ 2 + ( SELECTEDVALUE ( ZipCensus[pctBachelorsormore] ) - tc ) ^ 2 ) )"
+  },
+  {
+   "measure": "Target Neighbour Penetration (k=5)",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.000%",
+   "description": "Average penetration of the 5 nearest look-alike zips to the target on z-scored income and college share, excluding the target (pattern 4, block 3).",
+   "expression": "VAR t = [Target Zip Code]\nVAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR oz = CALCULATETABLE ( SELECTCOLUMNS ( FILTER ( ZipCensus, NOT ISBLANK ( ZipCensus[LA Income Z] ) && NOT ISBLANK ( ZipCensus[LA College Z] ) ), \"@zip\", ZipCensus[zcta5], \"@pen\", ZipCensus[LA Penetration], \"@d\", SQRT ( ( ZipCensus[LA Income Z] - tz ) ^ 2 + ( ZipCensus[LA College Z] - tc ) ^ 2 ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1, ZipCensus[zcta5] <> t )\nVAR nn = TOPN ( 5, oz, [@d], ASC, [@zip], ASC )\nRETURN IF ( NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), AVERAGEX ( nn, [@pen] ) )"
+  },
+  {
+   "measure": "Target Penetration",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.000%",
+   "description": "All-time household penetration of the selected target zip.",
+   "expression": "VAR t = [Target Zip Code]\nRETURN CALCULATE ( MAX ( ZipCensus[LA Penetration] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )"
+  },
+  {
+   "measure": "Target Penetration Gap",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "+0.000%;-0.000%;0.000%",
+   "description": "Target observed penetration minus neighbour-implied penetration (negative = under-penetrated, a prospect).",
+   "expression": "[Target Penetration] - [Target Neighbour Penetration (k=5)]"
+  },
+  {
+   "measure": "Target Zip Code",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": null,
+   "description": "Selected look-alike target zip (default 10021, the reference's best zip).",
+   "expression": "SELECTEDVALUE ( 'Target Zip'[Target Zip], \"10021\" )"
+  },
+  {
+   "measure": "Z Distance to Target",
+   "display_folder": "02 Market Look-Alike",
+   "format_string": "0.000",
+   "description": "Euclidean distance on z-scored income and college share to the target zip (pattern 4).",
+   "expression": "VAR t = [Target Zip Code]\nVAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR iz = SELECTEDVALUE ( ZipCensus[LA Income Z] )\nVAR cz = SELECTEDVALUE ( ZipCensus[LA College Z] )\nRETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && NOT ISBLANK ( iz ) && NOT ISBLANK ( cz ) && NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), SQRT ( ( iz - tz ) ^ 2 + ( cz - tc ) ^ 2 ) )"
+  },
+  {
+   "measure": "Binary Accuracy",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Accuracy of the pre-2016 BOOK / Not-BOOK lookup on 2016 zips (pattern 7).",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), \"@act\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )"
+  },
+  {
+   "measure": "Binary Balanced Accuracy",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Mean of BOOK and Not-BOOK recall for the binary lookup (for H4).",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), \"@act\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ), \"@hit\", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )\nRETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )"
+  },
+  {
+   "measure": "Confusion Row %",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Confusion cell as a share of its predicted-group row (precision on the diagonal).",
+   "expression": "DIVIDE ( [Confusion Zips], CALCULATE ( [Confusion Zips], REMOVEFILTERS ( 'Actual Group' ) ) )"
+  },
+  {
+   "measure": "Confusion Zips",
+   "display_folder": "03 Product Profiling",
+   "format_string": "#,0",
+   "description": "Zips with the selected predicted group (rows, 'Predicted Group') and actual group (columns, 'Actual Group'): the classification matrix of pattern 6.",
+   "expression": "VAR pg = SELECTEDVALUE ( 'Predicted Group'[Predicted Group] )\nVAR ag = SELECTEDVALUE ( 'Actual Group'[Actual Group] )\nVAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN COUNTROWS ( FILTER ( s, ( ISBLANK ( pg ) || [@pred] = pg ) && ( ISBLANK ( ag ) || [@act] = ag ) ) )"
+  },
+  {
+   "measure": "Dominant Binary Group",
+   "display_folder": "03 Product Profiling",
+   "format_string": null,
+   "description": "BOOK vs Not-BOOK by profiled lines; ties go to BOOK (pattern 7).",
+   "expression": "VAR b = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] = \"BOOK\" ) )\nVAR nb = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] <> \"BOOK\" ) )\nRETURN IF ( b + nb > 0, IF ( b >= nb, \"BOOK\", \"Not-BOOK\" ) )"
+  },
+  {
+   "measure": "Dominant Group",
+   "display_folder": "03 Product Profiling",
+   "format_string": null,
+   "description": "Most popular product group by profiled lines in the current context; ties go to the alphabetically first group (pattern 5).",
+   "expression": "VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), \"@n\", [Profiled Lines] )\nVAR top1 = TOPN ( 1, FILTER ( t, [@n] > 0 ), [@n], DESC, Products[GroupName], ASC )\nRETURN MAXX ( top1, Products[GroupName] )"
+  },
+  {
+   "measure": "Dominant Group 2016",
+   "display_folder": "03 Product Profiling",
+   "format_string": null,
+   "description": "Dominant product group from 2016 orders: the actual outcome (pattern 6).",
+   "expression": "CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 )"
+  },
+  {
+   "measure": "Dominant Group Pre-2016",
+   "display_folder": "03 Product Profiling",
+   "format_string": null,
+   "description": "Dominant product group from orders before 2016: the profiling lookup (pattern 6).",
+   "expression": "CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 )"
+  },
+  {
+   "measure": "Dominant Group Share",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Share of profiled lines taken by the dominant group.",
+   "expression": "VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), \"@n\", [Profiled Lines] )\nRETURN DIVIDE ( MAXX ( t, [@n] ), SUMX ( t, [@n] ) )"
+  },
+  {
+   "measure": "Group Line Share",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Share of profiled lines in the current product group(s).",
+   "expression": "DIVIDE ( [Profiled Lines], CALCULATE ( [Profiled Lines], REMOVEFILTERS ( Products ) ) )"
+  },
+  {
+   "measure": "Profiled Lines",
+   "display_folder": "03 Product Profiling",
+   "format_string": "#,0",
+   "description": "Order lines in profiled product groups (excludes FREEBIE and #N/A).",
+   "expression": "CALCULATE ( COUNTROWS ( OrderLines ), KEEPFILTERS ( Products[IsProfiled] = 1 ) )"
+  },
+  {
+   "measure": "Profiling Accuracy",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Share of scored zips whose pre-2016 dominant group equals the 2016 dominant group.",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )"
+  },
+  {
+   "measure": "Profiling Balanced Accuracy",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Average recall over the actual 2016 dominant groups present (for H4).",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ), \"@hit\", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )\nRETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )"
+  },
+  {
+   "measure": "Profiling Kappa",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.000",
+   "description": "Cohen's kappa of the pre-2016 lookup vs 2016 actual dominant group.",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR n = COUNTROWS ( s )\nVAR po = DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), n )\nVAR pe = SUMX ( ALL ( 'Predicted Group'[Predicted Group] ), VAR g = 'Predicted Group'[Predicted Group] RETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = g ) ), n ) * DIVIDE ( COUNTROWS ( FILTER ( s, [@act] = g ) ), n ) )\nRETURN DIVIDE ( po - pe, 1 - pe )"
+  },
+  {
+   "measure": "Profiling Majority Baseline",
+   "display_folder": "03 Product Profiling",
+   "format_string": "0.0%",
+   "description": "Accuracy of always predicting the most common 2016 dominant group (baseline for H3).",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ) )\nRETURN DIVIDE ( MAXX ( g, [@k] ), COUNTROWS ( s ) )"
+  },
+  {
+   "measure": "Profiling Zips Scored",
+   "display_folder": "03 Product Profiling",
+   "format_string": "#,0",
+   "description": "Zips with both a pre-2016 lookup and a 2016 actual dominant group.",
+   "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] )\nRETURN COUNTROWS ( FILTER ( s, NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) ) )"
+  },
+  {
+   "measure": "AOV",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average order value = Revenue / Orders.",
+   "expression": "DIVIDE ( [Revenue], [Orders] )"
+  },
+  {
+   "measure": "AOV Full Year 2015",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average order value for all of 2015 (reference only).",
+   "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2015 )"
+  },
+  {
+   "measure": "AOV LfL Growth %",
+   "display_folder": "04 Order Value",
+   "format_string": "+0.0%;-0.0%;0.0%",
+   "description": "Jan-Sep 2016 AOV vs Jan-Sep 2015 AOV (H5).",
+   "expression": "DIVIDE ( [AOV Test] - [AOV Train], [AOV Train] )"
+  },
+  {
+   "measure": "AOV PY",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average order value for the same dates one year earlier, limited to dates up to the last order date; blank for future periods.",
+   "expression": "VAR lastD = [Last Order Date]\nVAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )\nRETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [AOV], DATEADD ( d, -1, YEAR ) ) )"
+  },
+  {
+   "measure": "AOV Prediction Bias %",
+   "display_folder": "04 Order Value",
+   "format_string": "+0.0%;-0.0%;0.0%",
+   "description": "(Predicted - actual) / actual for the selected lookup; negative = under-prediction caused by drift.",
+   "expression": "DIVIDE ( [Predicted AOV (Selected Key)] - [Actual AOV (Selected Key)], [Actual AOV (Selected Key)] )"
+  },
+  {
+   "measure": "AOV Test",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average order value Jan-Sep 2016 (test window): the actual the lookup models are scored against.",
+   "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )"
+  },
+  {
+   "measure": "AOV Train",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average order value Jan-Sep 2015 (training window).",
+   "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )"
+  },
+  {
+   "measure": "AOV Train (All)",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Training-window AOV ignoring every slicer: the default prediction for unmatched lookup keys.",
+   "expression": "CALCULATE ( [AOV Train], REMOVEFILTERS () )"
+  },
+  {
+   "measure": "AOV YoY %",
+   "display_folder": "04 Order Value",
+   "format_string": "+0.0%;-0.0%;0.0%",
+   "description": "Average order value growth vs same period last year (non-stationarity, pattern 10).",
+   "expression": "VAR py = [AOV PY]\nRETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [AOV] - py, py ) )"
+  },
+  {
+   "measure": "Actual AOV (Selected Key)",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Actual test-window AOV over the score set of the selected lookup.",
+   "expression": "IF ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ) = \"Channel x Payment x Gender\", [AOV Test (Known Customer)], [AOV Test] )"
+  },
+  {
+   "measure": "Orders Test",
+   "display_folder": "04 Order Value",
+   "format_string": "#,0",
+   "description": "Orders in the test window Jan-Sep 2016.",
+   "expression": "CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )"
+  },
+  {
+   "measure": "Orders Train",
+   "display_folder": "04 Order Value",
+   "format_string": "#,0",
+   "description": "Orders in the training window Jan-Sep 2015 (decision OQ-09).",
+   "expression": "CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )"
+  },
+  {
+   "measure": "Predicted AOV (Selected Key)",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted test-window order value for the lookup chosen in 'Order Lookup Key' (default Overall).",
+   "expression": "SWITCH ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ),\n    \"Overall\", IF ( [Orders Test] > 0, [AOV Train (All)] ),\n    \"State\", [Pred AOV - State],\n    \"ZipCode\", [Pred AOV - ZipCode],\n    \"Channel\", [Pred AOV - Channel],\n    \"Month\", [Pred AOV - Month],\n    \"PaymentType\", [Pred AOV - PaymentType],\n    \"Month x ZipCode\", [Pred AOV - Month x ZipCode],\n    \"Channel x Payment x Gender\", [Pred AOV - Channel x Payment x Gender]\n)"
+  },
+  {
+   "measure": "Revenue PY",
+   "display_folder": "04 Order Value",
+   "format_string": "\"£\"#,0",
+   "description": "Revenue for the same dates one year earlier, limited to dates up to the last order date (so a part year compares like-for-like); blank for future periods.",
+   "expression": "VAR lastD = [Last Order Date]\nVAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )\nRETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [Revenue], DATEADD ( d, -1, YEAR ) ) )"
+  },
+  {
+   "measure": "Revenue YoY %",
+   "display_folder": "04 Order Value",
+   "format_string": "+0.0%;-0.0%;0.0%",
+   "description": "Revenue growth vs same period last year.",
+   "expression": "VAR py = [Revenue PY]\nRETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [Revenue] - py, py ) )"
+  },
+  {
+   "measure": "AOV Test (Known Customer)",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Actual test AOV over the pattern-12 score set (known customer and campaign).",
+   "expression": "CALCULATE ( [AOV Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )"
+  },
+  {
+   "measure": "Orders Test (Known Customer)",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "#,0",
+   "description": "Test-window orders with a known customer and campaign: the score set of the Channel x Payment x Gender model (pattern 12 inner joins).",
+   "expression": "CALCULATE ( [Orders Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )"
+  },
+  {
+   "measure": "Pred AOV - Channel",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using a campaign Channel lookup (pattern 9).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Campaigns[Channel] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Campaigns[Channel] RETURN CALCULATE ( [Orders Test], Campaigns[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Campaigns[Channel] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+   "measure": "Pred AOV - Channel x Payment x Gender",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value using a Channel x PaymentType x Gender lookup over orders with a known customer (pattern 12).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1, KEEPFILTERS ( Orders[CustomerId] <> 0 ) ), Campaigns[Channel], Orders[PaymentType], Customers[Gender] )\nVAR TT = FILTER ( T, NOT ISBLANK ( Campaigns[Channel] ) )\nRETURN DIVIDE ( SUMX ( TT, VAR c = Campaigns[Channel] VAR p = Orders[PaymentType] VAR g = Customers[Gender] RETURN CALCULATE ( [Orders Test (Known Customer)], Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ) * IF ( ISBLANK ( p ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[CustomerId] <> 0, Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ), dflt ) ) ), [Orders Test (Known Customer)] )"
+  },
+  {
+   "measure": "Pred AOV - Month",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using an order-month lookup (pattern 9).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[OrderMonth] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = k ) * COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = k ), dflt ) ), [Orders Test] )"
+  },
+  {
+   "measure": "Pred AOV - Month x ZipCode",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using a two-way Month x ZipCode lookup (pattern 9, block 7; pattern 11).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth], Orders[ZipCode] )\nRETURN DIVIDE ( SUMX ( T, VAR m = Orders[OrderMonth] VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = m, Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = m, Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+   "measure": "Pred AOV - PaymentType",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using a PaymentType lookup (pattern 9).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[PaymentType] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[PaymentType] RETURN CALCULATE ( [Orders Test], Orders[PaymentType] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[PaymentType] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+   "measure": "Pred AOV - State",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using a State lookup trained on Jan-Sep 2015, default for unmatched or blank State (pattern 8).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[State] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[State] RETURN CALCULATE ( [Orders Test], Orders[State] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[State] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+   "measure": "Pred AOV - ZipCode",
+   "display_folder": "04 Order Value\\By Key",
+   "format_string": "\"£\"#,0.00",
+   "description": "Average predicted order value of test orders using a ZipCode lookup (pattern 9).",
+   "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[ZipCode] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+   "measure": "AUC (Selected Key)",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the selected lookup.",
+   "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [AUC - Channel], \"Market\", [AUC - Market], \"RatePlan\", [AUC - RatePlan], \"MonthlyFee\", [AUC - MonthlyFee], \"Start Month\", [AUC - Start Month] )"
+  },
+  {
+   "measure": "Best Single-Key",
+   "display_folder": "05 Churn Lookup",
+   "format_string": null,
+   "description": "Attribute whose lookup has the highest out-of-time AUC.",
+   "expression": "VAR t = { ( \"Channel\", [AUC - Channel] ), ( \"Market\", [AUC - Market] ), ( \"RatePlan\", [AUC - RatePlan] ), ( \"MonthlyFee\", [AUC - MonthlyFee] ), ( \"Start Month\", [AUC - Start Month] ) }\nRETURN MAXX ( TOPN ( 1, t, [Value2], DESC ), [Value1] )"
+  },
+  {
+   "measure": "Best Single-Key AUC",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.0000",
+   "description": "Highest out-of-time AUC across the five single-attribute lookups (H7).",
+   "expression": "MAX ( MAX ( MAX ( [AUC - Channel], [AUC - Market] ), MAX ( [AUC - RatePlan], [AUC - MonthlyFee] ) ), [AUC - Start Month] )"
+  },
+  {
+   "measure": "Calibration Gap (Selected Key)",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "+0.00%;-0.00%;0.00%",
+   "description": "Predicted minus actual 2005 first-year stop rate for the selected lookup.",
+   "expression": "[Predicted Stop Rate (Selected Key)] - [Stop Rate Test]"
+  },
+  {
+   "measure": "First-Year Stop Rate",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.00%",
+   "description": "First-year stops / starts in the current context (pattern 13).",
+   "expression": "DIVIDE ( [First-Year Stops], [Subscriber Starts] )"
+  },
+  {
+   "measure": "First-Year Stops",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "#,0",
+   "description": "Subscribers who stopped within 365 days of starting (Tenure < 365 and StopType present).",
+   "expression": "SUM ( Subscribers[Is1YrStop] )"
+  },
+  {
+   "measure": "First-Year Stops Test",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "#,0",
+   "description": "First-year stops among 2005 starts.",
+   "expression": "CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )"
+  },
+  {
+   "measure": "Overall Stop Rate Train",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.00%",
+   "description": "2004 first-year stop rate ignoring every slicer: the default prediction for unmatched keys.",
+   "expression": "CALCULATE ( [Stop Rate Train], REMOVEFILTERS () )"
+  },
+  {
+   "measure": "Predicted Stop Rate (Selected Key)",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.00%",
+   "description": "Predicted 2005 first-year stop rate from the selected 2004 lookup.",
+   "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [Pred Stop Rate - Channel], \"Market\", [Pred Stop Rate - Market], \"RatePlan\", [Pred Stop Rate - RatePlan], \"MonthlyFee\", [Pred Stop Rate - MonthlyFee], \"Start Month\", [Pred Stop Rate - Start Month] )"
+  },
+  {
+   "measure": "Selected Churn Key",
+   "display_folder": "05 Churn Lookup",
+   "format_string": null,
+   "description": "Lookup attribute chosen in 'Churn Lookup Key' (default Channel).",
+   "expression": "SELECTEDVALUE ( 'Churn Lookup Key'[Lookup Key], \"Channel\" )"
+  },
+  {
+   "measure": "Starts Test",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "#,0",
+   "description": "Subscriber starts in 2005 (score set).",
+   "expression": "CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )"
+  },
+  {
+   "measure": "Starts Train",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "#,0",
+   "description": "Subscriber starts in 2004 (model set).",
+   "expression": "CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+   "measure": "Stop Rate Test",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.00%",
+   "description": "Actual first-year stop rate of 2005 starts.",
+   "expression": "DIVIDE ( [First-Year Stops Test], [Starts Test] )"
+  },
+  {
+   "measure": "Stop Rate Train",
+   "display_folder": "05 Churn Lookup",
+   "format_string": "0.00%",
+   "description": "First-year stop rate of 2004 starts (model set).",
+   "expression": "CALCULATE ( [First-Year Stop Rate], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+   "measure": "AUC - Channel",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC (Mann-Whitney, ties = 1/2) of the Channel lookup on 2005 starts (patterns 18-19).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+   "measure": "AUC - Market",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the Market lookup on 2005 starts.",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+   "measure": "AUC - MonthlyFee",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the MonthlyFee lookup on 2005 starts.",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+   "measure": "AUC - RatePlan",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the RatePlan lookup on 2005 starts.",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+   "measure": "AUC - Start Month",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the start-month lookup on 2005 starts.",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+   "measure": "Pred Stop Rate - Channel",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.00%",
+   "description": "Predicted first-year stop rate of 2005 starts from a 2004 Channel lookup (pattern 13-14).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Channel] RETURN CALCULATE ( [Starts Test], Subscribers[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+   "measure": "Pred Stop Rate - Market",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.00%",
+   "description": "Predicted first-year stop rate of 2005 starts from a 2004 Market lookup (pattern 14).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Market] RETURN CALCULATE ( [Starts Test], Subscribers[Market] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+   "measure": "Pred Stop Rate - MonthlyFee",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.00%",
+   "description": "Predicted first-year stop rate of 2005 starts from a 2004 MonthlyFee lookup (pattern 14).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[MonthlyFee] RETURN CALCULATE ( [Starts Test], Subscribers[MonthlyFee] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+   "measure": "Pred Stop Rate - RatePlan",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.00%",
+   "description": "Predicted first-year stop rate of 2005 starts from a 2004 RatePlan lookup (pattern 14).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[RatePlan] RETURN CALCULATE ( [Starts Test], Subscribers[RatePlan] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+   "measure": "Pred Stop Rate - Start Month",
+   "display_folder": "05 Churn Lookup\\By Key",
+   "format_string": "0.00%",
+   "description": "Predicted first-year stop rate of 2005 starts from a 2004 start-month lookup (pattern 17).",
+   "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[StartMonth] RETURN CALCULATE ( [Starts Test], Subscribers[StartMonth] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+   "measure": "Likelihood Ratio",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "0.000",
+   "description": "Segment odds / overall odds: how much the attribute value shifts stop risk (pattern 24).",
+   "expression": "DIVIDE ( [Stop Odds (Train)], [Overall Odds (Train)] )"
+  },
+  {
+   "measure": "NB Predicted Odds (Market x Channel)",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "0.0000",
+   "description": "Naive Bayes odds for one Market x Channel cell: odds(market) x odds(channel) / overall odds (pattern 25).",
+   "expression": "IF ( HASONEVALUE ( Subscribers[Market] ) && HASONEVALUE ( Subscribers[Channel] ),\n    VAR m = SELECTEDVALUE ( Subscribers[Market] )\n    VAR c = SELECTEDVALUE ( Subscribers[Channel] )\n    VAR om = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Market] = m )\n    VAR oc = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Channel] = c )\n    RETURN DIVIDE ( om * oc, [Overall Odds (Train)] )\n)"
+  },
+  {
+   "measure": "NB Predicted Probability (Market x Channel)",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "0.00%",
+   "description": "Naive Bayes probability for the cell: odds / (1 + odds).",
+   "expression": "VAR o = [NB Predicted Odds (Market x Channel)]\nRETURN IF ( NOT ISBLANK ( o ), DIVIDE ( o, 1 + o ) )"
+  },
+  {
+   "measure": "NB Residual (Market x Channel)",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "+0.00%;-0.00%;0.00%",
+   "description": "Actual 2004 cell stop rate minus Naive Bayes probability; large values flag interaction (dependence) between Market and Channel.",
+   "expression": "VAR p = [NB Predicted Probability (Market x Channel)]\nRETURN IF ( NOT ISBLANK ( p ), [Stop Rate Train] - p )"
+  },
+  {
+   "measure": "Non-Stops Train",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "#,0",
+   "description": "2004 starts without a first-year stop.",
+   "expression": "[Starts Train] - [Stops Train]"
+  },
+  {
+   "measure": "Overall Odds (Train)",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "0.0000",
+   "description": "Odds of a first-year stop for all 2004 starts.",
+   "expression": "CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS () )"
+  },
+  {
+   "measure": "Stop Odds (Train)",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "0.0000",
+   "description": "Odds of a first-year stop among 2004 starts in the current context: p / (1 - p) (pattern 23).",
+   "expression": "VAR p = [Stop Rate Train]\nRETURN DIVIDE ( p, 1 - p )"
+  },
+  {
+   "measure": "Stops Train",
+   "display_folder": "06 Bayesian Evidence",
+   "format_string": "#,0",
+   "description": "First-year stops among 2004 starts.",
+   "expression": "CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+   "measure": "Largest Cell Share",
+   "display_folder": "07 Robustness",
+   "format_string": "0.0%",
+   "description": "Share of 2004 starts in the single largest lookup cell (concentration, pattern 22).",
+   "expression": "VAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN DIVIDE ( MAXX ( c, [@n] ), SUMX ( c, [@n] ) )"
+  },
+  {
+   "measure": "Lookup Cells (Train)",
+   "display_folder": "07 Robustness",
+   "format_string": "#,0",
+   "description": "Market x Channel x MonthlyFee cells among 2004 starts (pattern 21).",
+   "expression": "COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ) )"
+  },
+  {
+   "measure": "Min Cell Size",
+   "display_folder": "07 Robustness",
+   "format_string": "#,0",
+   "description": "Minimum training rows per lookup cell before falling back (decision OQ-08).",
+   "expression": "500"
+  },
+  {
+   "measure": "Small Cells %",
+   "display_folder": "07 Robustness",
+   "format_string": "0.0%",
+   "description": "Share of lookup cells below the minimum size.",
+   "expression": "DIVIDE ( [Small Cells (Train)], [Lookup Cells (Train)] )"
+  },
+  {
+   "measure": "Small Cells (Train)",
+   "display_folder": "07 Robustness",
+   "format_string": "#,0",
+   "description": "Lookup cells with fewer than [Min Cell Size] 2004 starts.",
+   "expression": "VAR m = [Min Cell Size]\nVAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN COUNTROWS ( FILTER ( c, [@n] < m ) ) + 0"
+  },
+  {
+   "measure": "Starts in Small Cells %",
+   "display_folder": "07 Robustness",
+   "format_string": "0.00%",
+   "description": "Share of 2004 starts that sit in lookup cells below the minimum size.",
+   "expression": "VAR m = [Min Cell Size]\nVAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN DIVIDE ( SUMX ( FILTER ( c, [@n] < m ), [@n] ), SUMX ( c, [@n] ) ) + 0"
+  },
+  {
+   "measure": "Break-even Stop Risk",
+   "display_folder": "08 Targeting",
+   "format_string": "0.0%",
+   "description": "Minimum first-year stop probability at which contacting a subscriber pays back: cost / (save rate x value).",
+   "expression": "DIVIDE ( [Offer Cost Value], [Save Rate Value] * [Value per Saved Subscriber] )"
+  },
+  {
+   "measure": "Capture Rate (Model)",
+   "display_folder": "08 Targeting",
+   "format_string": "0.0%",
+   "description": "Share of all 2005 first-year stoppers reached by the model at the selected depth (cumulative gains).",
+   "expression": "DIVIDE ( [Stoppers Reached (Model)], [First-Year Stops Test] )"
+  },
+  {
+   "measure": "Contact % Value",
+   "display_folder": "08 Targeting",
+   "format_string": "0%",
+   "description": "Selected share of 2005 starts to contact (default 20%).",
+   "expression": "SELECTEDVALUE ( 'Contact %'[Contact %], 0.2 )"
+  },
+  {
+   "measure": "Contacted",
+   "display_folder": "08 Targeting",
+   "format_string": "#,0",
+   "description": "Number of 2005 starts contacted = Contact % x starts.",
+   "expression": "ROUND ( [Contact % Value] * [Starts Test], 0 )"
+  },
+  {
+   "measure": "Expected Saves (Model)",
+   "display_folder": "08 Targeting",
+   "format_string": "#,0",
+   "description": "Stoppers reached x save rate.",
+   "expression": "[Stoppers Reached (Model)] * [Save Rate Value]"
+  },
+  {
+   "measure": "Net Value (Model)",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "description": "Value saved minus programme cost when targeting with the selected lookup.",
+   "expression": "[Value Saved (Model)] - [Programme Cost]"
+  },
+  {
+   "measure": "Net Value (Random)",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "description": "Net value if the same number of starts were contacted at random.",
+   "expression": "[Stoppers Reached (Random)] * [Save Rate Value] * [Value per Saved Subscriber] - [Programme Cost]"
+  },
+  {
+   "measure": "Offer Cost Value",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0",
+   "description": "Selected cost per retention offer (default £20).",
+   "expression": "SELECTEDVALUE ( 'Offer Cost'[Offer Cost], 20 )"
+  },
+  {
+   "measure": "Programme Cost",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0",
+   "description": "Contacted x offer cost.",
+   "expression": "[Contacted] * [Offer Cost Value]"
+  },
+  {
+   "measure": "Save Rate Value",
+   "display_folder": "08 Targeting",
+   "format_string": "0.0%",
+   "description": "Selected share of contacted would-be stoppers retained (default 20%).",
+   "expression": "SELECTEDVALUE ( 'Save Rate'[Save Rate], 0.2 )"
+  },
+  {
+   "measure": "Stoppers Reached (Model)",
+   "display_folder": "08 Targeting",
+   "format_string": "#,0",
+   "description": "Stoppers reached by contacting the highest-risk starts according to the selected lookup.",
+   "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [Reached - Channel], \"Market\", [Reached - Market], \"RatePlan\", [Reached - RatePlan], \"MonthlyFee\", [Reached - MonthlyFee], \"Start Month\", [Reached - Start Month] )"
+  },
+  {
+   "measure": "Stoppers Reached (Random)",
+   "display_folder": "08 Targeting",
+   "format_string": "#,0",
+   "description": "Expected stoppers reached if contacts were chosen at random.",
+   "expression": "[Contacted] * [Stop Rate Test]"
+  },
+  {
+   "measure": "Targeting Lift",
+   "display_folder": "08 Targeting",
+   "format_string": "0.00x",
+   "description": "Stoppers reached by the model / by random contact at the same depth (H11).",
+   "expression": "DIVIDE ( [Stoppers Reached (Model)], [Stoppers Reached (Random)] )"
+  },
+  {
+   "measure": "Value Months Value",
+   "display_folder": "08 Targeting",
+   "format_string": "0",
+   "description": "Selected months of fee that a retained subscriber is worth (default 12).",
+   "expression": "SELECTEDVALUE ( 'Value Months'[Value Months], 12 )"
+  },
+  {
+   "measure": "Value Saved (Model)",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0",
+   "description": "Expected saves x value per saved subscriber.",
+   "expression": "[Expected Saves (Model)] * [Value per Saved Subscriber]"
+  },
+  {
+   "measure": "Value per Saved Subscriber",
+   "display_folder": "08 Targeting",
+   "format_string": "\"£\"#,0",
+   "description": "Value Months x average monthly fee of 2005 first-year stoppers.",
+   "expression": "[Value Months Value] * CALCULATE ( AVERAGE ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005, Subscribers[Is1YrStop] = 1 )"
+  },
+  {
+   "measure": "Reached - Channel",
+   "display_folder": "08 Targeting\\By Key",
+   "format_string": "#,0",
+   "description": "2005 first-year stoppers reached when contacting the highest-risk starts by the Channel lookup (ties shared pro rata).",
+   "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+   "measure": "Reached - Market",
+   "display_folder": "08 Targeting\\By Key",
+   "format_string": "#,0",
+   "description": "Stoppers reached using the Market lookup.",
+   "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+   "measure": "Reached - MonthlyFee",
+   "display_folder": "08 Targeting\\By Key",
+   "format_string": "#,0",
+   "description": "Stoppers reached using the MonthlyFee lookup.",
+   "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+   "measure": "Reached - RatePlan",
+   "display_folder": "08 Targeting\\By Key",
+   "format_string": "#,0",
+   "description": "Stoppers reached using the RatePlan lookup.",
+   "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+   "measure": "Reached - Start Month",
+   "display_folder": "08 Targeting\\By Key",
+   "format_string": "#,0",
+   "description": "Stoppers reached using the start-month lookup.",
+   "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+   "measure": "Best Model (Python)",
+   "display_folder": "09 Statistics",
+   "format_string": null,
+   "description": "Model with the highest out-of-time AUC on the Python leaderboard.",
+   "expression": "VAR t = CALCULATETABLE ( 'Model Results', REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )\nRETURN MAXX ( TOPN ( 1, t, 'Model Results'[Value], DESC ), 'Model Results'[Item] )"
+  },
+  {
+   "measure": "Best Model AUC (Python)",
+   "display_folder": "09 Statistics",
+   "format_string": "0.0000",
+   "description": "Highest out-of-time AUC on the Python leaderboard (all models).",
+   "expression": "CALCULATE ( MAX ( 'Model Results'[Value] ), REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )"
+  },
+  {
+   "measure": "Hypotheses Partly Supported",
+   "display_folder": "09 Statistics",
+   "format_string": "0",
+   "description": "Hypotheses that met part of their decision rule.",
+   "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Partly supported\" ) ) + 0"
+  },
+  {
+   "measure": "Hypotheses Rejected",
+   "display_folder": "09 Statistics",
+   "format_string": "0",
+   "description": "Hypotheses rejected under their decision rule.",
+   "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Rejected\" ) ) + 0"
+  },
+  {
+   "measure": "Hypotheses Supported",
+   "display_folder": "09 Statistics",
+   "format_string": "0",
+   "description": "Hypotheses whose pre-written decision rule was met.",
+   "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Supported\" ) ) + 0"
+  },
+  {
+   "measure": "Hypotheses Tested",
+   "display_folder": "09 Statistics",
+   "format_string": "0",
+   "description": "Hypotheses in the Python register (H1-H11).",
+   "expression": "COUNTROWS ( 'Hypothesis Results' )"
+  },
+  {
+   "measure": "Hypothesis Evidence",
+   "display_folder": "09 Statistics",
+   "format_string": null,
+   "description": "Evidence text of the selected hypothesis.",
+   "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Evidence] )"
+  },
+  {
+   "measure": "Hypothesis Verdict",
+   "display_folder": "09 Statistics",
+   "format_string": null,
+   "description": "Verdict of the selected hypothesis.",
+   "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Verdict] )"
+  },
+  {
+   "measure": "Model AUC (Python)",
+   "display_folder": "09 Statistics",
+   "format_string": "0.0000",
+   "description": "Out-of-time AUC of the model(s) in context from the Python leaderboard (2005 starts).",
+   "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC\" ) )"
+  },
+  {
+   "measure": "Model AUC CI High",
+   "display_folder": "09 Statistics",
+   "format_string": "0.0000",
+   "description": "Upper 95% DeLong bound of the model's AUC.",
+   "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI high\" ) )"
+  },
+  {
+   "measure": "Model AUC CI Low",
+   "display_folder": "09 Statistics",
+   "format_string": "0.0000",
+   "description": "Lower 95% DeLong bound of the model's AUC.",
+   "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI low\" ) )"
+  },
+  {
+   "measure": "Result Value",
+   "display_folder": "09 Statistics",
+   "format_string": "#,0.0000",
+   "description": "Sum of 'Model Results'[Value]; filter each visual to one Result Set.",
+   "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+   "measure": "Result Value %",
+   "display_folder": "09 Statistics",
+   "format_string": "0.0%",
+   "description": "Result Value formatted as a percentage (capture, rates, accuracy).",
+   "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+   "measure": "Result Value 2",
+   "display_folder": "09 Statistics",
+   "format_string": "#,0.0000",
+   "description": "Sum of 'Model Results'[Value 2] (secondary value, e.g. predicted AOV or orders).",
+   "expression": "SUM ( 'Model Results'[Value 2] )"
+  },
+  {
+   "measure": "Result Value £",
+   "display_folder": "09 Statistics",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "description": "Result Value formatted as money (net value curves, sensitivity).",
+   "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+   "measure": "Verdict Colour",
+   "display_folder": "09 Statistics",
+   "format_string": null,
+   "description": "Teal = Supported, amber = Partly supported, red = Rejected (conditional formatting).",
+   "expression": "SWITCH ( [Hypothesis Verdict], \"Supported\", [Colour Positive], \"Partly supported\", \"#E69F00\", \"Rejected\", [Colour Alert], [Colour Neutral] )"
+  },
+  {
+   "measure": "Anonymous Orders",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Orders with CustomerId 0 (no customer record).",
+   "expression": "CALCULATE ( [Orders], KEEPFILTERS ( Orders[CustomerId] = 0 ) ) + 0"
+  },
+  {
+   "measure": "Eligible Census Zips",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Census zips with at least 1,000 households.",
+   "expression": "SUM ( ZipCensus[IsEligible] )"
+  },
+  {
+   "measure": "Excluded Lines (Not Profiled)",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Order lines in FREEBIE or #N/A product groups, excluded from profiling.",
+   "expression": "CALCULATE ( [Order Lines], KEEPFILTERS ( Products[IsProfiled] = 0 ) ) + 0"
+  },
+  {
+   "measure": "Invalid Tenure Rows",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Subscriber rows whose Tenure is missing, negative or inconsistent with start/stop dates (cut-off 28-Dec-2006).",
+   "expression": "[Subscriber Starts] - SUM ( Subscribers[TenureValid] )"
+  },
+  {
+   "measure": "Orders Without Census Zip",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Orders whose ZipCode has no census (zcta5) match.",
+   "expression": "CALCULATE ( [Orders], ISBLANK ( ZipCensus[zcta5] ) ) + 0"
+  },
+  {
+   "measure": "Unmatched Order Zips",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Distinct order zip codes not found in the census table.",
+   "expression": "COUNTROWS ( EXCEPT ( VALUES ( Orders[ZipCode] ), ALL ( ZipCensus[zcta5] ) ) ) + 0"
+  },
+  {
+   "measure": "Zero-Value Orders",
+   "display_folder": "10 Data Quality",
+   "format_string": "#,0",
+   "description": "Orders with TotalPrice = 0.",
+   "expression": "SUM ( Orders[IsZeroValue] ) + 0"
+  },
+  {
+   "measure": "Colour Alert",
+   "display_folder": "11 Helpers",
+   "format_string": null,
+   "description": "Alert colour (corporate red).",
+   "expression": "\"#E60000\""
+  },
+  {
+   "measure": "Colour Net Value",
+   "display_folder": "11 Helpers",
+   "format_string": null,
+   "description": "Teal when targeting net value is positive, red otherwise.",
+   "expression": "IF ( [Net Value (Model)] >= 0, [Colour Positive], [Colour Alert] )"
+  },
+  {
+   "measure": "Colour Neutral",
+   "display_folder": "11 Helpers",
+   "format_string": null,
+   "description": "Neutral colour (dark grey).",
+   "expression": "\"#4A4D4E\""
+  },
+  {
+   "measure": "Colour Penetration Gap",
+   "display_folder": "11 Helpers",
+   "format_string": null,
+   "description": "Conditional colour for the look-alike gap: red when under-penetrated (prospect), teal otherwise.",
+   "expression": "IF ( [Target Penetration Gap] < 0, [Colour Alert], [Colour Positive] )"
+  },
+  {
+   "measure": "Colour Positive",
+   "display_folder": "11 Helpers",
+   "format_string": null,
+   "description": "Favourable colour (teal).",
+   "expression": "\"#007C92\""
+  },
+  {
+   "measure": "Contact Share of Starts",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.0%",
+   "description": "Share of 2005 starts in segments recommended for contact.",
+   "expression": "DIVIDE ( [Starts In Contact Segments], SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+   "measure": "Expected Net Value (Contact Plan)",
+   "display_folder": "12 Python Integration",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "description": "Expected net value (calibrated risk x save rate x 12 months' fee - offer cost) of the recommended segments.",
+   "expression": "CALCULATE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ExpectedNetPerContact] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+   "measure": "Households At Stake",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "Additional ordering households if prospect zips reached their look-alike (implied) penetration.",
+   "expression": "CALCULATE ( SUM ( 'Zip Analytics'[HouseholdsAtStake] ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) )"
+  },
+  {
+   "measure": "Implied Penetration",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.000%",
+   "description": "Household-weighted penetration implied by each zip's 5 nearest look-alikes.",
+   "expression": "DIVIDE ( SUMX ( 'Zip Analytics', 'Zip Analytics'[ImpliedPenetration] * 'Zip Analytics'[CensusHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+   "measure": "Look-Alike Zips (Python)",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "Zips in the Python look-alike results.",
+   "expression": "COUNTROWS ( 'Zip Analytics' )"
+  },
+  {
+   "measure": "Observed Penetration (Python)",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.000%",
+   "description": "Household-weighted observed penetration of the zips in context (Python results).",
+   "expression": "DIVIDE ( SUM ( 'Zip Analytics'[OrderingHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+   "measure": "Penetration Gap (Python)",
+   "display_folder": "12 Python Integration",
+   "format_string": "+0.000%;-0.000%;0.000%",
+   "description": "Observed minus implied penetration (negative = under-penetrated).",
+   "expression": "[Observed Penetration (Python)] - [Implied Penetration]"
+  },
+  {
+   "measure": "Prospect Share",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.0%",
+   "description": "Prospect zips / look-alike zips.",
+   "expression": "DIVIDE ( [Prospect Zips], [Look-Alike Zips (Python)] )"
+  },
+  {
+   "measure": "Prospect Zips",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "Look-alike zips whose penetration is at least 1 SD below their 5 nearest look-alikes.",
+   "expression": "CALCULATE ( COUNTROWS ( 'Zip Analytics' ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) ) + 0"
+  },
+  {
+   "measure": "Realised Net Value (Contact Plan)",
+   "display_folder": "12 Python Integration",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "description": "Realised net value on 2005 starts of contacting every start in the recommended segments.",
+   "expression": "CALCULATE ( SUM ( 'Segment Scores'[RealisedNet] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+   "measure": "Retention Segments",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "Retention segments (Market x Channel x RatePlan x FeeBand) in context.",
+   "expression": "COUNTROWS ( 'Segment Scores' )"
+  },
+  {
+   "measure": "Segment Actual Stop Rate",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.0%",
+   "description": "Starts-weighted actual 2005 first-year stop rate of the segments in context.",
+   "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ActualStopRate] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+   "measure": "Segment Predicted Risk",
+   "display_folder": "12 Python Integration",
+   "format_string": "0.0%",
+   "description": "Starts-weighted calibrated first-year stop risk of the segments in context.",
+   "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[PredictedRisk] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+   "measure": "Segments To Contact",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "Segments with positive expected net value per contact at the approved economics.",
+   "expression": "CALCULATE ( COUNTROWS ( 'Segment Scores' ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
+  },
+  {
+   "measure": "Starts In Contact Segments",
+   "display_folder": "12 Python Integration",
+   "format_string": "#,0",
+   "description": "2005 starts in segments recommended for contact.",
+   "expression": "CALCULATE ( SUM ( 'Segment Scores'[Starts2005] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
+  }
+ ],
+ "columns": [
+  {
+   "table": "_Measures",
+   "column": "_",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Actual Group",
+   "column": "Actual Group",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Actual Group Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Actual Group",
+   "column": "Actual Group Sort",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "Date",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "dd mmm yyyy",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "ISO",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "datenum",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "DOW",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "DOWint",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "DOWint",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "Year",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "Month",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "DOM",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "MonthAbbr",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "Month",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "DOY",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "NumHolidays",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "HolidayName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "HolidayType",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "Year Month",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "YearMonthKey",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Calendar",
+   "column": "YearMonthKey",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Campaigns",
+   "column": "CampaignId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Campaigns",
+   "column": "CampaignName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Campaigns",
+   "column": "Channel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Campaigns",
+   "column": "Discount",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Campaigns",
+   "column": "FreeShppingFlag",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Churn Lookup Key",
+   "column": "Lookup Key",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Lookup Key Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Churn Lookup Key",
+   "column": "Lookup Key Sort",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Contact %",
+   "column": "Contact %",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": "0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Customers",
+   "column": "CustomerId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Customers",
+   "column": "HouseholdId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Customers",
+   "column": "Gender",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Hypothesis Id",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "'Hypothesis Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Hypothesis Sort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Pillar",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Hypothesis",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Decision Rule",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Evidence",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Effect",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "CI Low",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "CI High",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Verdict",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "'Verdict Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Verdict Sort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Caveat",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Hypothesis Results",
+   "column": "Notebook",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Result Set",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Item",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "'Item Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Item Sort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Series",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "'Series Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Series Sort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Value",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Value 2",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Model Results",
+   "column": "Note",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Offer Cost",
+   "column": "Offer Cost",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": "\"£\"#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Order Lookup Key",
+   "column": "Order Key",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Order Key Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Order Lookup Key",
+   "column": "Order Key Sort",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "OrderLineId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "OrderId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "ProductId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "ShipDate",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "Long Date",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "BillDate",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "Long Date",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "UnitPrice",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "NumUnits",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "OrderLines",
+   "column": "TotalPrice",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "OrderId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "CustomerId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "CampaignId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "OrderDate",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "dd mmm yyyy",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "City",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "State",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "ZipCode",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "PaymentType",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "TotalPrice",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "NumOrderLines",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "NumUnits",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "OrderYear",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "OrderMonth",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "IsJanSep",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Orders",
+   "column": "IsZeroValue",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Pillars",
+   "column": "Pillar Key",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Pillars",
+   "column": "Pillar",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Pillar Key'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Pillars",
+   "column": "Business Question",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Predicted Group",
+   "column": "Predicted Group",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Predicted Group Sort'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Predicted Group",
+   "column": "Predicted Group Sort",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "ProductId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "Name",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "GroupCode",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "GroupName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "IsInStock",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "FullPrice",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Products",
+   "column": "IsProfiled",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Save Rate",
+   "column": "Save Rate",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": "0.0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "SegmentKey",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Market|Channel|RatePlan|FeeBand"
+  },
+  {
+   "table": "Segment Scores",
+   "column": "Market",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "Channel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "RatePlan",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "FeeBand",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "Starts2005",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "PredictedRisk",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Mean calibrated first-year stop risk (Naive Bayes + MonthlyFee, isotonic) of the segment's 2005 starts."
+  },
+  {
+   "table": "Segment Scores",
+   "column": "ActualStopRate",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "AvgMonthlyFee",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "ExpectedNetPerContact",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "\"£\"#,0.00;-\"£\"#,0.00",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Calibrated risk x 20% save rate x 12 months' fee - £20 offer, averaged over the segment."
+  },
+  {
+   "table": "Segment Scores",
+   "column": "RealisedNet",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "\"£\"#,0;-\"£\"#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Realised net value on 2005 starts if every start in the segment were contacted."
+  },
+  {
+   "table": "Segment Scores",
+   "column": "Contact",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "ContactLabel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "ContactSort",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "ContactSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Segment Scores",
+   "column": "Priority",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "SubscriberId",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "RatePlan",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "MonthlyFee",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "\"£\"#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "Market",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "Channel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "StartDate",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "dd mmm yyyy",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "StopDate",
+   "data_type": "dateTime",
+   "kind": "data",
+   "format_string": "dd mmm yyyy",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "StopType",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "Tenure",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "IsActive",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "StartYear",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "StartMonth",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "Is1YrStop",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "ModelSet",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "ModelSetSort",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "ModelSetSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "FeeBandSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "FeeBand",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "FeeBandSort",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "TenureValid",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Subscribers",
+   "column": "SegmentKey",
+   "data_type": "string",
+   "kind": "calculated",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Market|Channel|RatePlan|FeeBand: key to 'Segment Scores' (relationship column only; not a sort key)."
+  },
+  {
+   "table": "Target Zip",
+   "column": "Target Zip",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Target Zip",
+   "column": "Target Label",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": "'Target Zip'",
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Value Months",
+   "column": "Value Months",
+   "data_type": null,
+   "kind": "calculated-table",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ZipCode",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "Stab",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ZIPName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "CensusHouseholds",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "OrderingHouseholds",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "Penetration",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.000%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "PenetrationRank",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "TertileLabel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "TertileSort",
+   "is_hidden": false,
+   "description": "Penetration tier: High / Middle / Low (NTILE 3)."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "TertileSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "MedianHHIncome",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "\"£\"#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "CollegeShare",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "IncomeZ",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "CollegeZ",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ImpliedPenetration",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.000%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Mean penetration of the 5 nearest look-alike zips on z-scored income and college share (leave-one-out)."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "Residual",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "StdResidual",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "Prospect",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ProspectLabel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "ProspectSort",
+   "is_hidden": false,
+   "description": "Prospect = standardised residual <= -1 (penetration well below its 5 nearest look-alikes)."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ProspectSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "HouseholdsAtStake",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "(Implied - observed penetration) x census households, floored at 0."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "SegmentId",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "SegmentLabel",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "SegmentSort",
+   "is_hidden": false,
+   "description": "Census segment (k-means on 8 standardised attributes), numbered by median penetration."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "SegmentSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "PredictedGroup",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "ActualGroup",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "Correct",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "VolumeBand",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": "VolumeBandSort",
+   "is_hidden": false,
+   "description": "Profiled order lines in the zip before 2016."
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "VolumeBandSort",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "PreLines",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "Zip Analytics",
+   "column": "PostLines",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "state",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "zcta5",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "ZIPName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "County",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "Stab",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "Latitude",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "Longitude",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LandSQMI",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "TotPop",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "TotHHs",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "MedianAge",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctUnder18",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctOver65",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctWhite1",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "MedianHHInc",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": "\"£\"#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "AvgHHInc",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "MedianFamInc",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctBachelorsormore",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.0%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctForeignBorn",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctOwnerOcc",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "pctRenterOcc",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "MedianHValue",
+   "data_type": "decimal",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "IsEligible",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA Households",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": "#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "All-time distinct ordering households (Orders joined to Customers, CustomerId <> 0) in eligible zips; Power Query (pattern 1)."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "Is Look-Alike Set",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "1 for eligible zips (>= 1,000 households) with at least one ordering household: the look-alike model set (oz)."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA Penetration",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.000%",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "All-time household penetration = LA Households / TotHHs; blank outside the look-alike set."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA Rank",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": "#,0",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "Penetration rank in the look-alike set, 1 = highest, ties share a rank (Power Query competition rank)."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA Tertile",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "NTILE(3) penetration tier from LA Rank: 1 = high, 2 = middle, 3 = low (pattern 2)."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA Income Z",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.000",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "z-score of median household income within the look-alike set (sample SD; pattern 4)."
+  },
+  {
+   "table": "ZipCensus",
+   "column": "LA College Z",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": "0.000",
+   "sort_by": null,
+   "is_hidden": false,
+   "description": "z-score of college share within the look-alike set (sample SD; pattern 4)."
+  },
+  {
+   "table": "ZipCounty",
+   "column": "ZipCode",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "Latitude",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "Longitude",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "POName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "ZipClass",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "CountyFIPS",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "State",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "CountyName",
+   "data_type": "string",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "CountyPop",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "Countyhu",
+   "data_type": "int64",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "CountyLandAreaMiles",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  },
+  {
+   "table": "ZipCounty",
+   "column": "CountyWaterAreaMiles",
+   "data_type": "double",
+   "kind": "data",
+   "format_string": null,
+   "sort_by": null,
+   "is_hidden": false,
+   "description": null
+  }
+ ],
+ "tables": [
+  {
+   "table": "_Measures",
+   "kind": "calculated",
+   "columns": 1,
+   "measures": 184,
+   "description": "Home table for every measure, organised in numbered display folders."
+  },
+  {
+   "table": "Actual Group",
+   "kind": "calculated",
+   "columns": 2,
+   "measures": 0,
+   "description": "Disconnected product-group axis for the profiling confusion matrix (columns = actual)."
+  },
+  {
+   "table": "Calendar",
+   "kind": "M",
+   "columns": 15,
+   "measures": 0,
+   "description": "Date table (1950-2050) from the offline Calendar extract; marked as the model date table."
+  },
+  {
+   "table": "Campaigns",
+   "kind": "M",
+   "columns": 5,
+   "measures": 0,
+   "description": "Marketing campaigns with acquisition channel, discount and free-shipping flag."
+  },
+  {
+   "table": "Churn Lookup Key",
+   "kind": "calculated",
+   "columns": 2,
+   "measures": 0,
+   "description": "Selector for the single-attribute first-year stop lookup model (reference patterns 14-19)."
+  },
+  {
+   "table": "Contact %",
+   "kind": "calculated",
+   "columns": 1,
+   "measures": 0,
+   "description": "What-if: share of test-period starts contacted by the retention programme (default 20%)."
+  },
+  {
+   "table": "Customers",
+   "kind": "M",
+   "columns": 3,
+   "measures": 0,
+   "description": "Customers with household and gender (FirstName removed as unused personal data)."
+  },
+  {
+   "table": "Hypothesis Results",
+   "kind": "M",
+   "columns": 13,
+   "measures": 0,
+   "description": "Hypothesis register H1-H11 from the Python notebooks: decision rule, evidence, effect, CI, verdict and caveat. Disconnected."
+  },
+  {
+   "table": "Model Results",
+   "kind": "M",
+   "columns": 8,
+   "measures": 0,
+   "description": "Python results in long form (notebook 10): one row per plotted point, keyed by result_set, item and series with global sort orders. Disconnected; each visual filters one result_set."
+  },
+  {
+   "table": "Offer Cost",
+   "kind": "calculated",
+   "columns": 1,
+   "measures": 0,
+   "description": "What-if: cost per retention offer in GBP (default 20)."
+  },
+  {
+   "table": "Order Lookup Key",
+   "kind": "calculated",
+   "columns": 2,
+   "measures": 0,
+   "description": "Selector for the order-value lookup model (reference patterns 8-12)."
+  },
+  {
+   "table": "OrderLines",
+   "kind": "M",
+   "columns": 8,
+   "measures": 0,
+   "description": "Order line items (product, ship/bill dates, unit price, units, line total)."
+  },
+  {
+   "table": "Orders",
+   "kind": "M",
+   "columns": 15,
+   "measures": 0,
+   "description": "Order headers (Oct-2009 to 20-Sep-2016). Adds OrderYear, OrderMonth, IsJanSep (like-for-like test window) and IsZeroValue in Power Query."
+  },
+  {
+   "table": "Pillars",
+   "kind": "calculated",
+   "columns": 3,
+   "measures": 0,
+   "description": "Analytical pillars P1-P7 with their business question; used for navigation and ordering."
+  },
+  {
+   "table": "Predicted Group",
+   "kind": "calculated",
+   "columns": 2,
+   "measures": 0,
+   "description": "Disconnected product-group axis for the profiling confusion matrix (rows = predicted)."
+  },
+  {
+   "table": "Products",
+   "kind": "M",
+   "columns": 7,
+   "measures": 0,
+   "description": "Products and product groups. IsProfiled = 1 excludes FREEBIE and #N/A from profiling models (reference rule)."
+  },
+  {
+   "table": "Save Rate",
+   "kind": "calculated",
+   "columns": 1,
+   "measures": 0,
+   "description": "What-if: share of contacted would-be stoppers who are retained (default 20%)."
+  },
+  {
+   "table": "Segment Scores",
+   "kind": "M",
+   "columns": 15,
+   "measures": 0,
+   "description": "Python retention segments (notebook 09): Market x Channel x RatePlan x FeeBand with calibrated risk, expected and realised net value per contact, priority and contact flag at the approved economics. Filters Subscribers through SegmentKey."
+  },
+  {
+   "table": "Subscribers",
+   "kind": "M",
+   "columns": 19,
+   "measures": 0,
+   "description": "Subscription starts and stops (5.07M rows). Power Query adds StartYear, StartMonth, Is1YrStop (Tenure < 365 and StopType present), ModelSet (Train 2004 / Test 2005 / Other), FeeBand and TenureValid."
+  },
+  {
+   "table": "Target Zip",
+   "kind": "calculated",
+   "columns": 2,
+   "measures": 0,
+   "description": "Disconnected list of eligible zips (>= 1,000 households) with orders; drives the look-alike target selection (default 10021)."
+  },
+  {
+   "table": "Value Months",
+   "kind": "calculated",
+   "columns": 1,
+   "measures": 0,
+   "description": "What-if: months of monthly fee counted as the value of a retained subscriber (default 12)."
+  },
+  {
+   "table": "Zip Analytics",
+   "kind": "M",
+   "columns": 30,
+   "measures": 0,
+   "description": "Python look-alike results, one row per look-alike zip (notebook 03/04/10): penetration tier, z-score k-NN implied penetration, prospect flag, households at stake, census segment and profiling result. Related 1:1 to ZipCensus."
+  },
+  {
+   "table": "ZipCensus",
+   "kind": "M",
+   "columns": 30,
+   "measures": 0,
+   "description": "Census profile by zcta5, trimmed to the 22 columns the look-alike models use. IsEligible = 1 when TotHHs >= 1,000 (reference rule)."
+  },
+  {
+   "table": "ZipCounty",
+   "kind": "M",
+   "columns": 12,
+   "measures": 0,
+   "description": "Zip to county lookup with county population and area (added per decision OQ-06). CountyFIPS trimmed of padding."
+  }
+ ],
+ "relationships": [
+  {
+   "name": "OrderLines_OrderId_Orders_OrderId",
+   "from": "OrderLines.OrderId",
+   "to": "Orders.OrderId",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "OrderLines_ProductId_Products_ProductId",
+   "from": "OrderLines.ProductId",
+   "to": "Products.ProductId",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Orders_CampaignId_Campaigns_CampaignId",
+   "from": "Orders.CampaignId",
+   "to": "Campaigns.CampaignId",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Orders_CustomerId_Customers_CustomerId",
+   "from": "Orders.CustomerId",
+   "to": "Customers.CustomerId",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Orders_ZipCode_ZipCensus_zcta5",
+   "from": "Orders.ZipCode",
+   "to": "ZipCensus.zcta5",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Orders_ZipCode_ZipCounty_ZipCode",
+   "from": "Orders.ZipCode",
+   "to": "ZipCounty.ZipCode",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Orders_OrderDate_Calendar_Date",
+   "from": "Orders.OrderDate",
+   "to": "Calendar.Date",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Subscribers_StartDate_Calendar_Date",
+   "from": "Subscribers.StartDate",
+   "to": "Calendar.Date",
+   "active": true,
+   "cross_filter": "single"
+  },
+  {
+   "name": "Subscribers_StopDate_Calendar_Date",
+   "from": "Subscribers.StopDate",
+   "to": "Calendar.Date",
+   "active": false,
+   "cross_filter": "single"
+  },
+  {
+   "name": "'Zip Analytics_ZipCode_ZipCensus_zcta5'",
+   "from": "'Zip Analytics'.ZipCode",
+   "to": "ZipCensus.zcta5",
+   "active": true,
+   "cross_filter": "bothDirections"
+  },
+  {
+   "name": "'Subscribers_SegmentKey_Segment Scores_SegmentKey'",
+   "from": "Subscribers.SegmentKey",
+   "to": "'Segment Scores'.SegmentKey",
+   "active": true,
+   "cross_filter": "single"
+  }
+ ],
+ "lineage": [
+  {
+   "table": "_Measures",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Actual Group",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Calendar",
+   "source": "Calendar.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Campaigns",
+   "source": "Campaigns.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Churn Lookup Key",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Contact %",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Customers",
+   "source": "Customers.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Hypothesis Results",
+   "source": "hypothesis_results.csv",
+   "via": "fnLoadCsv",
+   "kind": "Python output CSV (_PythonNotebook\\outputs)"
+  },
+  {
+   "table": "Model Results",
+   "source": "model_results.csv",
+   "via": "fnLoadCsv",
+   "kind": "Python output CSV (_PythonNotebook\\outputs)"
+  },
+  {
+   "table": "Offer Cost",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Order Lookup Key",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "OrderLines",
+   "source": "OrderLines.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Orders",
+   "source": "Orders.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Pillars",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Predicted Group",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Products",
+   "source": "Products.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Save Rate",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Segment Scores",
+   "source": "segment_scores.csv",
+   "via": "fnLoadCsv",
+   "kind": "Python output CSV (_PythonNotebook\\outputs)"
+  },
+  {
+   "table": "Subscribers",
+   "source": "Subscribers.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "Target Zip",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Value Months",
+   "source": "DAX calculated table",
+   "via": "DAX",
+   "kind": "Calculated (helper / What-if)"
+  },
+  {
+   "table": "Zip Analytics",
+   "source": "zip_analytics.csv",
+   "via": "fnLoadCsv",
+   "kind": "Python output CSV (_PythonNotebook\\outputs)"
+  },
+  {
+   "table": "ZipCensus",
+   "source": "ZipCensus.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  },
+  {
+   "table": "ZipCounty",
+   "source": "ZipCounty.tsv",
+   "via": "fnLoadTsv",
+   "kind": "Offline TSV (_Data\\raw)"
+  }
+ ],
+ "expressions": [
+  {
+   "name": "DataFolder",
+   "role": "Parameter: folder holding the offline extracts (_Data\\raw)",
+   "is_parameter": true
+  },
+  {
+   "name": "fnLoadTsv",
+   "role": "Function: loads a UTF-8 TSV with headers, typed with the en-US culture; empty field -> null",
+   "is_parameter": false
+  },
+  {
+   "name": "PythonOutputFolder",
+   "role": "Parameter: folder holding the notebook exports (_PythonNotebook\\outputs)",
+   "is_parameter": true
+  },
+  {
+   "name": "fnLoadCsv",
+   "role": "Function: loads a UTF-8 CSV (quoted fields) typed with the en-US culture",
+   "is_parameter": false
+  }
+ ],
+ "raw_manifest": [
+  {
+   "table": "Calendar",
+   "file": "Calendar.tsv",
+   "rows": 36890,
+   "columns": 27,
+   "bytes": 3710714,
+   "sha256": "666F79C90ACC157917D3B7743D15817A5F1B5CE010A9FABF65AC985604068C10"
+  },
+  {
+   "table": "Campaigns",
+   "file": "Campaigns.tsv",
+   "rows": 239,
+   "columns": 5,
+   "bytes": 4237,
+   "sha256": "D1577DCD98FA3DB8AC0E40A037995C9224BC6E9950FCB401A5C3F03D58D17E76"
+  },
+  {
+   "table": "Customers",
+   "file": "Customers.tsv",
+   "rows": 189559,
+   "columns": 4,
+   "bytes": 4716036,
+   "sha256": "40D7B689854EEA95416CEBBE21953B9B1FE133D85D55078ABF005B1947540E99"
+  },
+  {
+   "table": "OrderLines",
+   "file": "OrderLines.tsv",
+   "rows": 286017,
+   "columns": 8,
+   "bytes": 17870632,
+   "sha256": "1913DBA88E63478A0483B15E33A662782C5E06DCFA06AD0617A73A65FBEFEC7B"
+  },
+  {
+   "table": "Orders",
+   "file": "Orders.tsv",
+   "rows": 192983,
+   "columns": 11,
+   "bytes": 12635524,
+   "sha256": "FC165CB7DF82B71A586B5E87B82751DFF69E2C6E33F7842747B9BAF092A8C0F7"
+  },
+  {
+   "table": "Products",
+   "file": "Products.tsv",
+   "rows": 4040,
+   "columns": 6,
+   "bytes": 122964,
+   "sha256": "CD2F5E3FE3F0E6ED80849ABDAFC6C96DE54E2C58E081C2AED908C9D63BF136B8"
+  },
+  {
+   "table": "Subscribers",
+   "file": "Subscribers.tsv",
+   "rows": 5068035,
+   "columns": 10,
+   "bytes": 316474024,
+   "sha256": "BB8FDB8B25CC3BB98672F557D93B5D913B1BC6337D374FEDB7C7CD4A99FB3C86"
+  },
+  {
+   "table": "ZipCensus",
+   "file": "ZipCensus.tsv",
+   "rows": 32989,
+   "columns": 666,
+   "bytes": 111308691,
+   "sha256": "497FFDF890EC182820FB6D7180073DAE7373BA64779FA3184EA5883C8C05198B"
+  },
+  {
+   "table": "ZipCounty",
+   "file": "ZipCounty.tsv",
+   "rows": 42092,
+   "columns": 12,
+   "bytes": 4876417,
+   "sha256": "536250F4E55DD62FBCB2913BBF812241B6FBD5F95011E656AEACA055FB6A4DFE"
+  }
+ ],
+ "py_manifest": [
+  {
+   "file": "hypothesis_results.csv",
+   "rows": 11,
+   "columns": 13,
+   "bytes": 5126,
+   "sha256": "DB815C1D8187186BBC2C412304F9775C5BA5C637029B70B984542DE83C89CF61"
+  },
+  {
+   "file": "model_results.csv",
+   "rows": 1362,
+   "columns": 8,
+   "bytes": 146162,
+   "sha256": "2E340495C29100C5E8FC9CACDF3427B861EAAE48EB34534006CD92031CD64881"
+  },
+  {
+   "file": "segment_scores.csv",
+   "rows": 84,
+   "columns": 15,
+   "bytes": 14034,
+   "sha256": "343DFC84B026C536A153DC4EFF9FD10C18DDB0E51A85204C53FF92178EB01611"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "rows": 10170,
+   "columns": 30,
+   "bytes": 2648686,
+   "sha256": "FC2259E1EA67DBF3114E47E828A1CB9CF3D4667BEFBAE16E6DECFAE745EDC297"
+  }
+ ],
+ "data_dictionary": [
+  {
+   "file": "zip_analytics.csv",
+   "column": "ZipCode",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "11937"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "Stab",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "NY"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "ZIPName",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "Springs NY"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "CensusHouseholds",
+   "dtype": "Int64",
+   "non_null": 10170,
+   "example": "6347"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "OrderingHouseholds",
+   "dtype": "Int64",
+   "non_null": 10170,
+   "example": "139"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "Penetration",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.021900110288325194"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "PenetrationRank",
+   "dtype": "Int64",
+   "non_null": 10170,
+   "example": "117"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "TertileLabel",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "High"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "TertileSort",
+   "dtype": "Int64",
+   "non_null": 10170,
+   "example": "1"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "MedianHHIncome",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "74758.0"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "CollegeShare",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.464"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "IncomeZ",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.49993382491025806"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "CollegeZ",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.8333808792688102"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "ImpliedPenetration",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.0034790047431623337"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "Residual",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "0.01842110554516286"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "StdResidual",
+   "dtype": "float64",
+   "non_null": 10170,
+   "example": "5.171678928618233"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "Prospect",
+   "dtype": "int64",
+   "non_null": 10170,
+   "example": "0"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "ProspectLabel",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "At or above look-alikes"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "ProspectSort",
+   "dtype": "int64",
+   "non_null": 10170,
+   "example": "2"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "HouseholdsAtStake",
+   "dtype": "Float64",
+   "non_null": 10170,
+   "example": "0.0"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "SegmentId",
+   "dtype": "int64",
+   "non_null": 10170,
+   "example": "2"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "SegmentLabel",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "Segment 2"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "SegmentSort",
+   "dtype": "int64",
+   "non_null": 10170,
+   "example": "2"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "PredictedGroup",
+   "dtype": "object",
+   "non_null": 4312,
+   "example": "BOOK"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "ActualGroup",
+   "dtype": "object",
+   "non_null": 4312,
+   "example": "ARTWORK"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "Correct",
+   "dtype": "float64",
+   "non_null": 4312,
+   "example": "0.0"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "VolumeBand",
+   "dtype": "object",
+   "non_null": 10170,
+   "example": "31+"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "VolumeBandSort",
+   "dtype": "int64",
+   "non_null": 10170,
+   "example": "5"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "PreLines",
+   "dtype": "float64",
+   "non_null": 4312,
+   "example": "214.0"
+  },
+  {
+   "file": "zip_analytics.csv",
+   "column": "PostLines",
+   "dtype": "float64",
+   "non_null": 4312,
+   "example": "10.0"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "Market",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "Gotham"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "Channel",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "Chain"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "RatePlan",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "Top"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "FeeBand",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "£100+"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "Starts2005",
+   "dtype": "Int64",
+   "non_null": 84,
+   "example": "138"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "PredictedRisk",
+   "dtype": "float64",
+   "non_null": 84,
+   "example": "0.6426698127851845"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "ActualStopRate",
+   "dtype": "float64",
+   "non_null": 84,
+   "example": "0.6594202898550725"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "AvgMonthlyFee",
+   "dtype": "float64",
+   "non_null": 84,
+   "example": "121.44927536231884"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "ExpectedNetPerContact",
+   "dtype": "float64",
+   "non_null": 84,
+   "example": "169.57377203970796"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "RealisedNet",
+   "dtype": "float64",
+   "non_null": 84,
+   "example": "24408.0"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "Contact",
+   "dtype": "int64",
+   "non_null": 84,
+   "example": "1"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "Priority",
+   "dtype": "int64",
+   "non_null": 84,
+   "example": "1"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "SegmentKey",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "Gotham|Chain|Top|£100+"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "ContactLabel",
+   "dtype": "object",
+   "non_null": 84,
+   "example": "Contact"
+  },
+  {
+   "file": "segment_scores.csv",
+   "column": "ContactSort",
+   "dtype": "int64",
+   "non_null": 84,
+   "example": "1"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "result_set",
+   "dtype": "object",
+   "non_null": 1362,
+   "example": "Churn model leaderboard"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "item",
+   "dtype": "object",
+   "non_null": 1362,
+   "example": "Logistic regression"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "series",
+   "dtype": "object",
+   "non_null": 1362,
+   "example": "AUC"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "value",
+   "dtype": "float64",
+   "non_null": 1361,
+   "example": "0.6187358853979523"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "value2",
+   "dtype": "float64",
+   "non_null": 193,
+   "example": "87.04642292912041"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "note",
+   "dtype": "object",
+   "non_null": 1362,
+   "example": "2005 starts, out of time"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "item_sort",
+   "dtype": "int64",
+   "non_null": 1362,
+   "example": "11"
+  },
+  {
+   "file": "model_results.csv",
+   "column": "series_sort",
+   "dtype": "int64",
+   "non_null": 1362,
+   "example": "9"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "id",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "H1"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "pillar",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "P1"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "hypothesis",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "Zip household penetration rises with affluence and"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "decision_rule",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "Both Spearman ρ ≥ 0.30 with CIs excluding 0 (Holm-"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "evidence",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "ρ income 0.428 (CI 0.409-0.443); ρ college 0.622 ("
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "effect",
+   "dtype": "float64",
+   "non_null": 11,
+   "example": "0.4277021188509202"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "ci_low",
+   "dtype": "float64",
+   "non_null": 8,
+   "example": "0.4093592851560301"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "ci_high",
+   "dtype": "float64",
+   "non_null": 8,
+   "example": "0.4434611023291099"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "verdict",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "Supported"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "caveat",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "Correlation, not causation; penetration is all-tim"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "notebook",
+   "dtype": "object",
+   "non_null": 11,
+   "example": "03"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "sort",
+   "dtype": "int64",
+   "non_null": 11,
+   "example": "1"
+  },
+  {
+   "file": "hypothesis_results.csv",
+   "column": "verdict_sort",
+   "dtype": "int64",
+   "non_null": 11,
+   "example": "1"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "pillar": "P1",
+   "hypothesis": "Zip household penetration rises with affluence and education.",
+   "decision_rule": "Both Spearman ρ ≥ 0.30 with CIs excluding 0 (Holm-adjusted)",
+   "evidence": "ρ income 0.428 (CI 0.409-0.443); ρ college 0.622 (CI 0.609-0.635); n = 10,170",
+   "effect": 0.4277021189,
+   "ci_low": 0.4093592852,
+   "ci_high": 0.4434611023,
+   "verdict": "Supported",
+   "caveat": "Correlation, not causation; penetration is all-time and households are counted once.",
+   "notebook": 3,
+   "sort": 1,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H2",
+   "pillar": "P1",
+   "hypothesis": "Z-score k-NN (k=5) estimates penetration better than raw-distance k-NN and the global mean.",
+   "decision_rule": "z-score MAE ≥ 10% below both baselines",
+   "evidence": "MAE z 0.1564%, raw 0.1846% (+15.3% better), mean 0.2185% (+28.4% better); ratio CIs 0.828-0.869, 0.697-0.735",
+   "effect": 0.2843963231,
+   "ci_low": 0.2646602531,
+   "ci_high": 0.3031871109,
+   "verdict": "Supported",
+   "caveat": "Two census attributes only; leave-one-out on all-time penetration.",
+   "notebook": 3,
+   "sort": 2,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H3",
+   "pillar": "P2",
+   "hypothesis": "The pre-2016 dominant group of a zip predicts its 2016 dominant group better than the majority baseline.",
+   "decision_rule": "Accuracy ≥ baseline + 5 points and κ ≥ 0.10",
+   "evidence": "accuracy 37.4% vs baseline 40.3% (-2.9%, CI -4.1% to -1.7%); κ 0.050 (CI 0.035-0.066); 4,727 zips",
+   "effect": -0.02855934,
+   "ci_low": -0.0408345674,
+   "ci_high": -0.0173418659,
+   "verdict": "Rejected",
+   "caveat": "Most zips have very few lines, so a single order decides their dominant group.",
+   "notebook": 4,
+   "sort": 3,
+   "verdict_sort": 3
+  },
+  {
+   "id": "H4",
+   "pillar": "P2",
+   "hypothesis": "Collapsing to BOOK vs not-BOOK gives a more useful classifier than seven classes.",
+   "decision_rule": "Binary balanced accuracy higher by ≥ 5 points",
+   "evidence": "balanced accuracy binary 53.2% vs multi-class 18.1% (+35.2%, CI +33.4% to +36.9%); binary κ 0.065",
+   "effect": 0.3516281266,
+   "ci_low": 0.3342112367,
+   "ci_high": 0.3694623215,
+   "verdict": "Supported",
+   "caveat": "Rule met, but weak: balanced accuracy has different chance levels (50% vs 14.3%). Chance-adjusted, both are near zero (binary κ 0.065 vs multi-class κ 0.050; lift over chance 1.06x vs 1.27x).",
+   "notebook": 4,
+   "sort": 4,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H5",
+   "pillar": "P3",
+   "hypothesis": "Average order value is non-stationary (trending upward).",
+   "decision_rule": "Mann-Kendall p < 0.05 and Jan-Sep 2016/2015 ratio ≥ 1.10",
+   "evidence": "Mann-Kendall tau 0.497, p 2.2e-11, Sen slope +£8.43/year; Jan-Sep AOV ratio 1.300",
+   "effect": 0.3003780317,
+   "ci_low": null,
+   "ci_high": null,
+   "verdict": "Supported",
+   "caveat": "2016 is January to 20 September; monthly AOV is noisy in 2009-2010 (low volumes).",
+   "notebook": 5,
+   "sort": 5,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H6",
+   "pillar": "P3",
+   "hypothesis": "A behavioural lookup (Channel x Payment x Gender) ranks 2016 orders better than geographic lookups.",
+   "decision_rule": "Best decile monotonicity and best top/bottom decile ratio among State, Zip, Month x Zip and the behavioural key",
+   "evidence": "monotonicity: behavioural 0.952, best geographic 0.697 (State); top/bottom: behavioural 3.77x, best geographic 1.39x (ZipCode)",
+   "effect": 2.3806487945,
+   "ci_low": null,
+   "ci_high": null,
+   "verdict": "Supported",
+   "caveat": "Evaluated on orders with a known customer and campaign (the behavioural model's score set).",
+   "notebook": 5,
+   "sort": 6,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H7",
+   "pillar": "P4",
+   "hypothesis": "MonthlyFee is the strongest single-variable predictor of first-year stops.",
+   "decision_rule": "Highest out-of-time AUC and paired DeLong CI vs runner-up excluding 0",
+   "evidence": "MonthlyFee AUC 0.5992 (CI 0.5981-0.6003); vs runner-up Market diff +0.0361 (CI +0.0346 to +0.0376, Holm p 0.0e+00)",
+   "effect": 0.599215559,
+   "ci_low": 0.5981212931,
+   "ci_high": 0.6003098249,
+   "verdict": "Supported",
+   "caveat": "All single-attribute AUCs are modest (≤ 0.60): useful for ranking, weak for individual prediction.",
+   "notebook": 6,
+   "sort": 7,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H8",
+   "pillar": "P4",
+   "hypothesis": "A three-attribute lookup (Market x Channel x RatePlan) beats the best single attribute.",
+   "decision_rule": "AUC gain ≥ 0.02 (Supported), 0.01-0.02 (Partly), < 0.01 (Rejected)",
+   "evidence": "3-attribute AUC 0.5962 vs best single (MonthlyFee) 0.5992: gain -0.0030 (CI -0.0045 to -0.0015); 36 cells with ≥ 500 starts",
+   "effect": -0.0030111647,
+   "ci_low": -0.0045065769,
+   "ci_high": -0.0015157525,
+   "verdict": "Rejected",
+   "caveat": "Exploratory (not pre-registered): Market x Channel x MonthlyFee reaches AUC 0.6168 (gain +0.0175); in-sample AUCs show the multi-attribute lookups over-fit (0.67-0.71 in 2004).",
+   "notebook": 6,
+   "sort": 8,
+   "verdict_sort": 3
+  },
+  {
+   "id": "H9",
+   "pillar": "P5",
+   "hypothesis": "Naive Bayes over four attributes ranks as well as the three-attribute lookup with far fewer parameters.",
+   "decision_rule": "Lower CI bound of AUC(NB) − AUC(lookup) above −0.01",
+   "evidence": "AUC NB 0.5937 vs lookup 0.5962: -0.0025 (CI -0.0032 to -0.0019); parameters 23 vs 36; independence gap 2.23 pts; ECE raw 4.9 pts, recalibrated 4.1 pts",
+   "effect": -0.0025156459,
+   "ci_low": -0.0031576525,
+   "ci_high": -0.0018736393,
+   "verdict": "Supported",
+   "caveat": "Exploratory: adding MonthlyFee to Naive Bayes changes AUC by +0.0180 vs the MonthlyFee lookup (0.6172).",
+   "notebook": 7,
+   "sort": 9,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H10",
+   "pillar": "P6",
+   "hypothesis": "Simple explainable models are within practical distance of machine-learning benchmarks.",
+   "decision_rule": "AUC(gradient boosting) − AUC(best explainable) ≤ 0.03",
+   "evidence": "gradient boosting 0.6120 vs best explainable (Naive Bayes + MonthlyFee) 0.6172: gap -0.0052 (CI -0.0056 to -0.0048)",
+   "effect": -0.0051589212,
+   "ci_low": -0.0055540847,
+   "ci_high": -0.0047637576,
+   "verdict": "Supported",
+   "caveat": "Best machine-learning model overall is Logistic regression (AUC 0.6187, +0.0015 vs best explainable). All models use start-time attributes only; usage or billing data could raise the ceiling and the gap.",
+   "notebook": 8,
+   "sort": 10,
+   "verdict_sort": 1
+  },
+  {
+   "id": "H11",
+   "pillar": "P7",
+   "hypothesis": "Targeting the top-risk 20% captures ≥ 1.5x their share of first-year stoppers and pays back.",
+   "decision_rule": "Lift at 20% ≥ 1.5 and net value CI above 0",
+   "evidence": "lift at 20% 1.48x (capture 29.6%); net value at 20% £7,133,635 (CI £7,061,424 to £7,209,660); best plan: top 40% by expected value, £11,780,196",
+   "effect": 1.4806789654,
+   "ci_low": null,
+   "ci_high": null,
+   "verdict": "Partly supported",
+   "caveat": "Save rate and offer cost are assumptions (decision OQ-10); value uses 12 months of the subscriber's own fee.",
+   "notebook": 9,
+   "sort": 11,
+   "verdict_sort": 2
+  }
+ ],
+ "validation": {
+  "generated_utc": "2026-11-14T11:19:13",
+  "measures_in_model": 184,
+  "measures_tested": 184,
+  "measures_passed": 184,
+  "queries": 27,
+  "cells_compared": 240771,
+  "cells_failed": 0,
+  "row_set_issues": 0,
+  "max_abs_diff": 3.337860107421875e-06,
+  "tolerance": "abs <= 1e-09 or rel <= 1e-12",
+  "result": "PASS"
+ },
+ "validation_folders": [
+  {
+   "display_folder": "00 Base",
+   "measures": 13,
+   "passed": 13,
+   "cells": 11803
+  },
+  {
+   "display_folder": "01 Narrative",
+   "measures": 9,
+   "passed": 9,
+   "cells": 40
+  },
+  {
+   "display_folder": "02 Market Look-Alike",
+   "measures": 20,
+   "passed": 20,
+   "cells": 118975
+  },
+  {
+   "display_folder": "03 Product Profiling",
+   "measures": 16,
+   "passed": 16,
+   "cells": 93770
+  },
+  {
+   "display_folder": "04 Order Value",
+   "measures": 15,
+   "passed": 15,
+   "cells": 1322
+  },
+  {
+   "display_folder": "04 Order Value\\By Key",
+   "measures": 9,
+   "passed": 9,
+   "cells": 226
+  },
+  {
+   "display_folder": "05 Churn Lookup",
+   "measures": 14,
+   "passed": 14,
+   "cells": 481
+  },
+  {
+   "display_folder": "05 Churn Lookup\\By Key",
+   "measures": 10,
+   "passed": 10,
+   "cells": 76
+  },
+  {
+   "display_folder": "06 Bayesian Evidence",
+   "measures": 8,
+   "passed": 8,
+   "cells": 140
+  },
+  {
+   "display_folder": "07 Robustness",
+   "measures": 6,
+   "passed": 6,
+   "cells": 18
+  },
+  {
+   "display_folder": "08 Targeting",
+   "measures": 16,
+   "passed": 16,
+   "cells": 2358
+  },
+  {
+   "display_folder": "08 Targeting\\By Key",
+   "measures": 5,
+   "passed": 5,
+   "cells": 11
+  },
+  {
+   "display_folder": "09 Statistics",
+   "measures": 16,
+   "passed": 16,
+   "cells": 357
+  },
+  {
+   "display_folder": "10 Data Quality",
+   "measures": 7,
+   "passed": 7,
+   "cells": 10980
+  },
+  {
+   "display_folder": "11 Helpers",
+   "measures": 5,
+   "passed": 5,
+   "cells": 18
+  },
+  {
+   "display_folder": "12 Python Integration",
+   "measures": 15,
+   "passed": 15,
+   "cells": 196
+  }
+ ],
+ "validation_queries": [
+  {
+   "query": "q00_total_all_measures",
+   "cells": 184,
+   "passed": 184,
+   "failed": 0
+  },
+  {
+   "query": "q01_by_year",
+   "cells": 2244,
+   "passed": 2244,
+   "failed": 0
+  },
+  {
+   "query": "q02_by_year_month",
+   "cells": 231,
+   "passed": 231,
+   "failed": 0
+  },
+  {
+   "query": "q03_by_state",
+   "cells": 1380,
+   "passed": 1380,
+   "failed": 0
+  },
+  {
+   "query": "q04_by_zip",
+   "cells": 132210,
+   "passed": 132210,
+   "failed": 0
+  },
+  {
+   "query": "q05_by_target_zip",
+   "cells": 48,
+   "passed": 48,
+   "failed": 0
+  },
+  {
+   "query": "q06_zip_x_target",
+   "cells": 7044,
+   "passed": 7044,
+   "failed": 0
+  },
+  {
+   "query": "q07_by_product_group",
+   "cells": 63,
+   "passed": 63,
+   "failed": 0
+  },
+  {
+   "query": "q08_by_order_zip",
+   "cells": 93474,
+   "passed": 93474,
+   "failed": 0
+  },
+  {
+   "query": "q09_confusion",
+   "cells": 98,
+   "passed": 98,
+   "failed": 0
+  },
+  {
+   "query": "q10_profiling_by_state",
+   "cells": 35,
+   "passed": 35,
+   "failed": 0
+  },
+  {
+   "query": "q11_by_order_key",
+   "cells": 32,
+   "passed": 32,
+   "failed": 0
+  },
+  {
+   "query": "q12_order_value_by_channel",
+   "cells": 182,
+   "passed": 182,
+   "failed": 0
+  },
+  {
+   "query": "q13_by_churn_key",
+   "cells": 65,
+   "passed": 65,
+   "failed": 0
+  },
+  {
+   "query": "q14_churn_by_market",
+   "cells": 63,
+   "passed": 63,
+   "failed": 0
+  },
+  {
+   "query": "q15_by_market_channel",
+   "cells": 132,
+   "passed": 132,
+   "failed": 0
+  },
+  {
+   "query": "q16_by_feeband_modelset",
+   "cells": 144,
+   "passed": 144,
+   "failed": 0
+  },
+  {
+   "query": "q17_targeting_grid",
+   "cells": 800,
+   "passed": 800,
+   "failed": 0
+  },
+  {
+   "query": "q18_economics_grid",
+   "cells": 1512,
+   "passed": 1512,
+   "failed": 0
+  },
+  {
+   "query": "q19_by_gender",
+   "cells": 28,
+   "passed": 28,
+   "failed": 0
+  },
+  {
+   "query": "q20_by_ratetplan_startmonth",
+   "cells": 216,
+   "passed": 216,
+   "failed": 0
+  },
+  {
+   "query": "q21_by_prospect",
+   "cells": 39,
+   "passed": 39,
+   "failed": 0
+  },
+  {
+   "query": "q22_by_census_segment",
+   "cells": 108,
+   "passed": 108,
+   "failed": 0
+  },
+  {
+   "query": "q23_by_contact",
+   "cells": 26,
+   "passed": 26,
+   "failed": 0
+  },
+  {
+   "query": "q24_by_segment_market",
+   "cells": 72,
+   "passed": 72,
+   "failed": 0
+  },
+  {
+   "query": "q25_model_results",
+   "cells": 264,
+   "passed": 264,
+   "failed": 0
+  },
+  {
+   "query": "q26_by_hypothesis",
+   "cells": 77,
+   "passed": 77,
+   "failed": 0
+  }
+ ],
+ "remediation": [
+  {
+   "phase": 2,
+   "object": "pipeline: text columns",
+   "classification": "Python engine defect",
+   "finding": "VertiPaq compares and stores text case-insensitively; 15,596 raw zip spellings are 15,579 distinct values in the model (e.g. 'm5v' vs 'M5V').",
+   "resolution": "pipeline.canonical_text maps every case variant to the first spelling loaded."
+  },
+  {
+   "phase": 2,
+   "object": "pipeline: bcp NUL marker",
+   "classification": "Python engine defect",
+   "finding": "The pandas C parser truncates strings at NUL, turning SQL empty strings (16,204 Customers[Gender]) into nulls.",
+   "resolution": "NUL is swapped for a private-use placeholder before parsing, then removed (empty string kept distinct from BLANK)."
+  },
+  {
+   "phase": 2,
+   "object": "engine: unmatched customer keys",
+   "classification": "Python engine defect",
+   "finding": "Orders with CustomerId 0 mapped to NaN households; each NaN counted as a distinct household (+3,424).",
+   "resolution": "All related attributes are held as Python objects with None for BLANK."
+  },
+  {
+   "phase": 2,
+   "object": "reference export: BLANK vs empty string",
+   "classification": "Reference export defect",
+   "finding": "BLANK and empty text were both written as an empty CSV field; pandas also coerced BLANK to NaN in integer columns.",
+   "resolution": "BLANK is written as \\N; results are read with object dtype."
+  },
+  {
+   "phase": 4,
+   "object": "engine: Zip Analytics 1:1 bidirectional",
+   "classification": "Python engine defect",
+   "finding": "Census zips without a Zip Analytics row were dropped instead of sitting under Zip Analytics' blank row (Census Households, blank prospect row).",
+   "resolution": "Census rows carry Zip Analytics attributes with BLANK for unmatched zips, like order rows."
+  },
+  {
+   "phase": 1,
+   "object": "Pred AOV - Month / Month x ZipCode",
+   "classification": "DAX logic bug (fixed in Phase 1)",
+   "finding": "[Orders Test] and [AOV Train] cleared Orders[OrderMonth], so the month key never reached the lookup (prediction 7x too high).",
+   "resolution": "Base measures no longer clear OrderMonth; re-tested in Phase 1 and reconciled here."
+  },
+  {
+   "phase": 1,
+   "object": "Revenue PY / AOV PY",
+   "classification": "DAX logic bug (fixed in Phase 1)",
+   "finding": "Part-year 2016 was compared with all of 2015.",
+   "resolution": "PY window limited to dates up to the last order date; reconciled here."
+  },
+  {
+   "phase": 1,
+   "object": "Households",
+   "classification": "DAX performance (fixed in Phase 1)",
+   "finding": "Bidirectional DISTINCTCOUNT per zip timed out at zip grain.",
+   "resolution": "Rewritten as COUNTROWS(SUMMARIZE(Orders, Customers[HouseholdId])) without blank; reconciled here."
+  }
+ ],
+ "leaderboard": [
+  {
+   "item": "Logistic regression",
+   "AUC": 0.6187358854,
+   "AUC 95% CI high": 0.6198487124,
+   "AUC 95% CI low": 0.6176230584,
+   "Capture at 20%": 0.2978899003,
+   "ECE (points)": 7.1115483627
+  },
+  {
+   "item": "Naive Bayes + MonthlyFee",
+   "AUC": 0.6171961667,
+   "AUC 95% CI high": 0.6183104091,
+   "AUC 95% CI low": 0.6160819243,
+   "Capture at 20%": 0.2961357931,
+   "ECE (points)": 8.1986318776
+  },
+  {
+   "item": "Market x Channel x MonthlyFee",
+   "AUC": 0.6167610984,
+   "AUC 95% CI high": 0.6178705002,
+   "AUC 95% CI low": 0.6156516966,
+   "Capture at 20%": 0.2851921422,
+   "ECE (points)": 6.7952263142
+  },
+  {
+   "item": "Gradient boosting",
+   "AUC": 0.6120372456,
+   "AUC 95% CI high": 0.6131520785,
+   "AUC 95% CI low": 0.6109224126,
+   "Capture at 20%": 0.2923947909,
+   "ECE (points)": 7.7994558225
+  },
+  {
+   "item": "Decision tree",
+   "AUC": 0.6087028699,
+   "AUC 95% CI high": 0.6098124011,
+   "AUC 95% CI low": 0.6075933388,
+   "Capture at 20%": 0.2840365884,
+   "ECE (points)": 7.8437196221
+  },
+  {
+   "item": "MonthlyFee",
+   "AUC": 0.599215559,
+   "AUC 95% CI high": 0.6003098249,
+   "AUC 95% CI low": 0.5981212931,
+   "Capture at 20%": 0.2796984844,
+   "ECE (points)": 6.4909281675
+  },
+  {
+   "item": "Market x Channel x RatePlan",
+   "AUC": 0.5962043943,
+   "AUC 95% CI high": 0.5972562457,
+   "AUC 95% CI low": 0.5951525428,
+   "Capture at 20%": 0.2599913042,
+   "ECE (points)": 4.066223895
+  },
+  {
+   "item": "Naive Bayes (4 attributes)",
+   "AUC": 0.5936887484,
+   "AUC 95% CI high": 0.5947678038,
+   "AUC 95% CI low": 0.592609693,
+   "Capture at 20%": 0.2588246927,
+   "ECE (points)": 4.912634461
+  },
+  {
+   "item": "Market",
+   "AUC": 0.5631064269,
+   "AUC 95% CI high": 0.5640861066,
+   "AUC 95% CI low": 0.5621267471,
+   "Capture at 20%": 0.2277084238,
+   "ECE (points)": 3.3105006175
+  },
+  {
+   "item": "Channel",
+   "AUC": 0.5466577986,
+   "AUC 95% CI high": 0.5476265409,
+   "AUC 95% CI low": 0.5456890564,
+   "Capture at 20%": 0.2230657027,
+   "ECE (points)": 3.3653685562
+  },
+  {
+   "item": "RatePlan",
+   "AUC": 0.5328872528,
+   "AUC 95% CI high": 0.5336558004,
+   "AUC 95% CI low": 0.5321187052,
+   "Capture at 20%": 0.2432628227,
+   "ECE (points)": 2.128749576
+  },
+  {
+   "item": "Start Month",
+   "AUC": 0.5106672672,
+   "AUC 95% CI high": 0.5117863812,
+   "AUC 95% CI low": 0.5095481531,
+   "Capture at 20%": 0.1984831212,
+   "ECE (points)": 4.7963354944
+  }
+ ],
+ "best_net": [
+  {
+   "series": "MonthlyFee lookup",
+   "item": "43%",
+   "value": 11717251.2
+  },
+  {
+   "series": "by expected value",
+   "item": "40%",
+   "value": 11780196.0
+  },
+  {
+   "series": "by risk (NB + MonthlyFee)",
+   "item": "51%",
+   "value": 11018747.2
+  },
+  {
+   "series": "random",
+   "item": "100%",
+   "value": 8907670.399999999
+  }
+ ],
+ "sensitivity": [
+  {
+   "item": "£10",
+   "series": "10% save",
+   "value": 5890098.0,
+   "value2": 0.4
+  },
+  {
+   "item": "£10",
+   "series": "20% save",
+   "value": 21835860.4,
+   "value2": 1.0
+  },
+  {
+   "item": "£10",
+   "series": "30% save",
+   "value": 39217885.60000001,
+   "value2": 1.0
+  },
+  {
+   "item": "£20",
+   "series": "10% save",
+   "value": 1888232.0,
+   "value2": 0.12
+  },
+  {
+   "item": "£20",
+   "series": "20% save",
+   "value": 11780196.0,
+   "value2": 0.4
+  },
+  {
+   "item": "£20",
+   "series": "30% save",
+   "value": 26316675.6,
+   "value2": 0.98
+  },
+  {
+   "item": "£30",
+   "series": "10% save",
+   "value": 1260234.0,
+   "value2": 0.03
+  },
+  {
+   "item": "£30",
+   "series": "20% save",
+   "value": 6845748.0,
+   "value2": 0.33
+  },
+  {
+   "item": "£30",
+   "series": "30% save",
+   "value": 17670294.0,
+   "value2": 0.4
+  },
+  {
+   "item": "£50",
+   "series": "10% save",
+   "value": 543968.0,
+   "value2": 0.02
+  },
+  {
+   "item": "£50",
+   "series": "20% save",
+   "value": 2960246.0,
+   "value2": 0.04
+  },
+  {
+   "item": "£50",
+   "series": "30% save",
+   "value": 8166796.0,
+   "value2": 0.31
+  }
+ ],
+ "likelihood_ratios": [
+  {
+   "series": "Channel",
+   "item": "Channel: Chain",
+   "value": 1.7936806584
+  },
+  {
+   "series": "Channel",
+   "item": "Channel: Dealer",
+   "value": 0.8574256117
+  },
+  {
+   "series": "Channel",
+   "item": "Channel: Mail",
+   "value": 1.4993330218
+  },
+  {
+   "series": "Channel",
+   "item": "Channel: Store",
+   "value": 0.5018904751
+  },
+  {
+   "series": "Market",
+   "item": "Market: Gotham",
+   "value": 1.2691652225
+  },
+  {
+   "series": "Market",
+   "item": "Market: Metropolis",
+   "value": 1.0499299806
+  },
+  {
+   "series": "Market",
+   "item": "Market: Smallville",
+   "value": 0.2879672049
+  },
+  {
+   "series": "RatePlan",
+   "item": "RatePlan: Bottom",
+   "value": 0.9626510415
+  },
+  {
+   "series": "RatePlan",
+   "item": "RatePlan: Middle",
+   "value": 1.0597821469
+  },
+  {
+   "series": "RatePlan",
+   "item": "RatePlan: Top",
+   "value": 1.4856034475
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Jan",
+   "value": 1.4319324895
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Feb",
+   "value": 1.5515174394
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Mar",
+   "value": 1.4058054452
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Apr",
+   "value": 1.3542212845
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: May",
+   "value": 1.3372342546
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Jun",
+   "value": 1.1778054778
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Jul",
+   "value": 0.9850402587
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Aug",
+   "value": 0.8271344416
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Sep",
+   "value": 0.7881551341
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Oct",
+   "value": 0.8428970154
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Nov",
+   "value": 0.7201675774
+  },
+  {
+   "series": "Start month",
+   "item": "Start month: Dec",
+   "value": 0.6305246604
+  }
+ ],
+ "order_value_scorecard": [
+  {
+   "item": "Channel",
+   "Bias": -0.2184442813,
+   "Bias (drift adjusted)": 0.0422868399,
+   "Decile monotonicity": 0.8787878788,
+   "Top / bottom decile ratio": 2.0438816143
+  },
+  {
+   "item": "Channel x Payment x Gender",
+   "Bias": -0.2047347628,
+   "Bias (drift adjusted)": 0.0605699264,
+   "Decile monotonicity": 0.9515151515,
+   "Top / bottom decile ratio": 3.7681710803
+  },
+  {
+   "item": "Month",
+   "Bias": -0.219663046,
+   "Bias (drift adjusted)": 0.0406614888,
+   "Decile monotonicity": 0.4909090909,
+   "Top / bottom decile ratio": 1.2318462111
+  },
+  {
+   "item": "Month x ZipCode",
+   "Bias": -0.1881654428,
+   "Bias (drift adjusted)": 0.0826668591,
+   "Decile monotonicity": 0.2484848485,
+   "Top / bottom decile ratio": 1.1735439308
+  },
+  {
+   "item": "Overall",
+   "Bias": -0.2273846972,
+   "Bias (drift adjusted)": 0.0303638539,
+   "Decile monotonicity": null,
+   "Top / bottom decile ratio": 1.1171406395
+  },
+  {
+   "item": "PaymentType",
+   "Bias": -0.2041595576,
+   "Bias (drift adjusted)": 0.0613370231,
+   "Decile monotonicity": 0.8787878788,
+   "Top / bottom decile ratio": 2.1664401097
+  },
+  {
+   "item": "State",
+   "Bias": -0.2305170681,
+   "Bias (drift adjusted)": 0.0261865076,
+   "Decile monotonicity": 0.696969697,
+   "Top / bottom decile ratio": 1.3345292071
+  },
+  {
+   "item": "ZipCode",
+   "Bias": -0.2130562196,
+   "Bias (drift adjusted)": 0.0494723875,
+   "Decile monotonicity": 0.6242424242,
+   "Top / bottom decile ratio": 1.3875222858
+  }
+ ],
+ "accuracy_by_volume": [
+  {
+   "item": "1",
+   "value": 0.3173652695,
+   "value2": 334.0
+  },
+  {
+   "item": "2-3",
+   "value": 0.3306288032,
+   "value2": 493.0
+  },
+  {
+   "item": "4-10",
+   "value": 0.3469387755,
+   "value2": 980.0
+  },
+  {
+   "item": "11-30",
+   "value": 0.3849056604,
+   "value2": 1325.0
+  },
+  {
+   "item": "31+",
+   "value": 0.4068965517,
+   "value2": 1595.0
+  }
+ ],
+ "top_prospects": [
+  {
+   "ZipCode": "10065",
+   "ZIPName": "New York NY",
+   "Stab": "NY",
+   "Penetration": 5.53526e-05,
+   "ImpliedPenetration": 0.029969561,
+   "HouseholdsAtStake": 540.4300890929
+  },
+  {
+   "ZipCode": "94123",
+   "ZIPName": "San Francisco CA",
+   "Stab": "CA",
+   "Penetration": 0.0091476695,
+   "ImpliedPenetration": 0.0464274766,
+   "HouseholdsAtStake": 513.4920624912
+  },
+  {
+   "ZipCode": "10016",
+   "ZIPName": "New York NY",
+   "Stab": "NY",
+   "Penetration": 0.0249730069,
+   "ImpliedPenetration": 0.0397345197,
+   "HouseholdsAtStake": 423.8177950247
+  },
+  {
+   "ZipCode": "22202",
+   "ZIPName": "Arlington VA",
+   "Stab": "VA",
+   "Penetration": 0.0057947758,
+   "ImpliedPenetration": 0.041811135,
+   "HouseholdsAtStake": 403.9955012033
+  },
+  {
+   "ZipCode": "92130",
+   "ZIPName": "San Diego CA",
+   "Stab": "CA",
+   "Penetration": 0.0033562873,
+   "ImpliedPenetration": 0.0242657121,
+   "HouseholdsAtStake": 361.3357702332
+  },
+  {
+   "ZipCode": "77479",
+   "ZIPName": "Sugar Land TX",
+   "Stab": "TX",
+   "Penetration": 0.0010848811,
+   "ImpliedPenetration": 0.0153570236,
+   "HouseholdsAtStake": 328.8872520568
+  },
+  {
+   "ZipCode": "20854",
+   "ZIPName": "Potomac MD",
+   "Stab": "MD",
+   "Penetration": 0.0107766406,
+   "ImpliedPenetration": 0.0281132977,
+   "HouseholdsAtStake": 287.961874759
+  },
+  {
+   "ZipCode": "76092",
+   "ZIPName": "Southlake TX",
+   "Stab": "TX",
+   "Penetration": 0.001811813,
+   "ImpliedPenetration": 0.0364468948,
+   "HouseholdsAtStake": 286.7438422659
+  },
+  {
+   "ZipCode": "28277",
+   "ZIPName": "Charlotte NC",
+   "Stab": "NC",
+   "Penetration": 0.0016109203,
+   "ImpliedPenetration": 0.0129466317,
+   "HouseholdsAtStake": 267.3980940986
+  },
+  {
+   "ZipCode": "02445",
+   "ZIPName": "Brookline MA",
+   "Stab": "MA",
+   "Penetration": 0.0111046848,
+   "ImpliedPenetration": 0.0392771644,
+   "HouseholdsAtStake": 243.5510860902
+  }
+ ],
+ "top_segments": [
+  {
+   "Priority": 1,
+   "Market": "Gotham",
+   "Channel": "Chain",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 138,
+   "PredictedRisk": 0.6426698128,
+   "ActualStopRate": 0.6594202899,
+   "ExpectedNetPerContact": 169.5737720397,
+   "RealisedNet": 24408.0
+  },
+  {
+   "Priority": 2,
+   "Market": "Metropolis",
+   "Channel": "Chain",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 1219,
+   "PredictedRisk": 0.6127507064,
+   "ActualStopRate": 0.5578342904,
+   "ExpectedNetPerContact": 160.7944928596,
+   "RealisedNet": 178972.0
+  },
+  {
+   "Priority": 3,
+   "Market": "Gotham",
+   "Channel": "Mail",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 1630,
+   "PredictedRisk": 0.6090511823,
+   "ActualStopRate": 0.6141104294,
+   "ExpectedNetPerContact": 160.4068048353,
+   "RealisedNet": 264712.0
+  },
+  {
+   "Priority": 4,
+   "Market": "Metropolis",
+   "Channel": "Mail",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 2268,
+   "PredictedRisk": 0.5888964079,
+   "ActualStopRate": 0.6424162257,
+   "ExpectedNetPerContact": 153.4063508508,
+   "RealisedNet": 386736.0
+  },
+  {
+   "Priority": 5,
+   "Market": "Gotham",
+   "Channel": "Dealer",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 8396,
+   "PredictedRisk": 0.5129545382,
+   "ActualStopRate": 0.4760600286,
+   "ExpectedNetPerContact": 129.4478585273,
+   "RealisedNet": 990752.0
+  },
+  {
+   "Priority": 6,
+   "Market": "Metropolis",
+   "Channel": "Dealer",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 2114,
+   "PredictedRisk": 0.4860792564,
+   "ActualStopRate": 0.5193945128,
+   "ExpectedNetPerContact": 126.0170889444,
+   "RealisedNet": 288032.0
+  },
+  {
+   "Priority": 7,
+   "Market": "Gotham",
+   "Channel": "Store",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 891,
+   "PredictedRisk": 0.4108459152,
+   "ActualStopRate": 0.4107744108,
+   "ExpectedNetPerContact": 105.2569651583,
+   "RealisedNet": 92604.0
+  },
+  {
+   "Priority": 8,
+   "Market": "Metropolis",
+   "Channel": "Store",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 2702,
+   "PredictedRisk": 0.372798382,
+   "ActualStopRate": 0.3593634345,
+   "ExpectedNetPerContact": 96.7470424305,
+   "RealisedNet": 251216.0
+  },
+  {
+   "Priority": 9,
+   "Market": "Smallville",
+   "Channel": "Chain",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 666,
+   "PredictedRisk": 0.3607229789,
+   "ActualStopRate": 0.475975976,
+   "ExpectedNetPerContact": 85.8306704509,
+   "RealisedNet": 79152.0
+  },
+  {
+   "Priority": 10,
+   "Market": "Smallville",
+   "Channel": "Mail",
+   "RatePlan": "Top",
+   "FeeBand": "£100+",
+   "Starts2005": 1234,
+   "PredictedRisk": 0.3146516523,
+   "ActualStopRate": 0.6077795786,
+   "ExpectedNetPerContact": 75.8411114642,
+   "RealisedNet": 195568.0
+  }
+ ],
+ "segments": {
+  "total": 84,
+  "contact": 42,
+  "starts": 1292819,
+  "contact_starts": 504192,
+  "realised": 12322164.0
+ },
+ "zips": {
+  "lookalike": 10170,
+  "prospects": 548,
+  "at_stake": 32356
+ },
+ "pages": [
+  {
+   "name": "Executive Summary",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 20,
+   "types": {
+    "pageNavigator": 1,
+    "shape": 9,
+    "lineChart": 1,
+    "textbox": 5,
+    "clusteredBarChart": 1,
+    "cardVisual": 2,
+    "clusteredColumnChart": 1
+   }
+  },
+  {
+   "name": "Data & Quality",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 12,
+   "types": {
+    "textbox": 3,
+    "pageNavigator": 1,
+    "cardVisual": 3,
+    "shape": 2,
+    "tableEx": 1,
+    "clusteredColumnChart": 2
+   }
+  },
+  {
+   "name": "Market Look-Alike",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 13,
+   "types": {
+    "tableEx": 2,
+    "shape": 3,
+    "slicer": 2,
+    "cardVisual": 2,
+    "textbox": 2,
+    "pageNavigator": 1,
+    "scatterChart": 1
+   }
+  },
+  {
+   "name": "Product Profiling",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 12,
+   "types": {
+    "cardVisual": 2,
+    "textbox": 2,
+    "clusteredBarChart": 1,
+    "shape": 3,
+    "pageNavigator": 1,
+    "slicer": 1,
+    "pivotTable": 1,
+    "clusteredColumnChart": 1
+   }
+  },
+  {
+   "name": "Order-Value Models",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 13,
+   "types": {
+    "lineChart": 2,
+    "cardVisual": 2,
+    "clusteredColumnChart": 2,
+    "shape": 3,
+    "pageNavigator": 1,
+    "slicer": 1,
+    "textbox": 2
+   }
+  },
+  {
+   "name": "Churn Lookup Models",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 14,
+   "types": {
+    "pageNavigator": 1,
+    "shape": 3,
+    "pivotTable": 1,
+    "slicer": 2,
+    "clusteredBarChart": 1,
+    "cardVisual": 2,
+    "tableEx": 1,
+    "textbox": 2,
+    "lineChart": 1
+   }
+  },
+  {
+   "name": "Bayesian Evidence",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 13,
+   "types": {
+    "pageNavigator": 1,
+    "slicer": 2,
+    "textbox": 3,
+    "cardVisual": 2,
+    "shape": 2,
+    "clusteredBarChart": 1,
+    "clusteredColumnChart": 1,
+    "pivotTable": 1
+   }
+  },
+  {
+   "name": "Model Robustness",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 11,
+   "types": {
+    "shape": 2,
+    "clusteredBarChart": 2,
+    "slicer": 1,
+    "textbox": 3,
+    "cardVisual": 2,
+    "pageNavigator": 1
+   }
+  },
+  {
+   "name": "Retention Targeting",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 16,
+   "types": {
+    "shape": 3,
+    "slicer": 5,
+    "textbox": 2,
+    "cardVisual": 2,
+    "pageNavigator": 1,
+    "lineChart": 1,
+    "clusteredColumnChart": 1,
+    "tableEx": 1
+   }
+  },
+  {
+   "name": "Zip Profile",
+   "hidden": true,
+   "drillthrough": true,
+   "visuals": 11,
+   "types": {
+    "clusteredBarChart": 1,
+    "lineChart": 1,
+    "cardVisual": 2,
+    "tableEx": 1,
+    "pageNavigator": 1,
+    "textbox": 2,
+    "shape": 1,
+    "clusteredColumnChart": 1,
+    "actionButton": 1
+   }
+  },
+  {
+   "name": "Segment Profile",
+   "hidden": true,
+   "drillthrough": true,
+   "visuals": 11,
+   "types": {
+    "clusteredColumnChart": 3,
+    "pageNavigator": 1,
+    "cardVisual": 2,
+    "tableEx": 1,
+    "actionButton": 1,
+    "shape": 1,
+    "textbox": 2
+   }
+  },
+  {
+   "name": "Glossary & Method",
+   "hidden": false,
+   "drillthrough": false,
+   "visuals": 10,
+   "types": {
+    "cardVisual": 2,
+    "shape": 3,
+    "pageNavigator": 1,
+    "textbox": 3,
+    "tableEx": 1
+   }
+  }
+ ],
+ "measure_folders": [
+  {
+   "display_folder": "00 Base",
+   "measures": 13
+  },
+  {
+   "display_folder": "01 Narrative",
+   "measures": 9
+  },
+  {
+   "display_folder": "02 Market Look-Alike",
+   "measures": 20
+  },
+  {
+   "display_folder": "03 Product Profiling",
+   "measures": 16
+  },
+  {
+   "display_folder": "04 Order Value",
+   "measures": 15
+  },
+  {
+   "display_folder": "04 Order Value\\By Key",
+   "measures": 9
+  },
+  {
+   "display_folder": "05 Churn Lookup",
+   "measures": 14
+  },
+  {
+   "display_folder": "05 Churn Lookup\\By Key",
+   "measures": 10
+  },
+  {
+   "display_folder": "06 Bayesian Evidence",
+   "measures": 8
+  },
+  {
+   "display_folder": "07 Robustness",
+   "measures": 6
+  },
+  {
+   "display_folder": "08 Targeting",
+   "measures": 16
+  },
+  {
+   "display_folder": "08 Targeting\\By Key",
+   "measures": 5
+  },
+  {
+   "display_folder": "09 Statistics",
+   "measures": 16
+  },
+  {
+   "display_folder": "10 Data Quality",
+   "measures": 7
+  },
+  {
+   "display_folder": "11 Helpers",
+   "measures": 5
+  },
+  {
+   "display_folder": "12 Python Integration",
+   "measures": 15
+  }
+ ]
+}

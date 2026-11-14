@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "8a0df5833d49427fbfd9",
   "position": {
     "x": 16,
     "y": 100,
     "z": 5000,
     "height": 80,
-    "width": 120,
+    "width": 130,
     "tabOrder": 5000
   },
   "visual": {
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Contact %"
+                      "Entity": "Churn Lookup Key"
                     }
                   },
-                  "Property": "Contact %"
+                  "Property": "Lookup Key"
                 }
               },
-              "queryRef": "Contact %.Contact %",
-              "nativeQueryRef": "Contact %",
-              "active": true
+              "queryRef": "Churn Lookup Key.Lookup Key",
+              "nativeQueryRef": "Lookup Key"
             }
           ]
         }
@@ -61,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contact %'"
+                  "Value": "'Scoring key'"
                 }
               }
             }
@@ -90,7 +89,7 @@
                 "From": [
                   {
                     "Name": "t",
-                    "Entity": "Contact %",
+                    "Entity": "Churn Lookup Key",
                     "Type": 0
                   }
                 ],
@@ -106,7 +105,7 @@
                                   "Source": "t"
                                 }
                               },
-                              "Property": "Contact %"
+                              "Property": "Lookup Key"
                             }
                           }
                         ],
@@ -114,7 +113,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "0.2D"
+                                "Value": "'MonthlyFee'"
                               }
                             }
                           ]

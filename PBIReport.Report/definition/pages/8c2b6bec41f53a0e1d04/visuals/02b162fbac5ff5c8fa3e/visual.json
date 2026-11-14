@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "02b162fbac5ff5c8fa3e",
   "position": {
     "x": 648,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Subscribers.ModelSet",
-              "nativeQueryRef": "ModelSet",
-              "active": true
+              "nativeQueryRef": "ModelSet"
             }
           ]
         },

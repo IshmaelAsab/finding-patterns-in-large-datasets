@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Method: look-alike set = eligible census zips; distance on z-scored income and college share; implied penetration = mean of the 5 nearest look-alikes (Python, notebook 04); prospects sit well below their implied penetration.",
+                    "value": "Method: look-alike set = eligible census zips; distance on z-scored income and college share; implied penetration = mean of the 5 nearest look-alikes (Python, notebook 03); prospects sit well below their implied penetration.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "5697df1ac9bedfadff26",
   "position": {
     "x": 272,
     "y": 100,
     "z": 7000,
     "height": 80,
-    "width": 120,
+    "width": 110,
     "tabOrder": 7000
   },
   "visual": {
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Save Rate"
+                      "Entity": "Offer Cost"
                     }
                   },
-                  "Property": "Save Rate"
+                  "Property": "Offer Cost"
                 }
               },
-              "queryRef": "Save Rate.Save Rate",
-              "nativeQueryRef": "Save Rate",
-              "active": true
+              "queryRef": "Offer Cost.Offer Cost",
+              "nativeQueryRef": "Offer Cost"
             }
           ]
         }
@@ -61,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Save rate'"
+                  "Value": "'Offer cost £'"
                 }
               }
             }
@@ -90,7 +89,7 @@
                 "From": [
                   {
                     "Name": "t",
-                    "Entity": "Save Rate",
+                    "Entity": "Offer Cost",
                     "Type": 0
                   }
                 ],
@@ -106,7 +105,7 @@
                                   "Source": "t"
                                 }
                               },
-                              "Property": "Save Rate"
+                              "Property": "Offer Cost"
                             }
                           }
                         ],
@@ -114,7 +113,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "0.2D"
+                                "Value": "20L"
                               }
                             }
                           ]

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "96c73fa8fe4f87ab149d",
   "position": {
     "x": 648,
     "y": 278,
-    "z": 14000,
+    "z": 15000,
     "height": 200,
     "width": 616,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -27,26 +27,7 @@
                 }
               },
               "queryRef": "Model Results.Item",
-              "nativeQueryRef": "Item",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Model Results"
-                    }
-                  },
-                  "Property": "Series"
-                }
-              },
-              "queryRef": "Model Results.Series",
-              "nativeQueryRef": "Series"
+              "nativeQueryRef": "Item"
             }
           ]
         },
@@ -66,6 +47,24 @@
               "queryRef": "_Measures.Result Value £",
               "nativeQueryRef": "Result Value £",
               "displayName": "Best net value"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Results"
+                    }
+                  },
+                  "Property": "Series"
+                }
+              },
+              "queryRef": "Model Results.Series",
+              "nativeQueryRef": "Series"
             }
           ]
         }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "e70e5ca544f4bbf36bfa",
   "position": {
     "x": 16,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "ZipCensus.zcta5",
-              "nativeQueryRef": "zcta5",
-              "active": true
+              "nativeQueryRef": "zcta5"
             }
           ]
         },
@@ -64,8 +63,7 @@
                 }
               },
               "queryRef": "_Measures.Avg Median HH Income",
-              "nativeQueryRef": "Avg Median HH Income",
-              "active": true
+              "nativeQueryRef": "Avg Median HH Income"
             }
           ]
         },

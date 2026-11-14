@@ -22,6 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "PBIReport.Report"
 STAGE = ROOT / "_staging" / "stage" / "PBIReport.Report"
+DOC_CONTEXT = "--doc-context" in sys.argv
 THEME_SRC = ROOT / "_staging" / "theme" / "CorporateRed.base.json"
 CATALOG = ROOT / "_staging" / "catalog"
 PYOUT = ROOT / "_PythonNotebook" / "outputs"
@@ -134,6 +135,7 @@ class Page:
         self.visuals: list[dict] = []
         self.z = 0
         self.drill = None
+        self.doc_value = None
         self.no_filter: list[tuple[str, str]] = []
 
     def add(self, key, vtype, x, y, w, h, roles=None, objects=None, vco=None, title=None, filters=None, sort=None,
@@ -185,6 +187,11 @@ class Page:
             p["filterConfig"] = {"filters": [{"name": fname, "field": C(t, c), "type": "Categorical", "howCreated": "Drillthrough"}]}
             p["pageBinding"] = {"name": "Pod", "type": "Drillthrough",
                                 "parameters": [{"name": "Param_" + fname, "boundFilter": fname, "fieldExpr": C(t, c)}]}
+            if DOC_CONTEXT and self.doc_value is not None:
+                # documentation screenshots only: preset the drill-through field to one example value
+                f = cat_filter(t, c, [self.doc_value], "doc")
+                f["name"] = "Filter" + hid("doc", self.pid)
+                p["filterConfig"]["filters"].append(f)
         return p
 
 
@@ -518,7 +525,7 @@ def build_pages() -> list[Page]:
     # 3 Market Look-Alike ------------------------------------------------------------------------------------------
     p = Page("lookalike", "Market Look-Alike", "Which untapped markets resemble our best ones?",
              "look-alike set = eligible census zips; distance on z-scored income and college share; implied penetration = mean of the 5 nearest "
-             "look-alikes (Python, notebook 04); prospects sit well below their implied penetration.")
+             "look-alikes (Python, notebook 03); prospects sit well below their implied penetration.")
     chrome(p, slicers=[("c:Target Zip|Target Label", "Target zip", {"w": 220, "search": True, "select": "'10021 - New York NY'"}),
                        ("c:ZipCensus|Stab", "State", {"single": False, "search": True})],
            headline="Headline - Look-Alike",
@@ -654,12 +661,13 @@ def build_pages() -> list[Page]:
 
     # 9 Retention Targeting ----------------------------------------------------------------------------------------
     p = Page("target", "Retention Targeting", "How many new subscribers should we contact, and what is it worth?",
-             "what-if parameters set contact depth, offer cost, save rate and months of fee saved; net value = saves x value - contacts x cost; "
-             "segment plan scored by expected value per contact (Python, notebook 09). Save rate is an assumption: test before scaling.")
-    chrome(p, slicers=[("c:Contact %|Contact %", "Contact %", {"w": 120, "select": "0.2D"}),
-                       ("c:Offer Cost|Offer Cost", "Offer cost £", {"w": 120, "select": "20L"}),
-                       ("c:Save Rate|Save Rate", "Save rate", {"w": 120, "select": "0.2D"}),
-                       ("c:Value Months|Value Months", "Months saved", {"w": 120, "select": "12L"})],
+             "contacts ranked by the selected lookup key (default MonthlyFee, best single key); net value = saves x value - contacts x cost; "
+             "segment plan from notebook 09. The save rate is an assumption: test it before scaling.")
+    chrome(p, slicers=[("c:Churn Lookup Key|Lookup Key", "Scoring key", {"w": 130, "select": "'MonthlyFee'"}),
+                       ("c:Contact %|Contact %", "Contact %", {"w": 110, "select": "0.2D"}),
+                       ("c:Offer Cost|Offer Cost", "Offer cost £", {"w": 110, "select": "20L"}),
+                       ("c:Save Rate|Save Rate", "Save rate", {"w": 110, "select": "0.2D"}),
+                       ("c:Value Months|Value Months", "Months", {"w": 110, "select": "12L"})],
            headline="Headline - Targeting",
            kpis=["Contacted", "Programme Cost~Programme cost", "Stoppers Reached (Model)~Stoppers reached", "Targeting Lift~Lift vs random",
                  "Expected Saves (Model)~Expected saves", "Net Value (Model)~Net value", "Break-even Stop Risk~Break-even risk"])
@@ -685,6 +693,7 @@ def build_pages() -> list[Page]:
              "census attributes from ZipCensus; orders and revenue from all years; look-alike, prospect and profiling results from Python.",
              hidden=True)
     p.drill = ("ZipCensus", "zcta5")
+    p.doc_value = "10021"
     chrome(p, back=True, kpis=["Census Households~Census households", "Ordering Households~Ordering households",
                                "Household Penetration~Penetration", "Avg Median HH Income~Median income", "Avg College Share~College share",
                                "Orders", "Revenue", "AOV"])
@@ -705,6 +714,7 @@ def build_pages() -> list[Page]:
              "segment = Market x Channel x RatePlan x fee band; risk from the Naive Bayes + MonthlyFee model; net values at a £20 offer, "
              "20% save rate and 12 months' fee (Python, notebook 09).", hidden=True)
     p.drill = ("Segment Scores", "SegmentKey")
+    p.doc_value = "Gotham|Chain|Top|£100+"
     chrome(p, back=True, kpis=["Subscriber Starts~Starts (all years)", "First-Year Stop Rate~Stop rate (all)",
                                "Segment Predicted Risk~Predicted 2005 risk", "Segment Actual Stop Rate~Actual 2005 rate",
                                "Expected Net Value (Contact Plan)~Expected net value", "Realised Net Value (Contact Plan)~Realised net value"])
