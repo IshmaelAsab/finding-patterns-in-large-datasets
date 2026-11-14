@@ -1,0 +1,73 @@
+/// Zip to county lookup with county population and area (added per decision OQ-06). CountyFIPS trimmed of padding.
+table ZipCounty
+	lineageTag: f10f6228-f69d-474e-989c-95a0dbe7ea75
+
+	column ZipCode
+		dataType: string
+		lineageTag: c0943d79-43bb-45dc-8926-1ba1bc628397
+		sourceColumn: ZipCode
+
+	column Latitude
+		dataType: double
+		lineageTag: 3131748a-3e98-4374-8d44-bb73a074a0f8
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: 811e21de-b708-440e-9585-24f60561922e
+		sourceColumn: Longitude
+
+	column POName
+		dataType: string
+		lineageTag: f609fe8c-b0e1-4f6b-9b40-068d7805b7f8
+		sourceColumn: POName
+
+	column ZipClass
+		dataType: string
+		lineageTag: 0b933d9b-66ab-4101-9cc9-624152b38023
+		sourceColumn: ZipClass
+
+	column CountyFIPS
+		dataType: string
+		lineageTag: 0ec546df-ef6b-4c67-ac79-9ab1ef08dc69
+		sourceColumn: CountyFIPS
+
+	column State
+		dataType: string
+		lineageTag: 98426e05-490d-4b6f-9e40-f0ace71ffe3b
+		sourceColumn: State
+
+	column CountyName
+		dataType: string
+		lineageTag: 9f3339b6-c8ad-4066-bfe7-92f8955b7545
+		sourceColumn: CountyName
+
+	column CountyPop
+		dataType: int64
+		lineageTag: 65ac41e1-8798-466d-abb3-59eba4a45a0f
+		sourceColumn: CountyPop
+
+	column Countyhu
+		dataType: int64
+		lineageTag: 53b6985a-a90e-4a1f-8542-72a7c13d954d
+		sourceColumn: Countyhu
+
+	column CountyLandAreaMiles
+		dataType: double
+		lineageTag: 35fcb788-ac2e-443b-b774-dcebbfa018ea
+		sourceColumn: CountyLandAreaMiles
+
+	column CountyWaterAreaMiles
+		dataType: double
+		lineageTag: 2a11a5ca-2a0c-46f3-b280-e53d2e28d4b3
+		sourceColumn: CountyWaterAreaMiles
+
+	partition ZipCounty = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("ZipCounty.tsv", {{"ZipCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"POName", type text}, {"ZipClass", type text}, {"CountyFIPS", type text}, {"State", type text}, {"CountyName", type text}, {"CountyPop", Int64.Type}, {"Countyhu", Int64.Type}, {"CountyLandAreaMiles", type number}, {"CountyWaterAreaMiles", type number}}),
+				    Trimmed = Table.TransformColumns(Source, {{"CountyFIPS", each if _ = null then null else Text.Trim(_), type text}, {"ZipClass", each if _ = null then null else Text.Trim(_), type text}})
+				in
+				    Trimmed
+

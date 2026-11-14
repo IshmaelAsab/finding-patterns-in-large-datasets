@@ -1,0 +1,317 @@
+// Reference DAX queries for the Phase 2 validation.
+// Each block starts with:  -- @query <name> | <grain description>
+// export_reference.py runs every block against the open model and writes reference\<name>.csv.
+// The grand-total query of ALL measures (q00_total_all_measures) is generated from the
+// measure catalogue by export_reference.py and saved to reference\_generated_q00.dax.
+
+-- @query q01_by_year | Calendar[Year]: base, order value, churn and stop-date measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    Calendar[Year],
+    "Orders", [Orders], "Order Lines", [Order Lines], "Revenue", [Revenue], "Units", [Units],
+    "Customers", [Customers], "Households", [Households],
+    "AOV", [AOV], "Revenue PY", [Revenue PY], "Revenue YoY %", [Revenue YoY %],
+    "AOV PY", [AOV PY], "AOV YoY %", [AOV YoY %],
+    "Subscriber Starts", [Subscriber Starts], "Stops", [Stops], "Stops by Stop Date", [Stops by Stop Date],
+    "Active Subscribers", [Active Subscribers], "First-Year Stops", [First-Year Stops],
+    "First-Year Stop Rate", [First-Year Stop Rate], "Invalid Tenure Rows", [Invalid Tenure Rows],
+    "Anonymous Orders", [Anonymous Orders], "Zero-Value Orders", [Zero-Value Orders],
+    "Profiled Lines", [Profiled Lines], "Excluded Lines (Not Profiled)", [Excluded Lines (Not Profiled)]
+)
+ORDER BY Calendar[Year]
+
+-- @query q02_by_year_month | Calendar[Year Month] for 2014-2016: time intelligence
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Calendar[Year Month],
+        "Orders", [Orders], "Revenue", [Revenue], "AOV", [AOV],
+        "Revenue PY", [Revenue PY], "Revenue YoY %", [Revenue YoY %],
+        "AOV PY", [AOV PY], "AOV YoY %", [AOV YoY %]
+    ),
+    Calendar[Year] >= 2014, Calendar[Year] <= 2017
+)
+ORDER BY Calendar[Year Month]
+
+-- @query q03_by_state | Orders[State]: order base and data-quality measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    Orders[State],
+    "Orders", [Orders], "Revenue", [Revenue], "AOV", [AOV], "Customers", [Customers],
+    "Households", [Households], "Anonymous Orders", [Anonymous Orders],
+    "Zero-Value Orders", [Zero-Value Orders], "Orders Without Census Zip", [Orders Without Census Zip],
+    "Unmatched Order Zips", [Unmatched Order Zips], "Orders Train", [Orders Train],
+    "Orders Test", [Orders Test], "AOV Train", [AOV Train], "AOV Test", [AOV Test],
+    "AOV LfL Growth %", [AOV LfL Growth %], "Pred AOV - State", [Pred AOV - State]
+)
+ORDER BY Orders[State]
+
+-- @query q04_by_zip | ZipCensus[zcta5] (look-alike set): penetration, rank, z-scores, distances
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        ZipCensus[zcta5],
+        "Census Households", [Census Households], "Ordering Households", [Ordering Households],
+        "Household Penetration", [Household Penetration], "Penetration Rank", [Penetration Rank],
+        "Penetration Tertile", [Penetration Tertile], "Income Z", [Income Z], "College Z", [College Z],
+        "Z Distance to Target", [Z Distance to Target], "Raw Distance to Target", [Raw Distance to Target],
+        "Avg Median HH Income", [Avg Median HH Income], "Avg College Share", [Avg College Share],
+        "Eligible Census Zips", [Eligible Census Zips], "Orders", [Orders]
+    ),
+    ZipCensus[Is Look-Alike Set] = 1
+)
+ORDER BY ZipCensus[zcta5]
+
+-- @query q05_by_target_zip | 'Target Zip' sample: neighbour penetration and headline
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Target Zip'[Target Zip],
+    TREATAS ( { "10021", "10128", "94301", "60614", "02138", "30327", "98112", "10956" }, 'Target Zip'[Target Zip] ),
+    "Target Zip Code", [Target Zip Code], "Target Penetration", [Target Penetration],
+    "Target Neighbour Penetration (k=5)", [Target Neighbour Penetration (k=5)],
+    "Target Penetration Gap", [Target Penetration Gap], "Headline - Look-Alike", [Headline - Look-Alike],
+    "Colour Penetration Gap", [Colour Penetration Gap]
+)
+ORDER BY 'Target Zip'[Target Zip]
+
+-- @query q06_zip_x_target | ZipCensus[zcta5] x two targets: distance measures under a target selection
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'Target Zip'[Target Zip], ZipCensus[zcta5],
+        TREATAS ( { "10021", "94301" }, 'Target Zip'[Target Zip] ),
+        "Z Distance to Target", [Z Distance to Target], "Raw Distance to Target", [Raw Distance to Target]
+    ),
+    ZipCensus[Stab] IN { "NY", "CA" }
+)
+ORDER BY 'Target Zip'[Target Zip], ZipCensus[zcta5]
+
+-- @query q07_by_product_group | Products[GroupName]
+EVALUATE
+SUMMARIZECOLUMNS (
+    Products[GroupName],
+    "Order Lines", [Order Lines], "Profiled Lines", [Profiled Lines], "Group Line Share", [Group Line Share],
+    "Excluded Lines (Not Profiled)", [Excluded Lines (Not Profiled)], "Dominant Group", [Dominant Group],
+    "Dominant Group Share", [Dominant Group Share], "Dominant Binary Group", [Dominant Binary Group]
+)
+ORDER BY Products[GroupName]
+
+-- @query q08_by_order_zip | Orders[ZipCode]: profiling lookup and actual per zip
+EVALUATE
+SUMMARIZECOLUMNS (
+    Orders[ZipCode],
+    "Profiled Lines", [Profiled Lines], "Dominant Group", [Dominant Group],
+    "Dominant Group Share", [Dominant Group Share], "Dominant Group Pre-2016", [Dominant Group Pre-2016],
+    "Dominant Group 2016", [Dominant Group 2016], "Dominant Binary Group", [Dominant Binary Group]
+)
+ORDER BY Orders[ZipCode]
+
+-- @query q09_confusion | 'Predicted Group' x 'Actual Group': classification matrix
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Predicted Group'[Predicted Group], 'Actual Group'[Actual Group],
+    "Confusion Zips", [Confusion Zips], "Confusion Row %", [Confusion Row %]
+)
+ORDER BY 'Predicted Group'[Predicted Group], 'Actual Group'[Actual Group]
+
+-- @query q10_profiling_by_state | Orders[State] subset: profiling quality measures under a slicer
+EVALUATE
+SUMMARIZECOLUMNS (
+    Orders[State],
+    TREATAS ( { "NY", "CA", "NJ", "TX", "FL" }, Orders[State] ),
+    "Profiling Zips Scored", [Profiling Zips Scored], "Profiling Accuracy", [Profiling Accuracy],
+    "Profiling Majority Baseline", [Profiling Majority Baseline], "Profiling Kappa", [Profiling Kappa],
+    "Profiling Balanced Accuracy", [Profiling Balanced Accuracy], "Binary Accuracy", [Binary Accuracy],
+    "Binary Balanced Accuracy", [Binary Balanced Accuracy]
+)
+ORDER BY Orders[State]
+
+-- @query q11_by_order_key | 'Order Lookup Key': order-value lookup models
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Order Lookup Key'[Order Key],
+    "Predicted AOV (Selected Key)", [Predicted AOV (Selected Key)],
+    "Actual AOV (Selected Key)", [Actual AOV (Selected Key)],
+    "AOV Prediction Bias %", [AOV Prediction Bias %], "Headline - Order Value", [Headline - Order Value]
+)
+ORDER BY 'Order Lookup Key'[Order Key]
+
+-- @query q12_order_value_by_channel | Campaigns[Channel]: order-value lookups evaluated per segment
+EVALUATE
+SUMMARIZECOLUMNS (
+    Campaigns[Channel],
+    "Orders", [Orders], "AOV", [AOV], "Orders Test", [Orders Test], "AOV Train", [AOV Train],
+    "AOV Test", [AOV Test], "Pred AOV - State", [Pred AOV - State], "Pred AOV - ZipCode", [Pred AOV - ZipCode],
+    "Pred AOV - Channel", [Pred AOV - Channel], "Pred AOV - Month", [Pred AOV - Month],
+    "Pred AOV - PaymentType", [Pred AOV - PaymentType], "Pred AOV - Month x ZipCode", [Pred AOV - Month x ZipCode],
+    "Pred AOV - Channel x Payment x Gender", [Pred AOV - Channel x Payment x Gender],
+    "Orders Test (Known Customer)", [Orders Test (Known Customer)], "AOV Test (Known Customer)", [AOV Test (Known Customer)]
+)
+ORDER BY Campaigns[Channel]
+
+-- @query q13_by_churn_key | 'Churn Lookup Key': churn lookup, AUC and targeting at default what-ifs
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Churn Lookup Key'[Lookup Key],
+    "Selected Churn Key", [Selected Churn Key],
+    "Predicted Stop Rate (Selected Key)", [Predicted Stop Rate (Selected Key)],
+    "Calibration Gap (Selected Key)", [Calibration Gap (Selected Key)], "AUC (Selected Key)", [AUC (Selected Key)],
+    "Stoppers Reached (Model)", [Stoppers Reached (Model)], "Targeting Lift", [Targeting Lift],
+    "Capture Rate (Model)", [Capture Rate (Model)], "Expected Saves (Model)", [Expected Saves (Model)],
+    "Value Saved (Model)", [Value Saved (Model)], "Net Value (Model)", [Net Value (Model)],
+    "Headline - Churn", [Headline - Churn], "Headline - Targeting", [Headline - Targeting],
+    "Colour Net Value", [Colour Net Value]
+)
+ORDER BY 'Churn Lookup Key'[Lookup Key]
+
+-- @query q14_churn_by_market | Subscribers[Market]: lookups and AUC evaluated within a segment
+EVALUATE
+SUMMARIZECOLUMNS (
+    Subscribers[Market],
+    "Starts Train", [Starts Train], "Stop Rate Train", [Stop Rate Train], "Starts Test", [Starts Test],
+    "First-Year Stops Test", [First-Year Stops Test], "Stop Rate Test", [Stop Rate Test],
+    "Pred Stop Rate - Channel", [Pred Stop Rate - Channel], "Pred Stop Rate - Market", [Pred Stop Rate - Market],
+    "Pred Stop Rate - RatePlan", [Pred Stop Rate - RatePlan], "Pred Stop Rate - MonthlyFee", [Pred Stop Rate - MonthlyFee],
+    "Pred Stop Rate - Start Month", [Pred Stop Rate - Start Month],
+    "AUC - Channel", [AUC - Channel], "AUC - Market", [AUC - Market], "AUC - RatePlan", [AUC - RatePlan],
+    "AUC - MonthlyFee", [AUC - MonthlyFee], "AUC - Start Month", [AUC - Start Month],
+    "Reached - Channel", [Reached - Channel], "Reached - MonthlyFee", [Reached - MonthlyFee],
+    "Lookup Cells (Train)", [Lookup Cells (Train)], "Small Cells (Train)", [Small Cells (Train)],
+    "Starts in Small Cells %", [Starts in Small Cells %], "Largest Cell Share", [Largest Cell Share]
+)
+ORDER BY Subscribers[Market]
+
+-- @query q15_by_market_channel | Subscribers[Market] x [Channel]: odds, likelihoods and Naive Bayes
+EVALUATE
+SUMMARIZECOLUMNS (
+    Subscribers[Market], Subscribers[Channel],
+    "Subscriber Starts", [Subscriber Starts], "Starts Train", [Starts Train], "Stops Train", [Stops Train],
+    "Non-Stops Train", [Non-Stops Train], "Stop Rate Train", [Stop Rate Train],
+    "Stop Odds (Train)", [Stop Odds (Train)], "Overall Odds (Train)", [Overall Odds (Train)],
+    "Likelihood Ratio", [Likelihood Ratio],
+    "NB Predicted Odds (Market x Channel)", [NB Predicted Odds (Market x Channel)],
+    "NB Predicted Probability (Market x Channel)", [NB Predicted Probability (Market x Channel)],
+    "NB Residual (Market x Channel)", [NB Residual (Market x Channel)]
+)
+ORDER BY Subscribers[Market], Subscribers[Channel]
+
+-- @query q16_by_feeband_modelset | Subscribers[FeeBand] x [ModelSet]
+EVALUATE
+SUMMARIZECOLUMNS (
+    Subscribers[FeeBand], Subscribers[ModelSet],
+    "Subscriber Starts", [Subscriber Starts], "Stops", [Stops], "Active Subscribers", [Active Subscribers],
+    "First-Year Stops", [First-Year Stops], "First-Year Stop Rate", [First-Year Stop Rate],
+    "Invalid Tenure Rows", [Invalid Tenure Rows], "Stop Rate Train", [Stop Rate Train], "Stop Rate Test", [Stop Rate Test]
+)
+ORDER BY Subscribers[FeeBand], Subscribers[ModelSet]
+
+-- @query q17_targeting_grid | 'Contact %' x 'Churn Lookup Key': gains / lift / net value curve
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Contact %'[Contact %], 'Churn Lookup Key'[Lookup Key],
+    "Contacted", [Contacted], "Programme Cost", [Programme Cost],
+    "Stoppers Reached (Random)", [Stoppers Reached (Random)], "Stoppers Reached (Model)", [Stoppers Reached (Model)],
+    "Targeting Lift", [Targeting Lift], "Capture Rate (Model)", [Capture Rate (Model)],
+    "Net Value (Model)", [Net Value (Model)], "Net Value (Random)", [Net Value (Random)]
+)
+ORDER BY 'Contact %'[Contact %], 'Churn Lookup Key'[Lookup Key]
+
+-- @query q18_economics_grid | 'Offer Cost' x 'Save Rate' x 'Value Months' subset: break-even economics
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Offer Cost'[Offer Cost], 'Save Rate'[Save Rate], 'Value Months'[Value Months],
+    TREATAS ( { 10, 20, 50 }, 'Offer Cost'[Offer Cost] ),
+    TREATAS ( { 6, 12, 24 }, 'Value Months'[Value Months] ),
+    "Offer Cost Value", [Offer Cost Value], "Save Rate Value", [Save Rate Value],
+    "Value Months Value", [Value Months Value], "Value per Saved Subscriber", [Value per Saved Subscriber],
+    "Break-even Stop Risk", [Break-even Stop Risk], "Programme Cost", [Programme Cost],
+    "Net Value (Model)", [Net Value (Model)], "Net Value (Random)", [Net Value (Random)]
+)
+ORDER BY 'Offer Cost'[Offer Cost], 'Save Rate'[Save Rate], 'Value Months'[Value Months]
+
+-- @query q19_by_gender | Customers[Gender]: customer-side filters through Orders
+EVALUATE
+SUMMARIZECOLUMNS (
+    Customers[Gender],
+    "Orders", [Orders], "Revenue", [Revenue], "AOV", [AOV], "Customers", [Customers], "Households", [Households],
+    "AOV Test (Known Customer)", [AOV Test (Known Customer)],
+    "Pred AOV - Channel x Payment x Gender", [Pred AOV - Channel x Payment x Gender]
+)
+ORDER BY Customers[Gender]
+
+-- @query q20_by_ratetplan_startmonth | Subscribers[RatePlan] x [StartMonth] (2004-2005 only)
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Subscribers[RatePlan], Subscribers[StartMonth],
+        "Subscriber Starts", [Subscriber Starts], "First-Year Stop Rate", [First-Year Stop Rate],
+        "Stop Rate Train", [Stop Rate Train], "Stop Rate Test", [Stop Rate Test],
+        "Pred Stop Rate - Start Month", [Pred Stop Rate - Start Month], "Likelihood Ratio", [Likelihood Ratio]
+    ),
+    Subscribers[StartYear] IN { 2004, 2005 }
+)
+ORDER BY Subscribers[RatePlan], Subscribers[StartMonth]
+
+-- @query q21_by_prospect | 'Zip Analytics'[ProspectLabel] (Phase 4): bidirectional zip relationship filtering orders
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Zip Analytics'[ProspectLabel],
+    "Orders", [Orders], "Revenue", [Revenue], "Ordering Households", [Ordering Households], "Census Households", [Census Households],
+    "Household Penetration", [Household Penetration], "Look-Alike Zips (Python)", [Look-Alike Zips (Python)],
+    "Prospect Zips", [Prospect Zips], "Prospect Share", [Prospect Share], "Households At Stake", [Households At Stake],
+    "Observed Penetration (Python)", [Observed Penetration (Python)], "Implied Penetration", [Implied Penetration],
+    "Penetration Gap (Python)", [Penetration Gap (Python)], "Headline - Prospects", [Headline - Prospects]
+)
+ORDER BY 'Zip Analytics'[ProspectLabel]
+
+-- @query q22_by_census_segment | 'Zip Analytics'[SegmentLabel] x ZipCensus[Stab] subset (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Zip Analytics'[SegmentLabel], ZipCensus[Stab],
+    TREATAS ( { "NY", "CA", "TX" }, ZipCensus[Stab] ),
+    "Look-Alike Zips (Python)", [Look-Alike Zips (Python)], "Prospect Zips", [Prospect Zips], "Households At Stake", [Households At Stake],
+    "Observed Penetration (Python)", [Observed Penetration (Python)], "Implied Penetration", [Implied Penetration], "Orders", [Orders]
+)
+ORDER BY 'Zip Analytics'[SegmentLabel], ZipCensus[Stab]
+
+-- @query q23_by_contact | 'Segment Scores'[ContactLabel] (Phase 4): segments filtering subscribers
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Segment Scores'[ContactLabel],
+    "Starts Test", [Starts Test], "First-Year Stops Test", [First-Year Stops Test], "Stop Rate Test", [Stop Rate Test],
+    "Subscriber Starts", [Subscriber Starts], "Retention Segments", [Retention Segments], "Segments To Contact", [Segments To Contact],
+    "Starts In Contact Segments", [Starts In Contact Segments], "Contact Share of Starts", [Contact Share of Starts],
+    "Realised Net Value (Contact Plan)", [Realised Net Value (Contact Plan)], "Expected Net Value (Contact Plan)", [Expected Net Value (Contact Plan)],
+    "Segment Predicted Risk", [Segment Predicted Risk], "Segment Actual Stop Rate", [Segment Actual Stop Rate],
+    "Headline - Retention Plan", [Headline - Retention Plan]
+)
+ORDER BY 'Segment Scores'[ContactLabel]
+
+-- @query q24_by_segment_market | 'Segment Scores'[Market] x [RatePlan] (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Segment Scores'[Market], 'Segment Scores'[RatePlan],
+    "Retention Segments", [Retention Segments], "Segments To Contact", [Segments To Contact], "Starts In Contact Segments", [Starts In Contact Segments],
+    "Segment Predicted Risk", [Segment Predicted Risk], "Segment Actual Stop Rate", [Segment Actual Stop Rate],
+    "Starts Test", [Starts Test], "Stop Rate Test", [Stop Rate Test], "Realised Net Value (Contact Plan)", [Realised Net Value (Contact Plan)]
+)
+ORDER BY 'Segment Scores'[Market], 'Segment Scores'[RatePlan]
+
+-- @query q25_model_results | 'Model Results'[Result Set] x [Series] (Phase 4): generic result measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Model Results'[Result Set], 'Model Results'[Series],
+    "Result Value", [Result Value], "Result Value %", [Result Value %], "Result Value 2", [Result Value 2],
+    "Model AUC (Python)", [Model AUC (Python)], "Model AUC CI Low", [Model AUC CI Low], "Model AUC CI High", [Model AUC CI High]
+)
+ORDER BY 'Model Results'[Result Set], 'Model Results'[Series]
+
+-- @query q26_by_hypothesis | 'Hypothesis Results'[Hypothesis Id] (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Hypothesis Results'[Hypothesis Id],
+    "Hypothesis Verdict", [Hypothesis Verdict], "Hypothesis Evidence", [Hypothesis Evidence], "Verdict Colour", [Verdict Colour],
+    "Hypotheses Tested", [Hypotheses Tested], "Hypotheses Supported", [Hypotheses Supported], "Hypotheses Rejected", [Hypotheses Rejected],
+    "Hypotheses Partly Supported", [Hypotheses Partly Supported]
+)
+ORDER BY 'Hypothesis Results'[Hypothesis Id]

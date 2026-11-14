@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f34ce3980a3977f5d593",
+  "displayName": "Churn Lookup Models",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "b100435a8a80b23902c1",
+      "target": "7ef88e5faa6e00a5388e",
+      "type": "NoFilter"
+    }
+  ]
+}

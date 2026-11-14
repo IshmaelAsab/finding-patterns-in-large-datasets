@@ -1,0 +1,100 @@
+/// Order headers (Oct-2009 to 20-Sep-2016). Adds OrderYear, OrderMonth, IsJanSep (like-for-like test window) and IsZeroValue in Power Query.
+table Orders
+	lineageTag: fe0be69c-3507-48f3-924d-e0739886ee42
+
+	column OrderId
+		dataType: int64
+		lineageTag: 25b0162a-50b7-4a6c-8c04-6b6722266f3c
+		sourceColumn: OrderId
+
+	column CustomerId
+		dataType: int64
+		isHidden
+		lineageTag: d1dceda1-f7cc-44ee-aa50-5b5831519bc1
+		sourceColumn: CustomerId
+
+	column CampaignId
+		dataType: int64
+		isHidden
+		lineageTag: d11bb231-01ba-4126-895f-6a33a59dccca
+		sourceColumn: CampaignId
+
+	column OrderDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: cf25b23e-a4f1-4ae6-b31a-89dc0d73cf68
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5c8e6d81-600d-4af8-a6a2-9c21651f55f9
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 27647480-0afa-479a-98a7-8ab4c66783a9
+		sourceColumn: State
+
+	column ZipCode
+		dataType: string
+		lineageTag: 40f43433-89ec-406e-a4a1-c0e39a838af3
+		sourceColumn: ZipCode
+
+	column PaymentType
+		dataType: string
+		lineageTag: 5cf8f548-8752-48a2-9eb7-bb01582198be
+		sourceColumn: PaymentType
+
+	column TotalPrice
+		dataType: decimal
+		formatString: "£"#,0.00
+		lineageTag: d421a1d6-6018-4a4f-839b-ecca30dcbe8d
+		sourceColumn: TotalPrice
+
+	column NumOrderLines
+		dataType: int64
+		lineageTag: cafd0d98-9e87-4cb1-bb14-af55c8dd2494
+		sourceColumn: NumOrderLines
+
+	column NumUnits
+		dataType: int64
+		lineageTag: a0aad71f-4955-4576-a7d6-a2ca88134933
+		sourceColumn: NumUnits
+
+	column OrderYear
+		dataType: int64
+		lineageTag: ffab5784-5720-468a-b941-df0b9bb841a6
+		sourceColumn: OrderYear
+
+	column OrderMonth
+		dataType: int64
+		lineageTag: 5d947244-442e-4ea3-9419-224f89db8163
+		sourceColumn: OrderMonth
+
+	column IsJanSep
+		dataType: int64
+		lineageTag: 50edbbd9-5751-4121-ab1a-d344e51fc17e
+		sourceColumn: IsJanSep
+
+	column IsZeroValue
+		dataType: int64
+		lineageTag: 660ff3c2-a2e3-4a6b-bb79-f455207c2d38
+		sourceColumn: IsZeroValue
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Orders.tsv", {{"OrderId", Int64.Type}, {"CustomerId", Int64.Type}, {"CampaignId", Int64.Type}, {"OrderDate", type date}, {"City", type text}, {"State", type text}, {"ZipCode", type text}, {"PaymentType", type text}, {"TotalPrice", Currency.Type}, {"NumOrderLines", Int64.Type}, {"NumUnits", Int64.Type}}),
+				    OrderYear = Table.AddColumn(Source, "OrderYear", each Date.Year([OrderDate]), Int64.Type),
+				    OrderMonth = Table.AddColumn(OrderYear, "OrderMonth", each Date.Month([OrderDate]), Int64.Type),
+				    IsJanSep = Table.AddColumn(OrderMonth, "IsJanSep", each if [OrderMonth] <= 9 then 1 else 0, Int64.Type),
+				    IsZeroValue = Table.AddColumn(IsJanSep, "IsZeroValue", each if [TotalPrice] = 0 then 1 else 0, Int64.Type)
+				in
+				    IsZeroValue
+

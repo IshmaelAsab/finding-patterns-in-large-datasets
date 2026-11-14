@@ -1,0 +1,249 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "87b19e65a36b40c854be",
+  "position": {
+    "x": 164,
+    "y": 100,
+    "z": 8000,
+    "height": 80,
+    "width": 1100,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "ZipCode"
+                }
+              },
+              "queryRef": "Zip Analytics.ZipCode",
+              "nativeQueryRef": "ZipCode",
+              "displayName": "Zip"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "ZIPName"
+                }
+              },
+              "queryRef": "Zip Analytics.ZIPName",
+              "nativeQueryRef": "ZIPName",
+              "displayName": "Place"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "Stab"
+                }
+              },
+              "queryRef": "Zip Analytics.Stab",
+              "nativeQueryRef": "Stab",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "TertileLabel"
+                }
+              },
+              "queryRef": "Zip Analytics.TertileLabel",
+              "nativeQueryRef": "TertileLabel",
+              "displayName": "Tertile"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "ProspectLabel"
+                }
+              },
+              "queryRef": "Zip Analytics.ProspectLabel",
+              "nativeQueryRef": "ProspectLabel",
+              "displayName": "Prospect"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "SegmentLabel"
+                }
+              },
+              "queryRef": "Zip Analytics.SegmentLabel",
+              "nativeQueryRef": "SegmentLabel",
+              "displayName": "Census segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "PredictedGroup"
+                }
+              },
+              "queryRef": "Zip Analytics.PredictedGroup",
+              "nativeQueryRef": "PredictedGroup",
+              "displayName": "Predicted group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "ActualGroup"
+                }
+              },
+              "queryRef": "Zip Analytics.ActualGroup",
+              "nativeQueryRef": "ActualGroup",
+              "displayName": "Actual 2016 group"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Implied Penetration"
+                }
+              },
+              "queryRef": "_Measures.Implied Penetration",
+              "nativeQueryRef": "Implied Penetration",
+              "displayName": "Implied penetration"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Households At Stake"
+                }
+              },
+              "queryRef": "_Measures.Households At Stake",
+              "nativeQueryRef": "Households At Stake",
+              "displayName": "Households at stake"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+/// Customers with household and gender (FirstName removed as unused personal data).
+table Customers
+	lineageTag: ededcaa3-c51b-4502-9e8b-ee5052c9fc32
+
+	column CustomerId
+		dataType: int64
+		lineageTag: dbbffc63-ba08-43c5-b478-f91c158751d9
+		sourceColumn: CustomerId
+
+	column HouseholdId
+		dataType: int64
+		lineageTag: bf9692c3-38de-4f96-9361-0ed01dfef296
+		sourceColumn: HouseholdId
+
+	column Gender
+		dataType: string
+		lineageTag: 8e1430ef-6f86-4f00-8ccd-284cd2052438
+		sourceColumn: Gender
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Customers.tsv", {{"CustomerId", Int64.Type}, {"HouseholdId", Int64.Type}, {"Gender", type text}})
+				in
+				    Source
+

@@ -1,0 +1,67 @@
+file,column,dtype,non_null,example
+zip_analytics.csv,ZipCode,object,10170,11937
+zip_analytics.csv,Stab,object,10170,NY
+zip_analytics.csv,ZIPName,object,10170,Springs NY
+zip_analytics.csv,CensusHouseholds,Int64,10170,6347
+zip_analytics.csv,OrderingHouseholds,Int64,10170,139
+zip_analytics.csv,Penetration,float64,10170,0.021900110288325194
+zip_analytics.csv,PenetrationRank,Int64,10170,117
+zip_analytics.csv,TertileLabel,object,10170,High
+zip_analytics.csv,TertileSort,Int64,10170,1
+zip_analytics.csv,MedianHHIncome,float64,10170,74758.0
+zip_analytics.csv,CollegeShare,float64,10170,0.464
+zip_analytics.csv,IncomeZ,float64,10170,0.49993382491025806
+zip_analytics.csv,CollegeZ,float64,10170,0.8333808792688102
+zip_analytics.csv,ImpliedPenetration,float64,10170,0.0034790047431623337
+zip_analytics.csv,Residual,float64,10170,0.01842110554516286
+zip_analytics.csv,StdResidual,float64,10170,5.171678928618233
+zip_analytics.csv,Prospect,int64,10170,0
+zip_analytics.csv,ProspectLabel,object,10170,At or above look-alikes
+zip_analytics.csv,ProspectSort,int64,10170,2
+zip_analytics.csv,HouseholdsAtStake,Float64,10170,0.0
+zip_analytics.csv,SegmentId,int64,10170,2
+zip_analytics.csv,SegmentLabel,object,10170,Segment 2
+zip_analytics.csv,SegmentSort,int64,10170,2
+zip_analytics.csv,PredictedGroup,object,4312,BOOK
+zip_analytics.csv,ActualGroup,object,4312,ARTWORK
+zip_analytics.csv,Correct,float64,4312,0.0
+zip_analytics.csv,VolumeBand,object,10170,31+
+zip_analytics.csv,VolumeBandSort,int64,10170,5
+zip_analytics.csv,PreLines,float64,4312,214.0
+zip_analytics.csv,PostLines,float64,4312,10.0
+segment_scores.csv,Market,object,84,Gotham
+segment_scores.csv,Channel,object,84,Chain
+segment_scores.csv,RatePlan,object,84,Top
+segment_scores.csv,FeeBand,object,84,£100+
+segment_scores.csv,Starts2005,Int64,84,138
+segment_scores.csv,PredictedRisk,float64,84,0.6426698127851845
+segment_scores.csv,ActualStopRate,float64,84,0.6594202898550725
+segment_scores.csv,AvgMonthlyFee,float64,84,121.44927536231884
+segment_scores.csv,ExpectedNetPerContact,float64,84,169.57377203970796
+segment_scores.csv,RealisedNet,float64,84,24408.0
+segment_scores.csv,Contact,int64,84,1
+segment_scores.csv,Priority,int64,84,1
+segment_scores.csv,SegmentKey,object,84,Gotham|Chain|Top|£100+
+segment_scores.csv,ContactLabel,object,84,Contact
+segment_scores.csv,ContactSort,int64,84,1
+model_results.csv,result_set,object,1362,Churn model leaderboard
+model_results.csv,item,object,1362,Logistic regression
+model_results.csv,series,object,1362,AUC
+model_results.csv,value,float64,1361,0.6187358853979523
+model_results.csv,value2,float64,193,87.04642292912041
+model_results.csv,note,object,1362,"2005 starts, out of time"
+model_results.csv,item_sort,int64,1362,11
+model_results.csv,series_sort,int64,1362,9
+hypothesis_results.csv,id,object,11,H1
+hypothesis_results.csv,pillar,object,11,P1
+hypothesis_results.csv,hypothesis,object,11,Zip household penetration rises with affluence and
+hypothesis_results.csv,decision_rule,object,11,Both Spearman ρ ≥ 0.30 with CIs excluding 0 (Holm-
+hypothesis_results.csv,evidence,object,11,ρ income 0.428 (CI 0.409-0.443); ρ college 0.622 (
+hypothesis_results.csv,effect,float64,11,0.4277021188509202
+hypothesis_results.csv,ci_low,float64,8,0.4093592851560301
+hypothesis_results.csv,ci_high,float64,8,0.4434611023291099
+hypothesis_results.csv,verdict,object,11,Supported
+hypothesis_results.csv,caveat,object,11,"Correlation, not causation; penetration is all-tim"
+hypothesis_results.csv,notebook,object,11,03
+hypothesis_results.csv,sort,int64,11,1
+hypothesis_results.csv,verdict_sort,int64,11,1

@@ -1,0 +1,47 @@
+relationship OrderLines_OrderId_Orders_OrderId
+	fromColumn: OrderLines.OrderId
+	toColumn: Orders.OrderId
+
+relationship OrderLines_ProductId_Products_ProductId
+	fromColumn: OrderLines.ProductId
+	toColumn: Products.ProductId
+
+relationship Orders_CampaignId_Campaigns_CampaignId
+	fromColumn: Orders.CampaignId
+	toColumn: Campaigns.CampaignId
+
+relationship Orders_CustomerId_Customers_CustomerId
+	fromColumn: Orders.CustomerId
+	toColumn: Customers.CustomerId
+
+relationship Orders_ZipCode_ZipCensus_zcta5
+	fromColumn: Orders.ZipCode
+	toColumn: ZipCensus.zcta5
+
+relationship Orders_ZipCode_ZipCounty_ZipCode
+	fromColumn: Orders.ZipCode
+	toColumn: ZipCounty.ZipCode
+
+relationship Orders_OrderDate_Calendar_Date
+	fromColumn: Orders.OrderDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StartDate_Calendar_Date
+	fromColumn: Subscribers.StartDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StopDate_Calendar_Date
+	isActive: false
+	fromColumn: Subscribers.StopDate
+	toColumn: Calendar.Date
+
+relationship 'Zip Analytics_ZipCode_ZipCensus_zcta5'
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Zip Analytics'.ZipCode
+	toColumn: ZipCensus.zcta5
+
+relationship 'Subscribers_SegmentKey_Segment Scores_SegmentKey'
+	fromColumn: Subscribers.SegmentKey
+	toColumn: 'Segment Scores'.SegmentKey
+

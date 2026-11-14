@@ -1,0 +1,99 @@
+/// Python retention segments (notebook 09): Market x Channel x RatePlan x FeeBand with calibrated risk, expected and realised net value per contact, priority and contact flag at the approved economics. Filters Subscribers through SegmentKey.
+table 'Segment Scores'
+	lineageTag: 51c85912-81ff-42c3-9346-2a17e9146297
+
+	/// Market|Channel|RatePlan|FeeBand
+	column SegmentKey
+		dataType: string
+		isKey
+		lineageTag: 42d8e63a-a7eb-4de6-bc16-cc5a14499373
+		sourceColumn: SegmentKey
+
+	column Market
+		dataType: string
+		lineageTag: 24d6ea66-a00d-4bb4-8302-1c2bc1c6ffa8
+		sourceColumn: Market
+
+	column Channel
+		dataType: string
+		lineageTag: 6256f568-8b8c-422f-b94c-a138039c9d61
+		sourceColumn: Channel
+
+	column RatePlan
+		dataType: string
+		lineageTag: 2cf8f05a-1bff-41a3-be0a-3c0ff8754eba
+		sourceColumn: RatePlan
+
+	column FeeBand
+		dataType: string
+		lineageTag: de318ba1-c942-4bf3-b7ab-66d8f3346ecb
+		sourceColumn: FeeBand
+
+	column Starts2005
+		dataType: int64
+		lineageTag: 50d93f5f-7020-47a5-a6cd-d8cb9a804ff4
+		sourceColumn: Starts2005
+
+	/// Mean calibrated first-year stop risk (Naive Bayes + MonthlyFee, isotonic) of the segment's 2005 starts.
+	column PredictedRisk
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1e39df34-062e-4476-b6c9-44538f84be56
+		sourceColumn: PredictedRisk
+
+	column ActualStopRate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8b3a5853-7f4c-4d8d-a838-337be2624f05
+		sourceColumn: ActualStopRate
+
+	column AvgMonthlyFee
+		dataType: double
+		formatString: "£"#,0.00
+		lineageTag: f457bb6e-9a56-4f98-aee6-d82e9b247741
+		sourceColumn: AvgMonthlyFee
+
+	/// Calibrated risk x 20% save rate x 12 months' fee - £20 offer, averaged over the segment.
+	column ExpectedNetPerContact
+		dataType: double
+		formatString: "£"#,0.00;-"£"#,0.00
+		lineageTag: 5d204d74-8335-47a1-9196-6c90edff84fe
+		sourceColumn: ExpectedNetPerContact
+
+	/// Realised net value on 2005 starts if every start in the segment were contacted.
+	column RealisedNet
+		dataType: double
+		formatString: "£"#,0;-"£"#,0
+		lineageTag: 941339fe-32e5-4282-8155-8482a8a31317
+		sourceColumn: RealisedNet
+
+	column Contact
+		dataType: int64
+		lineageTag: 5a78a6f0-1019-49f3-9679-7d69243d2b7b
+		sourceColumn: Contact
+
+	column ContactLabel
+		dataType: string
+		lineageTag: a20183fa-8772-495b-b045-e2d3b35d4813
+		sourceColumn: ContactLabel
+		sortByColumn: ContactSort
+
+	column ContactSort
+		dataType: int64
+		isHidden
+		lineageTag: 31b8fe17-9cd2-4290-b41d-1bd9b56f1636
+		sourceColumn: ContactSort
+
+	column Priority
+		dataType: int64
+		lineageTag: ef6df5cd-f743-4512-98d8-fa15d981a45d
+		sourceColumn: Priority
+
+	partition 'Segment Scores' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("segment_scores.csv", {{"SegmentKey", type text}, {"Market", type text}, {"Channel", type text}, {"RatePlan", type text}, {"FeeBand", type text}, {"Starts2005", Int64.Type}, {"PredictedRisk", type number}, {"ActualStopRate", type number}, {"AvgMonthlyFee", type number}, {"ExpectedNetPerContact", type number}, {"RealisedNet", type number}, {"Contact", Int64.Type}, {"ContactLabel", type text}, {"ContactSort", Int64.Type}, {"Priority", Int64.Type}})
+				in
+				    Source
+

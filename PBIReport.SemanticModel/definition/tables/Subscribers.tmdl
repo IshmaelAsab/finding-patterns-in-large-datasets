@@ -1,0 +1,133 @@
+/// Subscription starts and stops (5.07M rows). Power Query adds StartYear, StartMonth, Is1YrStop (Tenure < 365 and StopType present), ModelSet (Train 2004 / Test 2005 / Other), FeeBand and TenureValid.
+table Subscribers
+	lineageTag: b8468522-882b-4213-9ddd-8fff85b29e9c
+
+	column SubscriberId
+		dataType: int64
+		lineageTag: 9251b351-8a3d-4413-93a2-debaa44ede77
+		sourceColumn: SubscriberId
+
+	column RatePlan
+		dataType: string
+		lineageTag: f640a646-d91d-4434-ac32-bc440170bd60
+		sourceColumn: RatePlan
+
+	column MonthlyFee
+		dataType: double
+		formatString: "£"#,0
+		lineageTag: b5c84d8c-2195-4616-8e73-1dc47ea8fed8
+		sourceColumn: MonthlyFee
+
+	column Market
+		dataType: string
+		lineageTag: 351a23cf-1ae5-4b86-b4ea-073c6634109e
+		sourceColumn: Market
+
+	column Channel
+		dataType: string
+		lineageTag: 4c68bcf0-4282-47df-8a6b-6b2b0974286c
+		sourceColumn: Channel
+
+	column StartDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d835cf03-f383-4a13-bf9e-3dbc888871ee
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8125f87a-4869-48aa-8315-0fc7a5b0409b
+		summarizeBy: none
+		sourceColumn: StopDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopType
+		dataType: string
+		lineageTag: b85ccbd1-0915-4823-a099-9c1bd83a2428
+		sourceColumn: StopType
+
+	column Tenure
+		dataType: int64
+		lineageTag: 8849ffe7-4c28-4df6-b184-3398911a30b2
+		sourceColumn: Tenure
+
+	column IsActive
+		dataType: int64
+		lineageTag: de130701-3a6a-4977-857c-e9315b7bf823
+		sourceColumn: IsActive
+
+	column StartYear
+		dataType: int64
+		lineageTag: e1ea424b-580f-473d-9064-5eb93db477bc
+		sourceColumn: StartYear
+
+	column StartMonth
+		dataType: int64
+		lineageTag: 1d97efdb-2159-4d40-b601-84f05d247f01
+		sourceColumn: StartMonth
+
+	column Is1YrStop
+		dataType: int64
+		lineageTag: 4e53c788-eb49-4360-b59d-e7f980766d5f
+		sourceColumn: Is1YrStop
+
+	column ModelSet
+		dataType: string
+		lineageTag: 0b1ce1b0-54a9-46de-9a00-315f065c792f
+		sourceColumn: ModelSet
+		sortByColumn: ModelSetSort
+
+	column ModelSetSort
+		dataType: int64
+		isHidden
+		lineageTag: ef362342-fd31-4b25-9497-eb949186ba85
+		sourceColumn: ModelSetSort
+
+	column FeeBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 2dd694e4-80ab-4aff-92f2-7a3e9686cbb6
+		sourceColumn: FeeBandSort
+
+	column FeeBand
+		dataType: string
+		lineageTag: af3aee3f-b40a-4193-95ed-b9240cccaa32
+		sourceColumn: FeeBand
+		sortByColumn: FeeBandSort
+
+	column TenureValid
+		dataType: int64
+		lineageTag: 02fa2d27-cf87-4110-935a-c87093975048
+		sourceColumn: TenureValid
+
+	/// Market|Channel|RatePlan|FeeBand: key to 'Segment Scores' (relationship column only; not a sort key).
+	column SegmentKey = Subscribers[Market] & "|" & Subscribers[Channel] & "|" & Subscribers[RatePlan] & "|" & Subscribers[FeeBand]
+		dataType: string
+		isHidden
+		lineageTag: 295a5d9d-1eee-409d-86f5-e51b37395953
+
+	partition Subscribers = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Subscribers.tsv", {{"SubscriberId", Int64.Type}, {"RatePlan", type text}, {"MonthlyFee", type number}, {"Market", type text}, {"Channel", type text}, {"StartDate", type date}, {"StopDate", type date}, {"StopType", type text}, {"Tenure", Int64.Type}, {"IsActive", Int64.Type}}),
+				    StartYear = Table.AddColumn(Source, "StartYear", each if [StartDate] = null then null else Date.Year([StartDate]), Int64.Type),
+				    StartMonth = Table.AddColumn(StartYear, "StartMonth", each if [StartDate] = null then null else Date.Month([StartDate]), Int64.Type),
+				    Is1YrStop = Table.AddColumn(StartMonth, "Is1YrStop", each if [Tenure] <> null and [Tenure] < 365 and [StopType] <> null then 1 else 0, Int64.Type),
+				    ModelSet = Table.AddColumn(Is1YrStop, "ModelSet", each if [StartYear] = 2004 then "Train 2004" else if [StartYear] = 2005 then "Test 2005" else "Other", type text),
+				    ModelSetSort = Table.AddColumn(ModelSet, "ModelSetSort", each if [StartYear] = 2004 then 1 else if [StartYear] = 2005 then 2 else 3, Int64.Type),
+				    FeeBandSort = Table.AddColumn(ModelSetSort, "FeeBandSort", each let f = [MonthlyFee] in if f = null then 0 else if f < 30 then 1 else if f < 40 then 2 else if f < 50 then 3 else if f < 70 then 4 else if f < 100 then 5 else 6, Int64.Type),
+				    FeeBand = Table.AddColumn(FeeBandSort, "FeeBand", each {"Unknown", "Under £30", "£30-39", "£40-49", "£50-69", "£70-99", "£100+"}{[FeeBandSort]}, type text),
+				    TenureValid = Table.AddColumn(FeeBand, "TenureValid", each if [StartDate] <> null and [Tenure] <> null and [Tenure] >= 0 and [Tenure] = Duration.Days((if [StopDate] = null then #date(2006, 12, 28) else [StopDate]) - [StartDate]) then 1 else 0, Int64.Type)
+				in
+				    TenureValid
+

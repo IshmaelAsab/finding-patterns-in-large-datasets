@@ -1,0 +1,10 @@
+Target Zip[Target Zip],[Target Zip Code],[Target Penetration],[Target Neighbour Penetration (k=5)],[Target Penetration Gap],[Headline - Look-Alike],[Colour Penetration Gap]
+#type:String,#type:String,#type:Double,#type:Double,#type:Double,#type:String,#type:String
+02138,02138,0.014460356269647224,0.01049078759828746,0.003969568671359764,Zip 02138: penetration 1.45% vs 1.05% implied by its 5 nearest look-alikes — at or above its look-alike potential.,#007C92
+10021,10021,0.0818753475638448,0.02790214225464488,0.053973205309199926,Zip 10021: penetration 8.19% vs 2.79% implied by its 5 nearest look-alikes — at or above its look-alike potential.,#007C92
+10128,10128,0.02846828588619019,0.013160661792252582,0.015307624093937608,Zip 10128: penetration 2.85% vs 1.32% implied by its 5 nearest look-alikes — at or above its look-alike potential.,#007C92
+10956,10956,0.01484810002930546,0.007914924463267994,0.006933175566037467,Zip 10956: penetration 1.48% vs 0.79% implied by its 5 nearest look-alikes — at or above its look-alike potential.,#007C92
+30327,30327,0.012674543501611171,0.016792073431570714,-0.004117529929959543,Zip 30327: penetration 1.27% vs 1.68% implied by its 5 nearest look-alikes — under-penetrated: a growth prospect.,#E60000
+60614,60614,0.007328308207705193,0.011307962705421165,-0.003979654497715973,Zip 60614: penetration 0.73% vs 1.13% implied by its 5 nearest look-alikes — under-penetrated: a growth prospect.,#E60000
+94301,94301,0.014547926580557443,0.016405618891974484,-0.0018576923114170408,Zip 94301: penetration 1.45% vs 1.64% implied by its 5 nearest look-alikes — under-penetrated: a growth prospect.,#E60000
+98112,98112,0.010845356831606468,0.017377749997094887,-0.006532393165488419,Zip 98112: penetration 1.08% vs 1.74% implied by its 5 nearest look-alikes — under-penetrated: a growth prospect.,#E60000

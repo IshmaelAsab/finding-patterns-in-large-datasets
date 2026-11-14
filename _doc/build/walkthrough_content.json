@@ -1,0 +1,369 @@
+{
+ "Orders": {
+  "rows": 192983,
+  "columns": 11,
+  "file": "Orders.tsv",
+  "sample_cols": [
+   "OrderId",
+   "CustomerId",
+   "CampaignId",
+   "OrderDate",
+   "State",
+   "ZipCode",
+   "PaymentType",
+   "TotalPrice",
+   "NumUnits"
+  ],
+  "from": "2009-10-04",
+  "to": "2016-09-20",
+  "sample": [
+   [
+    "1032952",
+    "25350",
+    "2141",
+    "2011-05-01",
+    "TN",
+    "37205",
+    "VI",
+    "20.2500",
+    "1"
+   ],
+   [
+    "1088528",
+    "72674",
+    "2236",
+    "2013-11-26",
+    "NJ",
+    "07675",
+    "MC",
+    "175.5000",
+    "1"
+   ],
+   [
+    "1001077",
+    "45508",
+    "2141",
+    "2011-01-10",
+    "MI",
+    "49301",
+    "VI",
+    "20.2500",
+    "1"
+   ]
+  ]
+ },
+ "OrderLines": {
+  "rows": 286017,
+  "columns": 8,
+  "file": "OrderLines.tsv",
+  "sample_cols": [
+   "OrderLineId",
+   "OrderId",
+   "ProductId",
+   "ShipDate",
+   "UnitPrice",
+   "NumUnits",
+   "TotalPrice"
+  ],
+  "from": "2009-10-22",
+  "to": "2016-09-20",
+  "sample": [
+   [
+    "1267115",
+    "1187020",
+    "12823",
+    "2014-12-10",
+    "29.9500",
+    "1",
+    "29.9500"
+   ],
+   [
+    "1098545",
+    "1075908",
+    "11153",
+    "2014-04-08",
+    "15.9500",
+    "1",
+    "15.9500"
+   ],
+   [
+    "1102470",
+    "1082374",
+    "11048",
+    "2013-02-08",
+    "12.9500",
+    "1",
+    "12.9500"
+   ]
+  ]
+ },
+ "Products": {
+  "rows": 4040,
+  "columns": 6,
+  "file": "Products.tsv",
+  "sample_cols": [
+   "ProductId",
+   "Name",
+   "GroupCode",
+   "GroupName",
+   "IsInStock",
+   "FullPrice"
+  ],
+  "sample": [
+   [
+    "11253",
+    "",
+    "AR",
+    "ARTWORK",
+    "Y",
+    "540.0000"
+   ],
+   [
+    "11142",
+    "",
+    "GA",
+    "GAME",
+    "N",
+    "9.0000"
+   ],
+   [
+    "13735",
+    "",
+    "AR",
+    "ARTWORK",
+    "Y",
+    "495.0000"
+   ]
+  ]
+ },
+ "Customers": {
+  "rows": 189559,
+  "columns": 4,
+  "file": "Customers.tsv",
+  "sample_cols": [
+   "CustomerId",
+   "HouseholdId",
+   "Gender"
+  ],
+  "sample": [
+   [
+    "29662",
+    "20389483",
+    "M"
+   ],
+   [
+    "162519",
+    "21852106",
+    "F"
+   ],
+   [
+    "87553",
+    "36194417",
+    "M"
+   ]
+  ]
+ },
+ "Campaigns": {
+  "rows": 239,
+  "columns": 5,
+  "file": "Campaigns.tsv",
+  "sample_cols": [
+   "CampaignId",
+   "CampaignName",
+   "Channel",
+   "Discount",
+   "FreeShppingFlag"
+  ],
+  "sample": [
+   [
+    "2135",
+    "",
+    "MAIL",
+    "0",
+    "N"
+   ],
+   [
+    "2162",
+    "",
+    "AD",
+    "15",
+    "N"
+   ],
+   [
+    "2098",
+    "",
+    "PARTNER",
+    "50",
+    "N"
+   ]
+  ]
+ },
+ "Subscribers": {
+  "rows": 5068035,
+  "columns": 10,
+  "file": "Subscribers.tsv",
+  "sample_cols": [
+   "SubscriberId",
+   "RatePlan",
+   "MonthlyFee",
+   "Market",
+   "Channel",
+   "StartDate",
+   "StopDate",
+   "StopType",
+   "Tenure"
+  ],
+  "from": "1958-01-02",
+  "to": "2006-12-28",
+  "sample": [
+   [
+    "93568976",
+    "Bottom",
+    "30.0",
+    "Smallville",
+    "Store",
+    "2002-04-23",
+    "",
+    "",
+    "1710"
+   ],
+   [
+    "94083327",
+    "Bottom",
+    "30.0",
+    "Smallville",
+    "Dealer",
+    "2002-03-14",
+    "",
+    "",
+    "1750"
+   ],
+   [
+    "98289633",
+    "Bottom",
+    "40.0",
+    "Metropolis",
+    "Chain",
+    "2005-02-15",
+    "2005-10-21",
+    "V",
+    "248"
+   ]
+  ]
+ },
+ "ZipCensus": {
+  "rows": 32989,
+  "columns": 666,
+  "file": "ZipCensus.tsv",
+  "sample_cols": [
+   "zcta5",
+   "ZIPName",
+   "Stab",
+   "TotHHs",
+   "MedianHHInc",
+   "pctBachelorsormore",
+   "MedianAge"
+  ],
+  "sample": [
+   [
+    "99037",
+    "Spokane Valley WA",
+    "WA",
+    "4885",
+    "68095.0000",
+    ".2930",
+    "39.5"
+   ],
+   [
+    "27857",
+    "Oak City NC",
+    "NC",
+    "566",
+    "22424.0000",
+    ".0830",
+    "50.100000000000001"
+   ],
+   [
+    "90606",
+    "West Whittier-Los Nietos CA",
+    "CA",
+    "8605",
+    "61136.0000",
+    ".1060",
+    "33.700000000000003"
+   ]
+  ]
+ },
+ "ZipCounty": {
+  "rows": 42092,
+  "columns": 12,
+  "file": "ZipCounty.tsv",
+  "sample_cols": [
+   "ZipCode",
+   "POName",
+   "State",
+   "CountyName",
+   "CountyPop"
+  ],
+  "sample": [
+   [
+    "59844",
+    "HERON",
+    "MT",
+    "Sanders County",
+    "10227"
+   ],
+   [
+    "68172",
+    "OMAHA",
+    "NE",
+    "Douglas County",
+    "463585"
+   ],
+   [
+    "20310",
+    "WASHINGTON",
+    "DC",
+    "District of Columbia",
+    "572059"
+   ]
+  ]
+ },
+ "Calendar": {
+  "rows": 36890,
+  "columns": 27,
+  "file": "Calendar.tsv",
+  "sample_cols": [
+   "Date",
+   "Year",
+   "Month",
+   "DOW",
+   "HolidayName"
+  ],
+  "from": "1950-01-01",
+  "to": "2050-12-31",
+  "sample": [
+   [
+    "1987-03-04",
+    "1987",
+    "3",
+    "Wed",
+    "Ash Wednesday"
+   ],
+   [
+    "2043-03-04",
+    "2043",
+    "3",
+    "Wed",
+    ""
+   ],
+   [
+    "2029-04-10",
+    "2029",
+    "4",
+    "Tue",
+    ""
+   ]
+  ]
+ }
+}

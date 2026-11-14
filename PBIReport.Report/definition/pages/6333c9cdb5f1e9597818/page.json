@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6333c9cdb5f1e9597818",
+  "displayName": "Order-Value Models",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "68624f082c771617bf7a",
+      "target": "72a84bf09ec9ee550a15",
+      "type": "NoFilter"
+    }
+  ]
+}

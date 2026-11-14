@@ -1,0 +1,41 @@
+check,route_a,route_b,abs_diff,tolerance,route_b_is,pass
+Lookup score identical (Channel),0.0,0.0,0.0,0.0,pandas groupby/map,True
+Mean predicted stop rate vs Power BI (Channel),0.27154733978128176,0.2715473397812818,5.551115123125783e-17,1e-12,DAX,True
+AUC midrank vs sklearn (Channel),0.5466577986228116,0.5466577986228116,0.0,1e-12,sklearn,True
+AUC vs Power BI (Channel),0.5466577986228116,0.5466577986228116,0.0,1e-12,DAX,True
+AUC midrank vs DeLong (Channel),0.5466577986228116,0.5466577986228116,0.0,1e-12,DeLong,True
+Lookup score identical (Market),0.0,0.0,0.0,0.0,pandas groupby/map,True
+Mean predicted stop rate vs Power BI (Market),0.27114462139474554,0.27114462139474554,0.0,1e-12,DAX,True
+AUC midrank vs sklearn (Market),0.5631064268509417,0.5631064268509417,0.0,1e-12,sklearn,True
+AUC vs Power BI (Market),0.5631064268509417,0.5631064268509417,0.0,1e-12,DAX,True
+AUC midrank vs DeLong (Market),0.5631064268509417,0.5631064268509417,0.0,1e-12,DeLong,True
+Lookup score identical (RatePlan),0.0,0.0,0.0,0.0,pandas groupby/map,True
+Mean predicted stop rate vs Power BI (RatePlan),0.27848687605182315,0.2784868760518231,5.551115123125783e-17,1e-12,DAX,True
+AUC midrank vs sklearn (RatePlan),0.5328872528075708,0.5328872528075708,0.0,1e-12,sklearn,True
+AUC vs Power BI (RatePlan),0.5328872528075708,0.5328872528075708,0.0,1e-12,DAX,True
+AUC midrank vs DeLong (RatePlan),0.5328872528075708,0.5328872528075708,0.0,1e-12,DeLong,True
+Lookup score identical (MonthlyFee),0.0,0.0,0.0,0.0,pandas groupby/map,True
+Mean predicted stop rate vs Power BI (MonthlyFee),0.23116300781641694,0.231163007816417,5.551115123125783e-17,1e-12,DAX,True
+AUC midrank vs sklearn (MonthlyFee),0.5992155589657415,0.5992155589657415,0.0,1e-12,sklearn,True
+AUC vs Power BI (MonthlyFee),0.5992155589657415,0.5992155589657415,0.0,1e-12,DAX,True
+AUC midrank vs DeLong (MonthlyFee),0.5992155589657415,0.5992155589657415,0.0,1e-12,DeLong,True
+Lookup score identical (Start Month),0.0,0.0,0.0,0.0,pandas groupby/map,True
+Mean predicted stop rate vs Power BI (Start Month),0.28981312238619183,0.2898131223861918,5.551115123125783e-17,1e-12,DAX,True
+AUC midrank vs sklearn (Start Month),0.5106672671671476,0.5106672671671476,0.0,1e-12,sklearn,True
+AUC vs Power BI (Start Month),0.5106672671671476,0.5106672671671476,0.0,1e-12,DAX,True
+AUC midrank vs DeLong (Start Month),0.5106672671671476,0.5106672671671476,0.0,1e-12,DeLong,True
+Capture at 20% (Channel): curve vs explicit allocation,0.22306570265516623,0.22306590421752132,2.015623550843948e-07,2e-06,row-level allocation,True
+Capture at 20% (Channel) vs Power BI,0.22306570265516623,0.22306590421752132,2.015623550843948e-07,2e-06,DAX (rounded budget),True
+"AUC SE: DeLong vs bootstrap (relative, MonthlyFee, 200k)",1.0028333493502943,1.0,0.002833349350294334,0.1,bootstrap SD,True
+NB probability: odds x LR vs direct,5.551115123125783e-17,0.0,5.551115123125783e-17,1e-15,direct conditional odds,True
+NB probability vs Power BI (max over 12 cells),5.551115123125783e-17,0.0,5.551115123125783e-17,1e-12,DAX,True
+Income z: scipy vs Power Query column,0.0,0.0,0.0,1e-09,Power Query,True
+"Penetration vs Power BI (max over 10,170 zips)",0.0,0.0,0.0,1e-12,DAX,True
+Penetration: layer vs recomputed from orders,0.0,0.0,0.0,1e-12,orders groupby,True
+Mean predicted AOV vs Power BI (State),86.79292907064051,86.7929,2.9070640508166434e-05,0.0001,"DAX (Fixed Decimal, 4 dp)",True
+Mean predicted AOV vs Power BI (PaymentType),89.57669557706923,89.5767,4.422930771852407e-06,0.0001,"DAX (Fixed Decimal, 4 dp)",True
+Mean predicted AOV vs Power BI (Month),88.04892877496748,88.0489,2.877496747544228e-05,0.0001,"DAX (Fixed Decimal, 4 dp)",True
+Kappa: dmlib vs sklearn,0.050447061711535415,0.05044706171153557,1.5265566588595902e-16,1e-12,sklearn,True
+Kappa vs Power BI,0.050447061711535415,0.050447061711535415,0.0,1e-12,DAX,True
+Profiling accuracy vs Power BI,0.3740215781679712,0.3740215781679712,0.0,1e-12,DAX,True
+Mann-Kendall tau vs scipy kendalltau,0.4974182444061962,0.49741824440619625,5.551115123125783e-17,1e-12,scipy,True

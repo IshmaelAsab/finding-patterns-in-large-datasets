@@ -1,0 +1,20 @@
+/// Disconnected product-group axis for the profiling confusion matrix (columns = actual).
+table 'Actual Group'
+	lineageTag: fc0ad426-873a-4975-bc78-c1d1feb85c81
+
+	column 'Actual Group'
+		lineageTag: d04157f1-cce5-4c3c-a592-81164027ccc3
+		isNameInferred
+		sourceColumn: [Actual Group]
+		sortByColumn: 'Actual Group Sort'
+
+	column 'Actual Group Sort'
+		isHidden
+		lineageTag: c8438067-22e7-4d81-b01a-ab2aea3bdbac
+		isNameInferred
+		sourceColumn: [Actual Group Sort]
+
+	partition 'Actual Group' = calculated
+		mode: import
+		source = DATATABLE("Actual Group", STRING, "Actual Group Sort", INTEGER, {{"APPAREL", 1}, {"ARTWORK", 2}, {"BOOK", 3}, {"CALENDAR", 4}, {"GAME", 5}, {"OCCASION", 6}, {"OTHER", 7}})
+

@@ -1,0 +1,182 @@
+/// Python look-alike results, one row per look-alike zip (notebook 03/04/10): penetration tier, z-score k-NN implied penetration, prospect flag, households at stake, census segment and profiling result. Related 1:1 to ZipCensus.
+table 'Zip Analytics'
+	lineageTag: ed3f13cb-cdba-449f-bca2-4b27fd61eb8c
+
+	column ZipCode
+		dataType: string
+		isKey
+		lineageTag: 069180e0-a099-4442-a686-de8e16a776c3
+		sourceColumn: ZipCode
+
+	column Stab
+		dataType: string
+		lineageTag: 30e117fc-492d-499e-8c7d-0986d97cee70
+		sourceColumn: Stab
+
+	column ZIPName
+		dataType: string
+		lineageTag: b4ed290c-e5ae-48a3-963f-e2a7f3900731
+		sourceColumn: ZIPName
+
+	column CensusHouseholds
+		dataType: int64
+		lineageTag: 0128fdc9-0e7c-46de-aae3-18bdb7426775
+		sourceColumn: CensusHouseholds
+
+	column OrderingHouseholds
+		dataType: int64
+		lineageTag: d919b1f7-31d2-4fab-abba-eb0b5ea2e248
+		sourceColumn: OrderingHouseholds
+
+	column Penetration
+		dataType: double
+		formatString: 0.000%
+		lineageTag: ffc1b5cc-c8af-4bd8-aff6-7421b66734ef
+		sourceColumn: Penetration
+
+	column PenetrationRank
+		dataType: int64
+		lineageTag: d27e57cf-264f-4978-831b-3d31d4bc6c10
+		sourceColumn: PenetrationRank
+
+	/// Penetration tier: High / Middle / Low (NTILE 3).
+	column TertileLabel
+		dataType: string
+		lineageTag: f3cd94e1-e6f9-4aa7-bbe0-3c67cd85dd53
+		sourceColumn: TertileLabel
+		sortByColumn: TertileSort
+
+	column TertileSort
+		dataType: int64
+		isHidden
+		lineageTag: 0226f533-55c7-4652-9a35-995a29ee89c5
+		sourceColumn: TertileSort
+
+	column MedianHHIncome
+		dataType: double
+		formatString: "£"#,0
+		lineageTag: db3a04ee-7943-4c78-a276-7580ddba617b
+		sourceColumn: MedianHHIncome
+
+	column CollegeShare
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8a716bd9-5be2-4fd2-a840-7ee5fab84df0
+		sourceColumn: CollegeShare
+
+	column IncomeZ
+		dataType: double
+		lineageTag: a900c297-3ec1-43cb-9d1f-ea974397ef08
+		sourceColumn: IncomeZ
+
+	column CollegeZ
+		dataType: double
+		lineageTag: 69d32936-0827-4c19-899c-58f996d55fa2
+		sourceColumn: CollegeZ
+
+	/// Mean penetration of the 5 nearest look-alike zips on z-scored income and college share (leave-one-out).
+	column ImpliedPenetration
+		dataType: double
+		formatString: 0.000%
+		lineageTag: ab1d3592-77b9-4aea-8003-4aa54fe527d5
+		sourceColumn: ImpliedPenetration
+
+	column Residual
+		dataType: double
+		lineageTag: debd2f8f-9ffc-4595-935c-4d3a0c19f372
+		sourceColumn: Residual
+
+	column StdResidual
+		dataType: double
+		lineageTag: 425890d4-a76b-450b-90ce-ebded93bd07b
+		sourceColumn: StdResidual
+
+	column Prospect
+		dataType: int64
+		lineageTag: e09e971e-3a7e-4bce-8c4e-1e7c4480c1a2
+		sourceColumn: Prospect
+
+	/// Prospect = standardised residual <= -1 (penetration well below its 5 nearest look-alikes).
+	column ProspectLabel
+		dataType: string
+		lineageTag: b433071e-0a28-424a-9319-69c85e5150a3
+		sourceColumn: ProspectLabel
+		sortByColumn: ProspectSort
+
+	column ProspectSort
+		dataType: int64
+		isHidden
+		lineageTag: 4b4cd3df-fc67-41b1-be7a-a931f20bfa6d
+		sourceColumn: ProspectSort
+
+	/// (Implied - observed penetration) x census households, floored at 0.
+	column HouseholdsAtStake
+		dataType: double
+		formatString: #,0
+		lineageTag: c88d1584-d8e8-4ccc-a3aa-c46604beba0f
+		sourceColumn: HouseholdsAtStake
+
+	column SegmentId
+		dataType: double
+		lineageTag: 385f2c77-52c6-4b1a-a86a-d24bc8dbe1f2
+		sourceColumn: SegmentId
+
+	/// Census segment (k-means on 8 standardised attributes), numbered by median penetration.
+	column SegmentLabel
+		dataType: string
+		lineageTag: 4f2e4789-22cb-4b47-8fcb-1462fa3604ba
+		sourceColumn: SegmentLabel
+		sortByColumn: SegmentSort
+
+	column SegmentSort
+		dataType: int64
+		isHidden
+		lineageTag: 2b5e980b-46c8-4fa8-82db-a9771ada6f6a
+		sourceColumn: SegmentSort
+
+	column PredictedGroup
+		dataType: string
+		lineageTag: d23caf9c-db2e-49d5-9e1e-a753e18e6dc0
+		sourceColumn: PredictedGroup
+
+	column ActualGroup
+		dataType: string
+		lineageTag: 04daea8d-d642-4023-8173-448c5fc4b335
+		sourceColumn: ActualGroup
+
+	column Correct
+		dataType: double
+		lineageTag: c62507a2-e705-4865-8a1e-f95f2a010e3c
+		sourceColumn: Correct
+
+	/// Profiled order lines in the zip before 2016.
+	column VolumeBand
+		dataType: string
+		lineageTag: 9b66182a-6abb-4a8b-a643-01d5a127208f
+		sourceColumn: VolumeBand
+		sortByColumn: VolumeBandSort
+
+	column VolumeBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 063c847b-ce81-4d92-a472-156cbd15f902
+		sourceColumn: VolumeBandSort
+
+	column PreLines
+		dataType: double
+		lineageTag: fdace288-3fca-4f84-ae18-2dbad41e5a3e
+		sourceColumn: PreLines
+
+	column PostLines
+		dataType: double
+		lineageTag: 01943992-bb11-4f9c-819a-a907568157e4
+		sourceColumn: PostLines
+
+	partition 'Zip Analytics' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("zip_analytics.csv", {{"ZipCode", type text}, {"Stab", type text}, {"ZIPName", type text}, {"CensusHouseholds", Int64.Type}, {"OrderingHouseholds", Int64.Type}, {"Penetration", type number}, {"PenetrationRank", Int64.Type}, {"TertileLabel", type text}, {"TertileSort", Int64.Type}, {"MedianHHIncome", type number}, {"CollegeShare", type number}, {"IncomeZ", type number}, {"CollegeZ", type number}, {"ImpliedPenetration", type number}, {"Residual", type number}, {"StdResidual", type number}, {"Prospect", Int64.Type}, {"ProspectLabel", type text}, {"ProspectSort", Int64.Type}, {"HouseholdsAtStake", type number}, {"SegmentId", type number}, {"SegmentLabel", type text}, {"SegmentSort", Int64.Type}, {"PredictedGroup", type text}, {"ActualGroup", type text}, {"Correct", type number}, {"VolumeBand", type text}, {"VolumeBandSort", Int64.Type}, {"PreLines", type number}, {"PostLines", type number}})
+				in
+				    Source
+

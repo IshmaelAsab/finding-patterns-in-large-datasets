@@ -1,0 +1,46 @@
+Model Results[Result Set],Model Results[Series],[Result Value],[Result Value %],[Result Value 2],[Model AUC (Python)],[Model AUC CI Low],[Model AUC CI High]
+#type:String,#type:String,#type:Double,#type:Double,#type:Double,#type:Double,#type:Double,#type:Double
+Average value chart (actual),Channel,1126.646373918829,1126.646373918829,880.5369165111359,\N,\N,\N
+Average value chart (actual),Channel x Payment x Gender,1126.646373918829,1126.646373918829,895.9826958363109,\N,\N,\N
+Average value chart (actual),Month,1126.646373918829,1126.646373918829,879.1637996061659,\N,\N,\N
+Average value chart (actual),Month x ZipCode,1126.6463739188289,1126.6463739188289,914.6504601396877,\N,\N,\N
+Average value chart (actual),Overall,1126.6463739188289,1126.6463739188289,870.464229291204,\N,\N,\N
+Average value chart (actual),PaymentType,1126.6463739188289,1126.6463739188289,896.630748695065,\N,\N,\N
+Average value chart (actual),State,1126.646373918829,1126.646373918829,866.9351549873074,\N,\N,\N
+Average value chart (actual),ZipCode,1126.646373918829,1126.646373918829,886.6073566957173,\N,\N,\N
+Churn model leaderboard,AUC,7.015860713078179,7.015860713078179,\N,7.015860713078179,\N,\N
+Churn model leaderboard,AUC 95% CI high,7.028482804643239,7.028482804643239,\N,\N,\N,7.028482804643239
+Churn model leaderboard,AUC 95% CI low,7.003238621513118,7.003238621513118,\N,\N,7.003238621513118,\N
+Churn model leaderboard,Capture at 20%,3.146683766480622,3.146683766480622,\N,\N,\N,\N
+Churn model leaderboard,ECE (points),66.81932276684388,66.81932276684388,\N,\N,\N,\N
+Cumulative gains,Channel,53.925363998384874,53.925363998384874,\N,\N,\N,\N
+Cumulative gains,Market,55.13289788278328,55.13289788278328,\N,\N,\N,\N
+Cumulative gains,Market x Channel x MonthlyFee,59.07165600663556,59.07165600663556,\N,\N,\N,\N
+Cumulative gains,Market x Channel x RatePlan,57.56425048979142,57.56425048979142,\N,\N,\N,\N
+Cumulative gains,MonthlyFee,57.78357617622788,57.78357617622788,\N,\N,\N,\N
+Cumulative gains,Start Month,51.28289064770956,51.28289064770956,\N,\N,\N,\N
+Monthly AOV,AOV,6223.104748212344,6223.104748212344,192983.0,\N,\N,\N
+Naive Bayes independence (actual),Actual 2004 rate,3.1228947131939058,3.1228947131939058,3.0704963679300348,\N,\N,\N
+Naive Bayes likelihood ratios,Channel,4.652329767061556,4.652329767061556,\N,\N,\N,\N
+Naive Bayes likelihood ratios,Market,2.6070624080058304,2.6070624080058304,\N,\N,\N,\N
+Naive Bayes likelihood ratios,RatePlan,3.5080366359022888,3.5080366359022888,\N,\N,\N,\N
+Naive Bayes likelihood ratios,Start Month,13.052435478730173,13.052435478730173,\N,\N,\N,\N
+Order-value lookup scorecard,Bias,-1.7061250753437616,-1.7061250753437616,\N,\N,\N,\N
+Order-value lookup scorecard,Bias (drift adjusted),0.39354488635323115,0.39354488635323115,\N,\N,\N,\N
+Order-value lookup scorecard,Decile monotonicity,4.7696969696969695,4.7696969696969695,\N,\N,\N,\N
+Order-value lookup scorecard,Top / bottom decile ratio,14.223075078708646,14.223075078708646,\N,\N,\N,\N
+Profiling accuracy by volume,Lookup accuracy,1.7867350603182144,1.7867350603182144,4727.0,\N,\N,\N
+Profiling confusion matrix,APPAREL,218.0,218.0,\N,\N,\N,\N
+Profiling confusion matrix,ARTWORK,1323.0,1323.0,\N,\N,\N,\N
+Profiling confusion matrix,BOOK,1903.0,1903.0,\N,\N,\N,\N
+Profiling confusion matrix,CALENDAR,46.0,46.0,\N,\N,\N,\N
+Profiling confusion matrix,GAME,438.0,438.0,\N,\N,\N,\N
+Profiling confusion matrix,OCCASION,741.0,741.0,\N,\N,\N,\N
+Profiling confusion matrix,OTHER,58.0,58.0,\N,\N,\N,\N
+Retention net value,by expected value,953955366.3999997,953955366.3999997,\N,\N,\N,\N
+Retention net value,by risk (NB + MonthlyFee),882168481.599999,882168481.599999,\N,\N,\N,\N
+Retention net value,MonthlyFee lookup,901157257.6000016,901157257.6000016,\N,\N,\N,\N
+Retention net value,random,451837743.99999934,451837743.99999934,\N,\N,\N,\N
+Retention sensitivity,10% save,9582532.0,9582532.0,0.5700000000000001,\N,\N,\N
+Retention sensitivity,20% save,43422050.400000006,43422050.400000006,1.77,\N,\N,\N
+Retention sensitivity,30% save,91371651.2,91371651.2,2.69,\N,\N,\N

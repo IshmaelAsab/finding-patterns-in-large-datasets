@@ -1,0 +1,101 @@
+/// Date table (1950-2050) from the offline Calendar extract; marked as the model date table.
+table Calendar
+	lineageTag: fac035fb-ad36-47da-a293-b5463ac49676
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		formatString: dd mmm yyyy
+		lineageTag: 85fcea17-41cb-46dc-9340-14285238e2f5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO
+		dataType: string
+		lineageTag: d6246cc0-91a1-403d-b9b9-8d92073a7358
+		sourceColumn: ISO
+
+	column datenum
+		dataType: int64
+		lineageTag: 72353691-672a-4ff7-b27c-927ac4da206e
+		sourceColumn: datenum
+
+	column DOW
+		dataType: string
+		lineageTag: 560cda6c-6822-4b81-a34f-6331c8d87edf
+		sourceColumn: DOW
+		sortByColumn: DOWint
+
+	column DOWint
+		dataType: int64
+		lineageTag: f1de4920-eb23-44b8-8cb1-6b4d8366816a
+		sourceColumn: DOWint
+
+	column Year
+		dataType: int64
+		lineageTag: add2990a-b810-486a-8959-1201805d0007
+		sourceColumn: Year
+
+	column Month
+		dataType: int64
+		lineageTag: 8e357428-1e8e-473d-9218-b5dbefd08e5a
+		sourceColumn: Month
+
+	column DOM
+		dataType: int64
+		lineageTag: 5fa7a922-7287-4b58-b906-dce162905505
+		sourceColumn: DOM
+
+	column MonthAbbr
+		dataType: string
+		lineageTag: a94f32ab-498a-4dc5-ac67-b853fe8fbe9e
+		sourceColumn: MonthAbbr
+		sortByColumn: Month
+
+	column DOY
+		dataType: int64
+		lineageTag: fee8408e-3745-4324-8c76-fa4a1693ab32
+		sourceColumn: DOY
+
+	column NumHolidays
+		dataType: int64
+		lineageTag: b27aa47b-433d-4493-b24f-a26d16f777db
+		sourceColumn: NumHolidays
+
+	column HolidayName
+		dataType: string
+		lineageTag: 43feeb9f-6e59-4954-ad73-b54f4a9dd852
+		sourceColumn: HolidayName
+
+	column HolidayType
+		dataType: string
+		lineageTag: 4a695b31-39b0-4478-8ed7-fcc433f960c4
+		sourceColumn: HolidayType
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 6da6511c-d478-45bd-bc08-41540b2adcbd
+		sourceColumn: Year Month
+		sortByColumn: YearMonthKey
+
+	column YearMonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 1c3fd6b0-8b2d-46d6-997b-01c48e2ebede
+		sourceColumn: YearMonthKey
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Calendar.tsv", {{"Date", type date}, {"ISO", type text}, {"datenum", Int64.Type}, {"DOW", type text}, {"DOWint", Int64.Type}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"DOM", Int64.Type}, {"MonthAbbr", type text}, {"DOY", Int64.Type}, {"NumHolidays", Int64.Type}, {"HolidayName", type text}, {"HolidayType", type text}}),
+				    YearMonth = Table.AddColumn(Source, "Year Month", each Text.From([Year]) & "-" & Text.PadStart(Text.From([Month]), 2, "0"), type text),
+				    YearMonthKey = Table.AddColumn(YearMonth, "YearMonthKey", each [Year] * 100 + [Month], Int64.Type)
+				in
+				    YearMonthKey
+

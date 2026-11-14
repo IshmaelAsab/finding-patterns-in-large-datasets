@@ -1,0 +1,1474 @@
+[
+  {
+    "table": "_Measures",
+    "measure": "Active Subscribers",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Subscribers still active at the data cut-off (IsActive = 1).",
+    "expression": "SUM ( Subscribers[IsActive] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Customers",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Distinct known customers with orders (excludes anonymous CustomerId 0).",
+    "expression": "CALCULATE ( DISTINCTCOUNT ( Orders[CustomerId] ), KEEPFILTERS ( Orders[CustomerId] <> 0 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Data As-Of",
+    "display_folder": "00 Base",
+    "format_string": "",
+    "description": "Data currency label for page footers.",
+    "expression": "\"Orders to \" & FORMAT ( [Last Order Date], \"d mmm yyyy\" ) & \"  ·  Subscribers to \" & FORMAT ( [Last Start Date], \"d mmm yyyy\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Households",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Distinct households of known customers who ordered in the current context (blank household from anonymous orders excluded).",
+    "expression": "COUNTROWS ( FILTER ( SUMMARIZE ( Orders, Customers[HouseholdId] ), NOT ISBLANK ( Customers[HouseholdId] ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Last Order Date",
+    "display_folder": "00 Base",
+    "format_string": "dd mmm yyyy",
+    "description": "Latest order date in the data; guards time intelligence.",
+    "expression": "CALCULATE ( MAX ( Orders[OrderDate] ), REMOVEFILTERS () )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Last Start Date",
+    "display_folder": "00 Base",
+    "format_string": "dd mmm yyyy",
+    "description": "Latest subscriber start date in the data.",
+    "expression": "CALCULATE ( MAX ( Subscribers[StartDate] ), REMOVEFILTERS () )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Order Lines",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Number of order lines.",
+    "expression": "COUNTROWS ( OrderLines )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Orders",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Number of orders.",
+    "expression": "COUNTROWS ( Orders )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Revenue",
+    "display_folder": "00 Base",
+    "format_string": "\"£\"#,0",
+    "description": "Sum of order totals (Orders[TotalPrice]).",
+    "expression": "SUM ( Orders[TotalPrice] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stops",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Subscribers with a recorded stop (StopType present), dated by StartDate.",
+    "expression": "CALCULATE ( COUNTROWS ( Subscribers ), KEEPFILTERS ( NOT ISBLANK ( Subscribers[StopType] ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stops by Stop Date",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Stops dated by StopDate (inactive Calendar relationship).",
+    "expression": "CALCULATE ( [Stops], USERELATIONSHIP ( Subscribers[StopDate], Calendar[Date] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Subscriber Starts",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Subscribers (one row per start); dated by StartDate.",
+    "expression": "COUNTROWS ( Subscribers )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Units",
+    "display_folder": "00 Base",
+    "format_string": "#,0",
+    "description": "Units ordered (Orders[NumUnits]).",
+    "expression": "SUM ( Orders[NumUnits] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Churn",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Churn lookup page sentence.",
+    "expression": "\"The \" & [Selected Churn Key] & \" lookup trained on 2004 predicts a \" & FORMAT ( [Predicted Stop Rate (Selected Key)], \"0.0%\" ) & \" first-year stop rate for 2005 starts (actual \" & FORMAT ( [Stop Rate Test], \"0.0%\" ) & \") and ranks risk with AUC \" & FORMAT ( [AUC (Selected Key)], \"0.000\" ) & \".\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Executive",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Executive summary sentence.",
+    "expression": "\"Revenue £\" & FORMAT ( CALCULATE ( [Revenue], REMOVEFILTERS () ) / 1000000, \"#,0.0\" ) & \"M from \" & FORMAT ( CALCULATE ( [Orders], REMOVEFILTERS () ), \"#,0\" ) & \" orders; first-year stop rate \" & FORMAT ( [Overall Stop Rate Train], \"0.0%\" ) & \" for 2004 starts. Best single-attribute churn model: \" & [Best Single-Key] & \" (AUC \" & FORMAT ( [Best Single-Key AUC], \"0.000\" ) & \").\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Hypotheses",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Hypothesis scorecard sentence.",
+    "expression": "FORMAT ( [Hypotheses Supported], \"0\" ) & \" of \" & FORMAT ( [Hypotheses Tested], \"0\" ) & \" hypotheses supported, \" & FORMAT ( [Hypotheses Partly Supported], \"0\" ) & \" partly supported, \" & FORMAT ( [Hypotheses Rejected], \"0\" ) & \" rejected under rules fixed before the analysis.\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Look-Alike",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Look-alike page sentence for the selected target zip.",
+    "expression": "VAR g = [Target Penetration Gap]\nRETURN \"Zip \" & [Target Zip Code] & \": penetration \" & FORMAT ( [Target Penetration], \"0.00%\" ) & \" vs \" & FORMAT ( [Target Neighbour Penetration (k=5)], \"0.00%\" ) & \" implied by its 5 nearest look-alikes — \" & IF ( g < 0, \"under-penetrated: a growth prospect.\", \"at or above its look-alike potential.\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Order Value",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Order value page sentence.",
+    "expression": "\"Average order value rose \" & FORMAT ( [AOV LfL Growth %], \"0.0%\" ) & \" Jan-Sep 2016 vs 2015; the \" & SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ) & \" lookup is off by \" & FORMAT ( [AOV Prediction Bias %], \"+0.0%;-0.0%\" ) & \" because value is drifting upward.\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Profiling",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Product profiling page sentence.",
+    "expression": "\"The pre-2016 lookup predicts each zip's 2016 dominant product group correctly in \" & FORMAT ( [Profiling Accuracy], \"0.0%\" ) & \" of \" & FORMAT ( [Profiling Zips Scored], \"#,0\" ) & \" zips (baseline \" & FORMAT ( [Profiling Majority Baseline], \"0.0%\" ) & \", kappa \" & FORMAT ( [Profiling Kappa], \"0.00\" ) & \").\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Prospects",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Look-alike prospects sentence (Python results).",
+    "expression": "FORMAT ( [Prospect Zips], \"#,0\" ) & \" prospect zips (\" & FORMAT ( [Prospect Share], \"0.0%\" ) & \" of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add \" & FORMAT ( [Households At Stake], \"#,0\" ) & \" ordering households.\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Retention Plan",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Retention plan sentence (Python segment scores).",
+    "expression": "\"Contact \" & FORMAT ( [Segments To Contact], \"0\" ) & \" of \" & FORMAT ( [Retention Segments], \"0\" ) & \" segments (\" & FORMAT ( [Contact Share of Starts], \"0%\" ) & \" of new starts): realised net value \" & FORMAT ( [Realised Net Value (Contact Plan)], \"£#,0;-£#,0\" ) & \" on 2005 starts at a £20 offer and 20% save rate.\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Targeting",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Retention targeting page sentence.",
+    "expression": "\"Contacting the riskiest \" & FORMAT ( [Contact % Value], \"0%\" ) & \" of new starts reaches \" & FORMAT ( [Stoppers Reached (Model)], \"#,0\" ) & \" would-be stoppers (\" & FORMAT ( [Targeting Lift], \"0.00\" ) & \"x random) for a net value of \" & FORMAT ( [Net Value (Model)], \"£#,0;-£#,0\" ) & \".\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Avg College Share",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.0%",
+    "description": "Household-weighted average share of adults with a bachelor's degree or more (eligible zips).",
+    "expression": "DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[pctBachelorsormore] ), [Census Households] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Avg Median HH Income",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "\"£\"#,0",
+    "description": "Household-weighted average of zip median household income (eligible zips).",
+    "expression": "DIVIDE ( SUMX ( FILTER ( ZipCensus, ZipCensus[IsEligible] = 1 ), ZipCensus[TotHHs] * ZipCensus[MedianHHInc] ), [Census Households] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Census Households",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "#,0",
+    "description": "Census households (TotHHs) in eligible zips (>= 1,000 households).",
+    "expression": "CALCULATE ( SUM ( ZipCensus[TotHHs] ), KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "College Mean (LA)",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.00%",
+    "description": "Mean college share over the look-alike set.",
+    "expression": "CALCULATE ( AVERAGE ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "College SD (LA)",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.00%",
+    "description": "Sample standard deviation of college share over the look-alike set.",
+    "expression": "CALCULATE ( STDEV.S ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "College Z",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.00",
+    "description": "z-score of the zip's college share within the look-alike set (from ZipCensus[LA College Z]).",
+    "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA College Z] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Household Penetration",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.000%",
+    "description": "Ordering households / census households (pattern 1). Meaningful per zip.",
+    "expression": "DIVIDE ( [Ordering Households], [Census Households] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Income Mean (LA)",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "\"£\"#,0",
+    "description": "Mean median household income over the look-alike set (pattern 4, block 1).",
+    "expression": "CALCULATE ( AVERAGEX ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Income SD (LA)",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "\"£\"#,0",
+    "description": "Sample standard deviation of median household income over the look-alike set.",
+    "expression": "CALCULATE ( STDEVX.S ( ZipCensus, CONVERT ( ZipCensus[MedianHHInc], DOUBLE ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Income Z",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.00",
+    "description": "z-score of the zip's median household income within the look-alike set (from ZipCensus[LA Income Z]).",
+    "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Income Z] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Look-Alike Zips",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "#,0",
+    "description": "Eligible zips with at least one ordering household: the look-alike model set (oz).",
+    "expression": "CALCULATE ( SUM ( ZipCensus[Is Look-Alike Set] ), REMOVEFILTERS ( ZipCensus ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Ordering Households",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "#,0",
+    "description": "Distinct households that ordered, restricted to orders from eligible census zips (pattern 1).",
+    "expression": "CALCULATE ( [Households], KEEPFILTERS ( ZipCensus[IsEligible] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Penetration Rank",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "#,0",
+    "description": "All-time penetration rank of the zip in the look-alike set (1 = highest; from ZipCensus[LA Rank]).",
+    "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Rank] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Penetration Tertile",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0",
+    "description": "NTILE(3) all-time penetration tier (1 = highest third; pattern 2; from ZipCensus[LA Tertile]).",
+    "expression": "IF ( HASONEVALUE ( ZipCensus[zcta5] ), SELECTEDVALUE ( ZipCensus[LA Tertile] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Raw Distance to Target",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "#,0.00",
+    "description": "Unscaled Euclidean distance on income and college share to the target zip (pattern 3; income dominates).",
+    "expression": "VAR t = [Target Zip Code]\nVAR ti = CONVERT ( CALCULATE ( MAX ( ZipCensus[MedianHHInc] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t ), DOUBLE )\nVAR tc = CALCULATE ( MAX ( ZipCensus[pctBachelorsormore] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nRETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && SELECTEDVALUE ( ZipCensus[Is Look-Alike Set] ) = 1, SQRT ( ( CONVERT ( SELECTEDVALUE ( ZipCensus[MedianHHInc] ), DOUBLE ) - ti ) ^ 2 + ( SELECTEDVALUE ( ZipCensus[pctBachelorsormore] ) - tc ) ^ 2 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Target Neighbour Penetration (k=5)",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.000%",
+    "description": "Average penetration of the 5 nearest look-alike zips to the target on z-scored income and college share, excluding the target (pattern 4, block 3).",
+    "expression": "VAR t = [Target Zip Code]\nVAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR oz = CALCULATETABLE ( SELECTCOLUMNS ( FILTER ( ZipCensus, NOT ISBLANK ( ZipCensus[LA Income Z] ) && NOT ISBLANK ( ZipCensus[LA College Z] ) ), \"@zip\", ZipCensus[zcta5], \"@pen\", ZipCensus[LA Penetration], \"@d\", SQRT ( ( ZipCensus[LA Income Z] - tz ) ^ 2 + ( ZipCensus[LA College Z] - tc ) ^ 2 ) ), REMOVEFILTERS ( ZipCensus ), ZipCensus[Is Look-Alike Set] = 1, ZipCensus[zcta5] <> t )\nVAR nn = TOPN ( 5, oz, [@d], ASC, [@zip], ASC )\nRETURN IF ( NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), AVERAGEX ( nn, [@pen] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Target Penetration",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.000%",
+    "description": "All-time household penetration of the selected target zip.",
+    "expression": "VAR t = [Target Zip Code]\nRETURN CALCULATE ( MAX ( ZipCensus[LA Penetration] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Target Penetration Gap",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "+0.000%;-0.000%;0.000%",
+    "description": "Target observed penetration minus neighbour-implied penetration (negative = under-penetrated, a prospect).",
+    "expression": "[Target Penetration] - [Target Neighbour Penetration (k=5)]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Target Zip Code",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "",
+    "description": "Selected look-alike target zip (default 10021, the reference's best zip).",
+    "expression": "SELECTEDVALUE ( 'Target Zip'[Target Zip], \"10021\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Z Distance to Target",
+    "display_folder": "02 Market Look-Alike",
+    "format_string": "0.000",
+    "description": "Euclidean distance on z-scored income and college share to the target zip (pattern 4).",
+    "expression": "VAR t = [Target Zip Code]\nVAR tz = CALCULATE ( MAX ( ZipCensus[LA Income Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR tc = CALCULATE ( MAX ( ZipCensus[LA College Z] ), REMOVEFILTERS ( ZipCensus ), ZipCensus[zcta5] = t )\nVAR iz = SELECTEDVALUE ( ZipCensus[LA Income Z] )\nVAR cz = SELECTEDVALUE ( ZipCensus[LA College Z] )\nRETURN IF ( HASONEVALUE ( ZipCensus[zcta5] ) && NOT ISBLANK ( iz ) && NOT ISBLANK ( cz ) && NOT ISBLANK ( tz ) && NOT ISBLANK ( tc ), SQRT ( ( iz - tz ) ^ 2 + ( cz - tc ) ^ 2 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Binary Accuracy",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Accuracy of the pre-2016 BOOK / Not-BOOK lookup on 2016 zips (pattern 7).",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), \"@act\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Binary Balanced Accuracy",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Mean of BOOK and Not-BOOK recall for the binary lookup (for H4).",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 ), \"@act\", CALCULATE ( [Dominant Binary Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 ) ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ), \"@hit\", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )\nRETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Confusion Row %",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Confusion cell as a share of its predicted-group row (precision on the diagonal).",
+    "expression": "DIVIDE ( [Confusion Zips], CALCULATE ( [Confusion Zips], REMOVEFILTERS ( 'Actual Group' ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Confusion Zips",
+    "display_folder": "03 Product Profiling",
+    "format_string": "#,0",
+    "description": "Zips with the selected predicted group (rows, 'Predicted Group') and actual group (columns, 'Actual Group'): the classification matrix of pattern 6.",
+    "expression": "VAR pg = SELECTEDVALUE ( 'Predicted Group'[Predicted Group] )\nVAR ag = SELECTEDVALUE ( 'Actual Group'[Actual Group] )\nVAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN COUNTROWS ( FILTER ( s, ( ISBLANK ( pg ) || [@pred] = pg ) && ( ISBLANK ( ag ) || [@act] = ag ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Dominant Binary Group",
+    "display_folder": "03 Product Profiling",
+    "format_string": "",
+    "description": "BOOK vs Not-BOOK by profiled lines; ties go to BOOK (pattern 7).",
+    "expression": "VAR b = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] = \"BOOK\" ) )\nVAR nb = CALCULATE ( [Profiled Lines], KEEPFILTERS ( Products[GroupName] <> \"BOOK\" ) )\nRETURN IF ( b + nb > 0, IF ( b >= nb, \"BOOK\", \"Not-BOOK\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Dominant Group",
+    "display_folder": "03 Product Profiling",
+    "format_string": "",
+    "description": "Most popular product group by profiled lines in the current context; ties go to the alphabetically first group (pattern 5).",
+    "expression": "VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), \"@n\", [Profiled Lines] )\nVAR top1 = TOPN ( 1, FILTER ( t, [@n] > 0 ), [@n], DESC, Products[GroupName], ASC )\nRETURN MAXX ( top1, Products[GroupName] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Dominant Group 2016",
+    "display_folder": "03 Product Profiling",
+    "format_string": "",
+    "description": "Dominant product group from 2016 orders: the actual outcome (pattern 6).",
+    "expression": "CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] >= 2016 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Dominant Group Pre-2016",
+    "display_folder": "03 Product Profiling",
+    "format_string": "",
+    "description": "Dominant product group from orders before 2016: the profiling lookup (pattern 6).",
+    "expression": "CALCULATE ( [Dominant Group], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] < 2016 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Dominant Group Share",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Share of profiled lines taken by the dominant group.",
+    "expression": "VAR t = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Products[GroupName] ), KEEPFILTERS ( Products[IsProfiled] = 1 ) ), \"@n\", [Profiled Lines] )\nRETURN DIVIDE ( MAXX ( t, [@n] ), SUMX ( t, [@n] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Group Line Share",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Share of profiled lines in the current product group(s).",
+    "expression": "DIVIDE ( [Profiled Lines], CALCULATE ( [Profiled Lines], REMOVEFILTERS ( Products ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiled Lines",
+    "display_folder": "03 Product Profiling",
+    "format_string": "#,0",
+    "description": "Order lines in profiled product groups (excludes FREEBIE and #N/A).",
+    "expression": "CALCULATE ( COUNTROWS ( OrderLines ), KEEPFILTERS ( Products[IsProfiled] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiling Accuracy",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Share of scored zips whose pre-2016 dominant group equals the 2016 dominant group.",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nRETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), COUNTROWS ( s ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiling Balanced Accuracy",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Average recall over the actual 2016 dominant groups present (for H4).",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ), \"@hit\", SUMX ( CURRENTGROUP (), IF ( [@pred] = [@act], 1, 0 ) ) )\nRETURN AVERAGEX ( g, DIVIDE ( [@hit], [@k] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiling Kappa",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.000",
+    "description": "Cohen's kappa of the pre-2016 lookup vs 2016 actual dominant group.",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR n = COUNTROWS ( s )\nVAR po = DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = [@act] ) ), n )\nVAR pe = SUMX ( ALL ( 'Predicted Group'[Predicted Group] ), VAR g = 'Predicted Group'[Predicted Group] RETURN DIVIDE ( COUNTROWS ( FILTER ( s, [@pred] = g ) ), n ) * DIVIDE ( COUNTROWS ( FILTER ( s, [@act] = g ) ), n ) )\nRETURN DIVIDE ( po - pe, 1 - pe )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiling Majority Baseline",
+    "display_folder": "03 Product Profiling",
+    "format_string": "0.0%",
+    "description": "Accuracy of always predicting the most common 2016 dominant group (baseline for H3).",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = FILTER ( ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] ), NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) )\nVAR g = GROUPBY ( s, [@act], \"@k\", COUNTX ( CURRENTGROUP (), 1 ) )\nRETURN DIVIDE ( MAXX ( g, [@k] ), COUNTROWS ( s ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Profiling Zips Scored",
+    "display_folder": "03 Product Profiling",
+    "format_string": "#,0",
+    "description": "Zips with both a pre-2016 lookup and a 2016 actual dominant group.",
+    "expression": "VAR z = FILTER ( CALCULATETABLE ( VALUES ( Orders[ZipCode] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ) ), NOT ISBLANK ( Orders[ZipCode] ) )\nVAR s = ADDCOLUMNS ( z, \"@pred\", [Dominant Group Pre-2016], \"@act\", [Dominant Group 2016] )\nRETURN COUNTROWS ( FILTER ( s, NOT ISBLANK ( [@pred] ) && NOT ISBLANK ( [@act] ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average order value = Revenue / Orders.",
+    "expression": "DIVIDE ( [Revenue], [Orders] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Full Year 2015",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average order value for all of 2015 (reference only).",
+    "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2015 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV LfL Growth %",
+    "display_folder": "04 Order Value",
+    "format_string": "+0.0%;-0.0%;0.0%",
+    "description": "Jan-Sep 2016 AOV vs Jan-Sep 2015 AOV (H5).",
+    "expression": "DIVIDE ( [AOV Test] - [AOV Train], [AOV Train] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV PY",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average order value for the same dates one year earlier, limited to dates up to the last order date; blank for future periods.",
+    "expression": "VAR lastD = [Last Order Date]\nVAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )\nRETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [AOV], DATEADD ( d, -1, YEAR ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Prediction Bias %",
+    "display_folder": "04 Order Value",
+    "format_string": "+0.0%;-0.0%;0.0%",
+    "description": "(Predicted - actual) / actual for the selected lookup; negative = under-prediction caused by drift.",
+    "expression": "DIVIDE ( [Predicted AOV (Selected Key)] - [Actual AOV (Selected Key)], [Actual AOV (Selected Key)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Test",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average order value Jan-Sep 2016 (test window): the actual the lookup models are scored against.",
+    "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Train",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average order value Jan-Sep 2015 (training window).",
+    "expression": "CALCULATE ( [AOV], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Train (All)",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Training-window AOV ignoring every slicer: the default prediction for unmatched lookup keys.",
+    "expression": "CALCULATE ( [AOV Train], REMOVEFILTERS () )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV YoY %",
+    "display_folder": "04 Order Value",
+    "format_string": "+0.0%;-0.0%;0.0%",
+    "description": "Average order value growth vs same period last year (non-stationarity, pattern 10).",
+    "expression": "VAR py = [AOV PY]\nRETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [AOV] - py, py ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Actual AOV (Selected Key)",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Actual test-window AOV over the score set of the selected lookup.",
+    "expression": "IF ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ) = \"Channel x Payment x Gender\", [AOV Test (Known Customer)], [AOV Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Orders Test",
+    "display_folder": "04 Order Value",
+    "format_string": "#,0",
+    "description": "Orders in the test window Jan-Sep 2016.",
+    "expression": "CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Orders Train",
+    "display_folder": "04 Order Value",
+    "format_string": "#,0",
+    "description": "Orders in the training window Jan-Sep 2015 (decision OQ-09).",
+    "expression": "CALCULATE ( [Orders], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[IsJanSep] ), Orders[OrderYear] = 2015, Orders[IsJanSep] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Predicted AOV (Selected Key)",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted test-window order value for the lookup chosen in 'Order Lookup Key' (default Overall).",
+    "expression": "SWITCH ( SELECTEDVALUE ( 'Order Lookup Key'[Order Key], \"Overall\" ),\n    \"Overall\", IF ( [Orders Test] > 0, [AOV Train (All)] ),\n    \"State\", [Pred AOV - State],\n    \"ZipCode\", [Pred AOV - ZipCode],\n    \"Channel\", [Pred AOV - Channel],\n    \"Month\", [Pred AOV - Month],\n    \"PaymentType\", [Pred AOV - PaymentType],\n    \"Month x ZipCode\", [Pred AOV - Month x ZipCode],\n    \"Channel x Payment x Gender\", [Pred AOV - Channel x Payment x Gender]\n)"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Revenue PY",
+    "display_folder": "04 Order Value",
+    "format_string": "\"£\"#,0",
+    "description": "Revenue for the same dates one year earlier, limited to dates up to the last order date (so a part year compares like-for-like); blank for future periods.",
+    "expression": "VAR lastD = [Last Order Date]\nVAR d = FILTER ( VALUES ( Calendar[Date] ), Calendar[Date] <= lastD )\nRETURN IF ( MIN ( Calendar[Date] ) <= lastD, CALCULATE ( [Revenue], DATEADD ( d, -1, YEAR ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Revenue YoY %",
+    "display_folder": "04 Order Value",
+    "format_string": "+0.0%;-0.0%;0.0%",
+    "description": "Revenue growth vs same period last year.",
+    "expression": "VAR py = [Revenue PY]\nRETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [Revenue] - py, py ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AOV Test (Known Customer)",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Actual test AOV over the pattern-12 score set (known customer and campaign).",
+    "expression": "CALCULATE ( [AOV Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Orders Test (Known Customer)",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "#,0",
+    "description": "Test-window orders with a known customer and campaign: the score set of the Channel x Payment x Gender model (pattern 12 inner joins).",
+    "expression": "CALCULATE ( [Orders Test], KEEPFILTERS ( Orders[CustomerId] <> 0 ), KEEPFILTERS ( NOT ISBLANK ( Campaigns[Channel] ) ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - Channel",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using a campaign Channel lookup (pattern 9).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Campaigns[Channel] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Campaigns[Channel] RETURN CALCULATE ( [Orders Test], Campaigns[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Campaigns[Channel] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - Channel x Payment x Gender",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value using a Channel x PaymentType x Gender lookup over orders with a known customer (pattern 12).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1, KEEPFILTERS ( Orders[CustomerId] <> 0 ) ), Campaigns[Channel], Orders[PaymentType], Customers[Gender] )\nVAR TT = FILTER ( T, NOT ISBLANK ( Campaigns[Channel] ) )\nRETURN DIVIDE ( SUMX ( TT, VAR c = Campaigns[Channel] VAR p = Orders[PaymentType] VAR g = Customers[Gender] RETURN CALCULATE ( [Orders Test (Known Customer)], Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ) * IF ( ISBLANK ( p ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[CustomerId] <> 0, Campaigns[Channel] = c, Orders[PaymentType] = p, Customers[Gender] = g ), dflt ) ) ), [Orders Test (Known Customer)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - Month",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using an order-month lookup (pattern 9).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[OrderMonth] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = k ) * COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = k ), dflt ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - Month x ZipCode",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using a two-way Month x ZipCode lookup (pattern 9, block 7; pattern 11).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[OrderMonth], Orders[ZipCode] )\nRETURN DIVIDE ( SUMX ( T, VAR m = Orders[OrderMonth] VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[OrderMonth] = m, Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[OrderMonth] = m, Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - PaymentType",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using a PaymentType lookup (pattern 9).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[PaymentType] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[PaymentType] RETURN CALCULATE ( [Orders Test], Orders[PaymentType] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[PaymentType] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - State",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using a State lookup trained on Jan-Sep 2015, default for unmatched or blank State (pattern 8).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[State] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[State] RETURN CALCULATE ( [Orders Test], Orders[State] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[State] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred AOV - ZipCode",
+    "display_folder": "04 Order Value\\By Key",
+    "format_string": "\"£\"#,0.00",
+    "description": "Average predicted order value of test orders using a ZipCode lookup (pattern 9).",
+    "expression": "VAR dflt = [AOV Train (All)]\nVAR T = SUMMARIZE ( CALCULATETABLE ( Orders, REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Orders[OrderYear], Orders[OrderMonth], Orders[IsJanSep] ), Orders[OrderYear] = 2016, Orders[IsJanSep] = 1 ), Orders[ZipCode] )\nRETURN DIVIDE ( SUMX ( T, VAR k = Orders[ZipCode] RETURN CALCULATE ( [Orders Test], Orders[ZipCode] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [AOV Train], REMOVEFILTERS (), Orders[ZipCode] = k ), dflt ) ) ), [Orders Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC (Selected Key)",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the selected lookup.",
+    "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [AUC - Channel], \"Market\", [AUC - Market], \"RatePlan\", [AUC - RatePlan], \"MonthlyFee\", [AUC - MonthlyFee], \"Start Month\", [AUC - Start Month] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Best Single-Key",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "",
+    "description": "Attribute whose lookup has the highest out-of-time AUC.",
+    "expression": "VAR t = { ( \"Channel\", [AUC - Channel] ), ( \"Market\", [AUC - Market] ), ( \"RatePlan\", [AUC - RatePlan] ), ( \"MonthlyFee\", [AUC - MonthlyFee] ), ( \"Start Month\", [AUC - Start Month] ) }\nRETURN MAXX ( TOPN ( 1, t, [Value2], DESC ), [Value1] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Best Single-Key AUC",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.0000",
+    "description": "Highest out-of-time AUC across the five single-attribute lookups (H7).",
+    "expression": "MAX ( MAX ( MAX ( [AUC - Channel], [AUC - Market] ), MAX ( [AUC - RatePlan], [AUC - MonthlyFee] ) ), [AUC - Start Month] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Calibration Gap (Selected Key)",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "+0.00%;-0.00%;0.00%",
+    "description": "Predicted minus actual 2005 first-year stop rate for the selected lookup.",
+    "expression": "[Predicted Stop Rate (Selected Key)] - [Stop Rate Test]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "First-Year Stop Rate",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.00%",
+    "description": "First-year stops / starts in the current context (pattern 13).",
+    "expression": "DIVIDE ( [First-Year Stops], [Subscriber Starts] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "First-Year Stops",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "#,0",
+    "description": "Subscribers who stopped within 365 days of starting (Tenure < 365 and StopType present).",
+    "expression": "SUM ( Subscribers[Is1YrStop] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "First-Year Stops Test",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "#,0",
+    "description": "First-year stops among 2005 starts.",
+    "expression": "CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Overall Stop Rate Train",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.00%",
+    "description": "2004 first-year stop rate ignoring every slicer: the default prediction for unmatched keys.",
+    "expression": "CALCULATE ( [Stop Rate Train], REMOVEFILTERS () )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Predicted Stop Rate (Selected Key)",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.00%",
+    "description": "Predicted 2005 first-year stop rate from the selected 2004 lookup.",
+    "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [Pred Stop Rate - Channel], \"Market\", [Pred Stop Rate - Market], \"RatePlan\", [Pred Stop Rate - RatePlan], \"MonthlyFee\", [Pred Stop Rate - MonthlyFee], \"Start Month\", [Pred Stop Rate - Start Month] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Selected Churn Key",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "",
+    "description": "Lookup attribute chosen in 'Churn Lookup Key' (default Channel).",
+    "expression": "SELECTEDVALUE ( 'Churn Lookup Key'[Lookup Key], \"Channel\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Starts Test",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "#,0",
+    "description": "Subscriber starts in 2005 (score set).",
+    "expression": "CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Starts Train",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "#,0",
+    "description": "Subscriber starts in 2004 (model set).",
+    "expression": "CALCULATE ( [Subscriber Starts], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stop Rate Test",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.00%",
+    "description": "Actual first-year stop rate of 2005 starts.",
+    "expression": "DIVIDE ( [First-Year Stops Test], [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stop Rate Train",
+    "display_folder": "05 Churn Lookup",
+    "format_string": "0.00%",
+    "description": "First-year stop rate of 2004 starts (model set).",
+    "expression": "CALCULATE ( [First-Year Stop Rate], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC - Channel",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC (Mann-Whitney, ties = 1/2) of the Channel lookup on 2005 starts (patterns 18-19).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC - Market",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the Market lookup on 2005 starts.",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC - MonthlyFee",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the MonthlyFee lookup on 2005 starts.",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC - RatePlan",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the RatePlan lookup on 2005 starts.",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "AUC - Start Month",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the start-month lookup on 2005 starts.",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nVAR P = SUMX ( T, [@p] )\nVAR N = SUMX ( T, [@t] - [@p] )\nRETURN DIVIDE ( SUMX ( T, VAR si = [@s] RETURN ( [@t] - [@p] ) * ( SUMX ( FILTER ( T, [@s] > si ), [@p] ) + 0.5 * SUMX ( FILTER ( T, [@s] = si ), [@p] ) ) ), P * N )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred Stop Rate - Channel",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.00%",
+    "description": "Predicted first-year stop rate of 2005 starts from a 2004 Channel lookup (pattern 13-14).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Channel] RETURN CALCULATE ( [Starts Test], Subscribers[Channel] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred Stop Rate - Market",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.00%",
+    "description": "Predicted first-year stop rate of 2005 starts from a 2004 Market lookup (pattern 14).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[Market] RETURN CALCULATE ( [Starts Test], Subscribers[Market] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred Stop Rate - MonthlyFee",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.00%",
+    "description": "Predicted first-year stop rate of 2005 starts from a 2004 MonthlyFee lookup (pattern 14).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[MonthlyFee] RETURN CALCULATE ( [Starts Test], Subscribers[MonthlyFee] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred Stop Rate - RatePlan",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.00%",
+    "description": "Predicted first-year stop rate of 2005 starts from a 2004 RatePlan lookup (pattern 14).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[RatePlan] RETURN CALCULATE ( [Starts Test], Subscribers[RatePlan] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Pred Stop Rate - Start Month",
+    "display_folder": "05 Churn Lookup\\By Key",
+    "format_string": "0.00%",
+    "description": "Predicted first-year stop rate of 2005 starts from a 2004 start-month lookup (pattern 17).",
+    "expression": "VAR dflt = [Overall Stop Rate Train]\nVAR T = CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 )\nRETURN DIVIDE ( SUMX ( T, VAR k = Subscribers[StartMonth] RETURN CALCULATE ( [Starts Test], Subscribers[StartMonth] = k ) * IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ) ), [Starts Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Likelihood Ratio",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "0.000",
+    "description": "Segment odds / overall odds: how much the attribute value shifts stop risk (pattern 24).",
+    "expression": "DIVIDE ( [Stop Odds (Train)], [Overall Odds (Train)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "NB Predicted Odds (Market x Channel)",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "0.0000",
+    "description": "Naive Bayes odds for one Market x Channel cell: odds(market) x odds(channel) / overall odds (pattern 25).",
+    "expression": "IF ( HASONEVALUE ( Subscribers[Market] ) && HASONEVALUE ( Subscribers[Channel] ),\n    VAR m = SELECTEDVALUE ( Subscribers[Market] )\n    VAR c = SELECTEDVALUE ( Subscribers[Channel] )\n    VAR om = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Market] = m )\n    VAR oc = CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS (), Subscribers[Channel] = c )\n    RETURN DIVIDE ( om * oc, [Overall Odds (Train)] )\n)"
+  },
+  {
+    "table": "_Measures",
+    "measure": "NB Predicted Probability (Market x Channel)",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "0.00%",
+    "description": "Naive Bayes probability for the cell: odds / (1 + odds).",
+    "expression": "VAR o = [NB Predicted Odds (Market x Channel)]\nRETURN IF ( NOT ISBLANK ( o ), DIVIDE ( o, 1 + o ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "NB Residual (Market x Channel)",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "+0.00%;-0.00%;0.00%",
+    "description": "Actual 2004 cell stop rate minus Naive Bayes probability; large values flag interaction (dependence) between Market and Channel.",
+    "expression": "VAR p = [NB Predicted Probability (Market x Channel)]\nRETURN IF ( NOT ISBLANK ( p ), [Stop Rate Train] - p )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Non-Stops Train",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "#,0",
+    "description": "2004 starts without a first-year stop.",
+    "expression": "[Starts Train] - [Stops Train]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Overall Odds (Train)",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "0.0000",
+    "description": "Odds of a first-year stop for all 2004 starts.",
+    "expression": "CALCULATE ( [Stop Odds (Train)], REMOVEFILTERS () )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stop Odds (Train)",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "0.0000",
+    "description": "Odds of a first-year stop among 2004 starts in the current context: p / (1 - p) (pattern 23).",
+    "expression": "VAR p = [Stop Rate Train]\nRETURN DIVIDE ( p, 1 - p )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stops Train",
+    "display_folder": "06 Bayesian Evidence",
+    "format_string": "#,0",
+    "description": "First-year stops among 2004 starts.",
+    "expression": "CALCULATE ( [First-Year Stops], REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Largest Cell Share",
+    "display_folder": "07 Robustness",
+    "format_string": "0.0%",
+    "description": "Share of 2004 starts in the single largest lookup cell (concentration, pattern 22).",
+    "expression": "VAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN DIVIDE ( MAXX ( c, [@n] ), SUMX ( c, [@n] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Lookup Cells (Train)",
+    "display_folder": "07 Robustness",
+    "format_string": "#,0",
+    "description": "Market x Channel x MonthlyFee cells among 2004 starts (pattern 21).",
+    "expression": "COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Min Cell Size",
+    "display_folder": "07 Robustness",
+    "format_string": "#,0",
+    "description": "Minimum training rows per lookup cell before falling back (decision OQ-08).",
+    "expression": "500"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Small Cells %",
+    "display_folder": "07 Robustness",
+    "format_string": "0.0%",
+    "description": "Share of lookup cells below the minimum size.",
+    "expression": "DIVIDE ( [Small Cells (Train)], [Lookup Cells (Train)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Small Cells (Train)",
+    "display_folder": "07 Robustness",
+    "format_string": "#,0",
+    "description": "Lookup cells with fewer than [Min Cell Size] 2004 starts.",
+    "expression": "VAR m = [Min Cell Size]\nVAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN COUNTROWS ( FILTER ( c, [@n] < m ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Starts in Small Cells %",
+    "display_folder": "07 Robustness",
+    "format_string": "0.00%",
+    "description": "Share of 2004 starts that sit in lookup cells below the minimum size.",
+    "expression": "VAR m = [Min Cell Size]\nVAR c = ADDCOLUMNS ( CALCULATETABLE ( SUMMARIZE ( Subscribers, Subscribers[Market], Subscribers[Channel], Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2004 ), \"@n\", [Starts Train] )\nRETURN DIVIDE ( SUMX ( FILTER ( c, [@n] < m ), [@n] ), SUMX ( c, [@n] ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Break-even Stop Risk",
+    "display_folder": "08 Targeting",
+    "format_string": "0.0%",
+    "description": "Minimum first-year stop probability at which contacting a subscriber pays back: cost / (save rate x value).",
+    "expression": "DIVIDE ( [Offer Cost Value], [Save Rate Value] * [Value per Saved Subscriber] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Capture Rate (Model)",
+    "display_folder": "08 Targeting",
+    "format_string": "0.0%",
+    "description": "Share of all 2005 first-year stoppers reached by the model at the selected depth (cumulative gains).",
+    "expression": "DIVIDE ( [Stoppers Reached (Model)], [First-Year Stops Test] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Contact % Value",
+    "display_folder": "08 Targeting",
+    "format_string": "0%",
+    "description": "Selected share of 2005 starts to contact (default 20%).",
+    "expression": "SELECTEDVALUE ( 'Contact %'[Contact %], 0.2 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Contacted",
+    "display_folder": "08 Targeting",
+    "format_string": "#,0",
+    "description": "Number of 2005 starts contacted = Contact % x starts.",
+    "expression": "ROUND ( [Contact % Value] * [Starts Test], 0 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Expected Saves (Model)",
+    "display_folder": "08 Targeting",
+    "format_string": "#,0",
+    "description": "Stoppers reached x save rate.",
+    "expression": "[Stoppers Reached (Model)] * [Save Rate Value]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Net Value (Model)",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Value saved minus programme cost when targeting with the selected lookup.",
+    "expression": "[Value Saved (Model)] - [Programme Cost]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Net Value (Random)",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Net value if the same number of starts were contacted at random.",
+    "expression": "[Stoppers Reached (Random)] * [Save Rate Value] * [Value per Saved Subscriber] - [Programme Cost]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Offer Cost Value",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0",
+    "description": "Selected cost per retention offer (default £20).",
+    "expression": "SELECTEDVALUE ( 'Offer Cost'[Offer Cost], 20 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Programme Cost",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0",
+    "description": "Contacted x offer cost.",
+    "expression": "[Contacted] * [Offer Cost Value]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Save Rate Value",
+    "display_folder": "08 Targeting",
+    "format_string": "0.0%",
+    "description": "Selected share of contacted would-be stoppers retained (default 20%).",
+    "expression": "SELECTEDVALUE ( 'Save Rate'[Save Rate], 0.2 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stoppers Reached (Model)",
+    "display_folder": "08 Targeting",
+    "format_string": "#,0",
+    "description": "Stoppers reached by contacting the highest-risk starts according to the selected lookup.",
+    "expression": "SWITCH ( [Selected Churn Key], \"Channel\", [Reached - Channel], \"Market\", [Reached - Market], \"RatePlan\", [Reached - RatePlan], \"MonthlyFee\", [Reached - MonthlyFee], \"Start Month\", [Reached - Start Month] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Stoppers Reached (Random)",
+    "display_folder": "08 Targeting",
+    "format_string": "#,0",
+    "description": "Expected stoppers reached if contacts were chosen at random.",
+    "expression": "[Contacted] * [Stop Rate Test]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Targeting Lift",
+    "display_folder": "08 Targeting",
+    "format_string": "0.00x",
+    "description": "Stoppers reached by the model / by random contact at the same depth (H11).",
+    "expression": "DIVIDE ( [Stoppers Reached (Model)], [Stoppers Reached (Random)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Value Months Value",
+    "display_folder": "08 Targeting",
+    "format_string": "0",
+    "description": "Selected months of fee that a retained subscriber is worth (default 12).",
+    "expression": "SELECTEDVALUE ( 'Value Months'[Value Months], 12 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Value Saved (Model)",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0",
+    "description": "Expected saves x value per saved subscriber.",
+    "expression": "[Expected Saves (Model)] * [Value per Saved Subscriber]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Value per Saved Subscriber",
+    "display_folder": "08 Targeting",
+    "format_string": "\"£\"#,0",
+    "description": "Value Months x average monthly fee of 2005 first-year stoppers.",
+    "expression": "[Value Months Value] * CALCULATE ( AVERAGE ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005, Subscribers[Is1YrStop] = 1 )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Reached - Channel",
+    "display_folder": "08 Targeting\\By Key",
+    "format_string": "#,0",
+    "description": "2005 first-year stoppers reached when contacting the highest-risk starts by the Channel lookup (ties shared pro rata).",
+    "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Channel] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Channel] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Channel] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Reached - Market",
+    "display_folder": "08 Targeting\\By Key",
+    "format_string": "#,0",
+    "description": "Stoppers reached using the Market lookup.",
+    "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[Market] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[Market] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[Market] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Reached - MonthlyFee",
+    "display_folder": "08 Targeting\\By Key",
+    "format_string": "#,0",
+    "description": "Stoppers reached using the MonthlyFee lookup.",
+    "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[MonthlyFee] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[MonthlyFee] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[MonthlyFee] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Reached - RatePlan",
+    "display_folder": "08 Targeting\\By Key",
+    "format_string": "#,0",
+    "description": "Stoppers reached using the RatePlan lookup.",
+    "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[RatePlan] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[RatePlan] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[RatePlan] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Reached - Start Month",
+    "display_folder": "08 Targeting\\By Key",
+    "format_string": "#,0",
+    "description": "Stoppers reached using the start-month lookup.",
+    "expression": "VAR budget = [Contacted]\nVAR dflt = [Overall Stop Rate Train]\nVAR T = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Subscribers[StartMonth] ), REMOVEFILTERS ( Calendar ), REMOVEFILTERS ( Subscribers[StartYear], Subscribers[ModelSet], Subscribers[ModelSetSort] ), Subscribers[StartYear] = 2005 ), \"@s\", VAR k = Subscribers[StartMonth] RETURN IF ( ISBLANK ( k ), dflt, COALESCE ( CALCULATE ( [Stop Rate Train], REMOVEFILTERS (), Subscribers[StartMonth] = k ), dflt ) ), \"@p\", [First-Year Stops Test], \"@t\", [Starts Test] )\nRETURN SUMX ( T, VAR si = [@s] VAR higherN = SUMX ( FILTER ( T, [@s] > si ), [@t] ) VAR tieN = SUMX ( FILTER ( T, [@s] = si ), [@t] ) VAR takeN = MAX ( 0, MIN ( tieN, budget - higherN ) ) RETURN [@p] * DIVIDE ( takeN, tieN ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Best Model (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Model with the highest out-of-time AUC on the Python leaderboard.",
+    "expression": "VAR t = CALCULATETABLE ( 'Model Results', REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )\nRETURN MAXX ( TOPN ( 1, t, 'Model Results'[Value], DESC ), 'Model Results'[Item] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Best Model AUC (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Highest out-of-time AUC on the Python leaderboard (all models).",
+    "expression": "CALCULATE ( MAX ( 'Model Results'[Value] ), REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Partly Supported",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses that met part of their decision rule.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Partly supported\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Rejected",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses rejected under their decision rule.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Rejected\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Supported",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses whose pre-written decision rule was met.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Supported\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Tested",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses in the Python register (H1-H11).",
+    "expression": "COUNTROWS ( 'Hypothesis Results' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypothesis Evidence",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Evidence text of the selected hypothesis.",
+    "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Evidence] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypothesis Verdict",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Verdict of the selected hypothesis.",
+    "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Verdict] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the model(s) in context from the Python leaderboard (2005 starts).",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC CI High",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Upper 95% DeLong bound of the model's AUC.",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI high\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC CI Low",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Lower 95% DeLong bound of the model's AUC.",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI low\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value",
+    "display_folder": "09 Statistics",
+    "format_string": "#,0.0000",
+    "description": "Sum of 'Model Results'[Value]; filter each visual to one Result Set.",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value %",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0%",
+    "description": "Result Value formatted as a percentage (capture, rates, accuracy).",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value 2",
+    "display_folder": "09 Statistics",
+    "format_string": "#,0.0000",
+    "description": "Sum of 'Model Results'[Value 2] (secondary value, e.g. predicted AOV or orders).",
+    "expression": "SUM ( 'Model Results'[Value 2] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value £",
+    "display_folder": "09 Statistics",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Result Value formatted as money (net value curves, sensitivity).",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Verdict Colour",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Teal = Supported, amber = Partly supported, red = Rejected (conditional formatting).",
+    "expression": "SWITCH ( [Hypothesis Verdict], \"Supported\", [Colour Positive], \"Partly supported\", \"#E69F00\", \"Rejected\", [Colour Alert], [Colour Neutral] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Anonymous Orders",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Orders with CustomerId 0 (no customer record).",
+    "expression": "CALCULATE ( [Orders], KEEPFILTERS ( Orders[CustomerId] = 0 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Eligible Census Zips",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Census zips with at least 1,000 households.",
+    "expression": "SUM ( ZipCensus[IsEligible] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Excluded Lines (Not Profiled)",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Order lines in FREEBIE or #N/A product groups, excluded from profiling.",
+    "expression": "CALCULATE ( [Order Lines], KEEPFILTERS ( Products[IsProfiled] = 0 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Invalid Tenure Rows",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Subscriber rows whose Tenure is missing, negative or inconsistent with start/stop dates (cut-off 28-Dec-2006).",
+    "expression": "[Subscriber Starts] - SUM ( Subscribers[TenureValid] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Orders Without Census Zip",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Orders whose ZipCode has no census (zcta5) match.",
+    "expression": "CALCULATE ( [Orders], ISBLANK ( ZipCensus[zcta5] ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Unmatched Order Zips",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Distinct order zip codes not found in the census table.",
+    "expression": "COUNTROWS ( EXCEPT ( VALUES ( Orders[ZipCode] ), ALL ( ZipCensus[zcta5] ) ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Zero-Value Orders",
+    "display_folder": "10 Data Quality",
+    "format_string": "#,0",
+    "description": "Orders with TotalPrice = 0.",
+    "expression": "SUM ( Orders[IsZeroValue] ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Colour Alert",
+    "display_folder": "11 Helpers",
+    "format_string": "",
+    "description": "Alert colour (corporate red).",
+    "expression": "\"#E60000\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Colour Net Value",
+    "display_folder": "11 Helpers",
+    "format_string": "",
+    "description": "Teal when targeting net value is positive, red otherwise.",
+    "expression": "IF ( [Net Value (Model)] >= 0, [Colour Positive], [Colour Alert] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Colour Neutral",
+    "display_folder": "11 Helpers",
+    "format_string": "",
+    "description": "Neutral colour (dark grey).",
+    "expression": "\"#4A4D4E\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Colour Penetration Gap",
+    "display_folder": "11 Helpers",
+    "format_string": "",
+    "description": "Conditional colour for the look-alike gap: red when under-penetrated (prospect), teal otherwise.",
+    "expression": "IF ( [Target Penetration Gap] < 0, [Colour Alert], [Colour Positive] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Colour Positive",
+    "display_folder": "11 Helpers",
+    "format_string": "",
+    "description": "Favourable colour (teal).",
+    "expression": "\"#007C92\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Contact Share of Starts",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Share of 2005 starts in segments recommended for contact.",
+    "expression": "DIVIDE ( [Starts In Contact Segments], SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Expected Net Value (Contact Plan)",
+    "display_folder": "12 Python Integration",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Expected net value (calibrated risk x save rate x 12 months' fee - offer cost) of the recommended segments.",
+    "expression": "CALCULATE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ExpectedNetPerContact] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Households At Stake",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Additional ordering households if prospect zips reached their look-alike (implied) penetration.",
+    "expression": "CALCULATE ( SUM ( 'Zip Analytics'[HouseholdsAtStake] ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Implied Penetration",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.000%",
+    "description": "Household-weighted penetration implied by each zip's 5 nearest look-alikes.",
+    "expression": "DIVIDE ( SUMX ( 'Zip Analytics', 'Zip Analytics'[ImpliedPenetration] * 'Zip Analytics'[CensusHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Look-Alike Zips (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Zips in the Python look-alike results.",
+    "expression": "COUNTROWS ( 'Zip Analytics' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Observed Penetration (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.000%",
+    "description": "Household-weighted observed penetration of the zips in context (Python results).",
+    "expression": "DIVIDE ( SUM ( 'Zip Analytics'[OrderingHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Penetration Gap (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "+0.000%;-0.000%;0.000%",
+    "description": "Observed minus implied penetration (negative = under-penetrated).",
+    "expression": "[Observed Penetration (Python)] - [Implied Penetration]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Prospect Share",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Prospect zips / look-alike zips.",
+    "expression": "DIVIDE ( [Prospect Zips], [Look-Alike Zips (Python)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Prospect Zips",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Look-alike zips whose penetration is at least 1 SD below their 5 nearest look-alikes.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Zip Analytics' ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Realised Net Value (Contact Plan)",
+    "display_folder": "12 Python Integration",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Realised net value on 2005 starts of contacting every start in the recommended segments.",
+    "expression": "CALCULATE ( SUM ( 'Segment Scores'[RealisedNet] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Retention Segments",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Retention segments (Market x Channel x RatePlan x FeeBand) in context.",
+    "expression": "COUNTROWS ( 'Segment Scores' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segment Actual Stop Rate",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Starts-weighted actual 2005 first-year stop rate of the segments in context.",
+    "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ActualStopRate] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segment Predicted Risk",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Starts-weighted calibrated first-year stop risk of the segments in context.",
+    "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[PredictedRisk] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segments To Contact",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Segments with positive expected net value per contact at the approved economics.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Segment Scores' ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Starts In Contact Segments",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "2005 starts in segments recommended for contact.",
+    "expression": "CALCULATE ( SUM ( 'Segment Scores'[Starts2005] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
+  }
+]

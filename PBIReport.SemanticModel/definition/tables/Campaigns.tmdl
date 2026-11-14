@@ -1,0 +1,37 @@
+/// Marketing campaigns with acquisition channel, discount and free-shipping flag.
+table Campaigns
+	lineageTag: 65eb3702-af78-4930-9278-425c7c9d2b15
+
+	column CampaignId
+		dataType: int64
+		lineageTag: 49522db7-350f-471e-b526-30baf115c8dc
+		sourceColumn: CampaignId
+
+	column CampaignName
+		dataType: string
+		lineageTag: 333bf227-d099-4c28-970b-ca9cd1b38106
+		sourceColumn: CampaignName
+
+	column Channel
+		dataType: string
+		lineageTag: a55e4c41-2b37-4f77-98db-134f95f83fc5
+		sourceColumn: Channel
+
+	column Discount
+		dataType: int64
+		lineageTag: 4d1e40aa-e117-4a91-b325-78e096524083
+		sourceColumn: Discount
+
+	column FreeShppingFlag
+		dataType: string
+		lineageTag: b9121142-6f3e-4205-b2e4-a071a40cfdfb
+		sourceColumn: FreeShppingFlag
+
+	partition Campaigns = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Campaigns.tsv", {{"CampaignId", Int64.Type}, {"CampaignName", type text}, {"Channel", type text}, {"Discount", Int64.Type}, {"FreeShppingFlag", type text}})
+				in
+				    Source
+

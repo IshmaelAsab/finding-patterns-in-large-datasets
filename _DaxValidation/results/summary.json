@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-11-14T11:19:13",
+  "measures_in_model": 184,
+  "measures_tested": 184,
+  "measures_passed": 184,
+  "queries": 27,
+  "cells_compared": 240771,
+  "cells_failed": 0,
+  "row_set_issues": 0,
+  "max_abs_diff": 3.337860107421875e-06,
+  "tolerance": "abs <= 1e-09 or rel <= 1e-12",
+  "result": "PASS"
+}

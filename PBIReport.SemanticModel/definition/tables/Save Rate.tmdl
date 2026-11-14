@@ -1,0 +1,14 @@
+/// What-if: share of contacted would-be stoppers who are retained (default 20%).
+table 'Save Rate'
+	lineageTag: 85bf0993-731c-46e0-b051-db5c772a6cd0
+
+	column 'Save Rate'
+		formatString: 0.0%
+		lineageTag: 0b5f8204-5517-4d8c-b823-5cb91d09ae39
+		isNameInferred
+		sourceColumn: [Save Rate]
+
+	partition 'Save Rate' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 20, 1), "Save Rate", [Value] / 40)
+

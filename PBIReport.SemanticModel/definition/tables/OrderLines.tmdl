@@ -1,0 +1,68 @@
+/// Order line items (product, ship/bill dates, unit price, units, line total).
+table OrderLines
+	lineageTag: 52efd46b-bb1f-4e15-a947-e88ea79ea1b9
+
+	column OrderLineId
+		dataType: int64
+		lineageTag: 436edbd9-5e3f-45fa-a4ba-ac647fd87c0f
+		sourceColumn: OrderLineId
+
+	column OrderId
+		dataType: int64
+		isHidden
+		lineageTag: 80f261b6-c8a0-416a-9a66-3b498448626e
+		sourceColumn: OrderId
+
+	column ProductId
+		dataType: int64
+		isHidden
+		lineageTag: 5860add0-0a59-4eeb-af01-9be2c76784bc
+		sourceColumn: ProductId
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8323b394-6916-4175-b1cb-d9bd172949d8
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a18c435-33bc-4bca-b642-f78404a4ed7d
+		summarizeBy: none
+		sourceColumn: BillDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: "£"#,0.00
+		lineageTag: ce886ff3-03ad-4d73-83bd-1f4bc91ef7eb
+		sourceColumn: UnitPrice
+
+	column NumUnits
+		dataType: int64
+		lineageTag: f08faca5-4669-4d81-9f3e-e81d3ddf42ac
+		sourceColumn: NumUnits
+
+	column TotalPrice
+		dataType: decimal
+		formatString: "£"#,0.00
+		lineageTag: 3e1c0e61-caa2-4a91-ae66-3eb0e495ca2a
+		sourceColumn: TotalPrice
+
+	partition OrderLines = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("OrderLines.tsv", {{"OrderLineId", Int64.Type}, {"OrderId", Int64.Type}, {"ProductId", Int64.Type}, {"ShipDate", type date}, {"BillDate", type date}, {"UnitPrice", Currency.Type}, {"NumUnits", Int64.Type}, {"TotalPrice", Currency.Type}})
+				in
+				    Source
+

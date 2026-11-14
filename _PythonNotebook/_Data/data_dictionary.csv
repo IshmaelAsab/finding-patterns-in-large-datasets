@@ -1,0 +1,78 @@
+layer,column,dtype,non_null,distinct,example,description
+orders,OrderId,Int64,192983,192983,999992,Order key
+orders,CustomerId,Int64,192983,189560,107237,Customer key (0 = anonymous)
+orders,CampaignId,Int64,192983,239,2173,
+orders,OrderDate,datetime64[ns],192983,2541,2010-01-28 00:00:00,Order date
+orders,City,object,192983,12825,WILMINGTON,
+orders,State,object,192983,92,DE,
+orders,ZipCode,object,192983,15579,19806,
+orders,PaymentType,object,192983,6,DB,
+orders,TotalPrice,float64,192983,7653,15.0,Order or line value in GBP
+orders,NumOrderLines,Int64,192983,41,1,
+orders,NumUnits,Int64,192983,142,1,
+orders,OrderYear,Int64,192983,8,2010,Calendar year of the order
+orders,OrderMonth,Int64,192983,12,1,Month of the order
+orders,IsJanSep,Int64,192983,2,1,1 if the order is in January-September (like-for-like window)
+orders,IsZeroValue,Int64,192983,2,0,1 if TotalPrice = 0
+orders,CampaignChannel,object,192983,13,AD,Acquisition channel of the order's campaign
+orders,HouseholdId,Int64,189559,156258,36177992,Household of the customer
+orders,Gender,object,189559,3,M,Customer gender ('' = recorded as empty)
+orders,IsEligible,Int64,186470,2,1,"1 if the zip has at least 1,000 households"
+orders,InLookAlikeSet,Int64,186470,2,1,1 if the order zip is in the look-alike set
+orders,InCensus,int64,192983,2,1,1 if the order zip matches a census zcta5
+orders,KnownCustomer,int64,192983,2,1,1 if CustomerId <> 0
+order_lines,OrderLineId,Int64,286017,286017,1000001,
+order_lines,OrderId,Int64,286017,192983,1000080,Order key
+order_lines,ProductId,Int64,286017,4040,11009,
+order_lines,NumUnits,Int64,286017,158,1,
+order_lines,TotalPrice,float64,286017,4082,10.0,Order or line value in GBP
+order_lines,GroupName,object,286017,9,ARTWORK,Product group
+order_lines,IsProfiled,Int64,286017,2,1,1 if the line counts for product profiling
+order_lines,ZipCode,object,286017,15579,07866,
+order_lines,OrderDate,datetime64[ns],286017,2541,2010-11-17 00:00:00,Order date
+order_lines,OrderYear,Int64,286017,8,2010,Calendar year of the order
+subscribers_model,SubscriberId,Int64,2405526,2405526,50444,
+subscribers_model,StartDate,datetime64[ns],2405526,731,2004-08-12 00:00:00,
+subscribers_model,StartYear,int64,2405526,2,2004,
+subscribers_model,StartMonth,int64,2405526,12,8,Month of the start
+subscribers_model,Market,object,2405526,3,Gotham,
+subscribers_model,Channel,object,2405526,4,Dealer,
+subscribers_model,RatePlan,object,2405526,3,Bottom,
+subscribers_model,MonthlyFee,float64,2405526,33,25.0,
+subscribers_model,FeeBand,object,2405526,6,Under £30,Monthly fee band
+subscribers_model,FeeBandSort,int64,2405526,6,1,
+subscribers_model,Tenure,Int64,2405526,1093,81,
+subscribers_model,StopType,object,1334143,3,V,
+subscribers_model,Is1YrStop,int64,2405526,2,1,1 if the subscriber stopped within 365 days (Tenure < 365 and StopType present)
+subscribers_model,ModelSet,object,2405526,2,Train 2004,Train 2004 / Test 2005
+subscribers_model,TenureValid,int64,2405526,1,1,
+zip_profile,state,object,32989,51,36,
+zip_profile,zcta5,object,32989,32989,11937,
+zip_profile,ZIPName,object,32845,27768,Springs NY,
+zip_profile,County,object,32845,3136,Suffolk NY,
+zip_profile,Stab,object,32989,51,NY,
+zip_profile,Latitude,float64,32989,32960,40.992552,
+zip_profile,Longitude,float64,32989,32975,-72.19005199999998,
+zip_profile,LandSQMI,float64,32989,14471,42.89,
+zip_profile,TotPop,Int64,32989,15297,15511,
+zip_profile,TotHHs,Int64,32989,10330,6347,
+zip_profile,MedianAge,float64,32591,676,45.6,
+zip_profile,pctUnder18,float64,32653,554,0.2,
+zip_profile,pctOver65,float64,32653,701,0.185,
+zip_profile,pctWhite1,float64,32653,996,0.837,
+zip_profile,MedianHHInc,float64,32989,19935,74758.0,
+zip_profile,AvgHHInc,float64,32989,25338,123895.0,
+zip_profile,MedianFamInc,float64,32989,19403,90983.0,
+zip_profile,pctBachelorsormore,float64,32616,879,0.464,
+zip_profile,pctForeignBorn,float64,32653,599,0.23,
+zip_profile,pctOwnerOcc,float64,32403,951,0.767,
+zip_profile,pctRenterOcc,float64,32403,951,0.233,
+zip_profile,MedianHValue,float64,32989,5126,834300.0,
+zip_profile,IsEligible,Int64,32989,2,1,"1 if the zip has at least 1,000 households"
+zip_profile,LA Households,Int64,10170,225,139,Distinct ordering households (eligible zips)
+zip_profile,Is Look-Alike Set,Int64,32989,2,1,1 if eligible and with ordering households
+zip_profile,LA Penetration,float64,10170,9163,0.021900110288325194,Household penetration (look-alike set)
+zip_profile,LA Rank,Int64,10170,9163,117,Penetration rank (1 = highest)
+zip_profile,LA Tertile,Int64,10170,3,1,"Penetration NTILE(3), 1 = high"
+zip_profile,LA Income Z,float64,10170,9413,0.49993382491025806,z-score of median household income in the look-alike set
+zip_profile,LA College Z,float64,10170,800,0.8333808792688102,z-score of college share

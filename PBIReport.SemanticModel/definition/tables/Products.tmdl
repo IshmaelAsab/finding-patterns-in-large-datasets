@@ -1,0 +1,49 @@
+/// Products and product groups. IsProfiled = 1 excludes FREEBIE and #N/A from profiling models (reference rule).
+table Products
+	lineageTag: 083b30dd-d248-43c0-b8b1-8777f63ca950
+
+	column ProductId
+		dataType: int64
+		lineageTag: c3d3f432-41f2-4214-a1eb-439fd9a28b8e
+		sourceColumn: ProductId
+
+	column Name
+		dataType: string
+		lineageTag: ed9733e2-7342-498e-a6e2-6eafd675acd1
+		sourceColumn: Name
+
+	column GroupCode
+		dataType: string
+		lineageTag: dd35fbab-9eff-4525-b16f-b2ddb1cfd120
+		sourceColumn: GroupCode
+
+	column GroupName
+		dataType: string
+		lineageTag: c1111b99-d65b-4615-95ea-83247d3e55e4
+		sourceColumn: GroupName
+
+	column IsInStock
+		dataType: string
+		lineageTag: f68436e4-e684-4dee-9974-d1524e535a22
+		sourceColumn: IsInStock
+
+	column FullPrice
+		dataType: decimal
+		formatString: "£"#,0.00
+		lineageTag: c354ed9a-fee6-4128-8da0-cb51086bb1f8
+		sourceColumn: FullPrice
+
+	column IsProfiled
+		dataType: int64
+		lineageTag: 0a047d09-4612-4eaa-8561-a6230033f978
+		sourceColumn: IsProfiled
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("Products.tsv", {{"ProductId", Int64.Type}, {"Name", type text}, {"GroupCode", type text}, {"GroupName", type text}, {"IsInStock", type text}, {"FullPrice", Currency.Type}}),
+				    IsProfiled = Table.AddColumn(Source, "IsProfiled", each if [GroupName] = "FREEBIE" or [GroupName] = "#N/A" or [GroupName] = null then 0 else 1, Int64.Type)
+				in
+				    IsProfiled
+

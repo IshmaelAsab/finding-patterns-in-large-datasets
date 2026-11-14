@@ -1,0 +1,13 @@
+Hypothesis Results[Hypothesis Id],[Hypothesis Verdict],[Hypothesis Evidence],[Verdict Colour],[Hypotheses Tested],[Hypotheses Supported],[Hypotheses Rejected],[Hypotheses Partly Supported]
+#type:String,#type:String,#type:String,#type:String,#type:Int64,#type:Int64,#type:Int64,#type:Int64
+H1,Supported,"ρ income 0.428 (CI 0.409-0.443); ρ college 0.622 (CI 0.609-0.635); n = 10,170",#007C92,1,1,0,0
+H10,Supported,gradient boosting 0.6120 vs best explainable (Naive Bayes + MonthlyFee) 0.6172: gap -0.0052 (CI -0.0056 to -0.0048),#007C92,1,1,0,0
+H11,Partly supported,"lift at 20% 1.48x (capture 29.6%); net value at 20% £7,133,635 (CI £7,061,424 to £7,209,660); best plan: top 40% by expected value, £11,780,196",#E69F00,1,0,0,1
+H2,Supported,"MAE z 0.1564%, raw 0.1846% (+15.3% better), mean 0.2185% (+28.4% better); ratio CIs 0.828-0.869, 0.697-0.735",#007C92,1,1,0,0
+H3,Rejected,"accuracy 37.4% vs baseline 40.3% (-2.9%, CI -4.1% to -1.7%); κ 0.050 (CI 0.035-0.066); 4,727 zips",#E60000,1,0,1,0
+H4,Supported,"balanced accuracy binary 53.2% vs multi-class 18.1% (+35.2%, CI +33.4% to +36.9%); binary κ 0.065",#007C92,1,1,0,0
+H5,Supported,"Mann-Kendall tau 0.497, p 2.2e-11, Sen slope +£8.43/year; Jan-Sep AOV ratio 1.300",#007C92,1,1,0,0
+H6,Supported,"monotonicity: behavioural 0.952, best geographic 0.697 (State); top/bottom: behavioural 3.77x, best geographic 1.39x (ZipCode)",#007C92,1,1,0,0
+H7,Supported,"MonthlyFee AUC 0.5992 (CI 0.5981-0.6003); vs runner-up Market diff +0.0361 (CI +0.0346 to +0.0376, Holm p 0.0e+00)",#007C92,1,1,0,0
+H8,Rejected,3-attribute AUC 0.5962 vs best single (MonthlyFee) 0.5992: gain -0.0030 (CI -0.0045 to -0.0015); 36 cells with ≥ 500 starts,#E60000,1,0,1,0
+H9,Supported,"AUC NB 0.5937 vs lookup 0.5962: -0.0025 (CI -0.0032 to -0.0019); parameters 23 vs 36; independence gap 2.23 pts; ECE raw 4.9 pts, recalibrated 4.1 pts",#007C92,1,1,0,0

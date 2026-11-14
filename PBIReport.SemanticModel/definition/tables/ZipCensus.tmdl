@@ -1,0 +1,209 @@
+/// Census profile by zcta5, trimmed to the 22 columns the look-alike models use. IsEligible = 1 when TotHHs >= 1,000 (reference rule).
+table ZipCensus
+	lineageTag: de54758c-fcbe-48eb-9983-e3e9b4deaa4e
+
+	column state
+		dataType: string
+		lineageTag: 8ece1a5b-2d83-45b5-b1be-c236f4ff9a15
+		sourceColumn: state
+
+	column zcta5
+		dataType: string
+		lineageTag: 8f802855-d256-4d36-9705-74aa07c535bb
+		sourceColumn: zcta5
+
+	column ZIPName
+		dataType: string
+		lineageTag: 317eea4e-70c6-4fe4-8a49-72e86ed219e4
+		sourceColumn: ZIPName
+
+	column County
+		dataType: string
+		lineageTag: 4eaebd9b-1e50-48fb-b2a2-309516a4a19d
+		sourceColumn: County
+
+	column Stab
+		dataType: string
+		lineageTag: 3f86be4e-ef0c-4202-9d95-236ede36c53f
+		sourceColumn: Stab
+
+	column Latitude
+		dataType: double
+		lineageTag: 1a3aa7f6-bbb4-4702-b0aa-3a6321ab9ddd
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: 00e27fe8-a71d-4c12-9998-a04a0b4b140f
+		sourceColumn: Longitude
+
+	column LandSQMI
+		dataType: double
+		lineageTag: 2721cc59-bdb1-4421-ad93-ffac473c45fa
+		sourceColumn: LandSQMI
+
+	column TotPop
+		dataType: int64
+		lineageTag: 9f7a9e2a-373a-4123-8602-b9c5432e3cb7
+		sourceColumn: TotPop
+
+	column TotHHs
+		dataType: int64
+		lineageTag: f2ba036e-82bd-4d85-9f11-523fe378bd06
+		sourceColumn: TotHHs
+
+	column MedianAge
+		dataType: double
+		lineageTag: 0932d70f-5534-4e7d-a364-d0678d8bf41f
+		sourceColumn: MedianAge
+
+	column pctUnder18
+		dataType: double
+		lineageTag: cba04c72-f684-49f3-aa55-dc1a24815847
+		sourceColumn: pctUnder18
+
+	column pctOver65
+		dataType: double
+		lineageTag: f6c764b3-0bac-4f5b-a197-54379b1ab789
+		sourceColumn: pctOver65
+
+	column pctWhite1
+		dataType: double
+		lineageTag: 389368ed-413d-4ba4-a682-9aab8afa58a9
+		sourceColumn: pctWhite1
+
+	column MedianHHInc
+		dataType: decimal
+		formatString: "£"#,0
+		lineageTag: b9d2a7dd-f9cb-4211-925f-4eaa77d7cb83
+		sourceColumn: MedianHHInc
+
+	column AvgHHInc
+		dataType: decimal
+		lineageTag: e9514142-fa97-4529-992a-eed3490d220a
+		sourceColumn: AvgHHInc
+
+	column MedianFamInc
+		dataType: decimal
+		lineageTag: 1c89bc57-762a-471c-bc1e-8260748bd73f
+		sourceColumn: MedianFamInc
+
+	column pctBachelorsormore
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d57fc80f-0880-433a-b642-17694d819dab
+		sourceColumn: pctBachelorsormore
+
+	column pctForeignBorn
+		dataType: double
+		lineageTag: f225d2a0-2441-45c7-a956-6d2a0dfd8dec
+		sourceColumn: pctForeignBorn
+
+	column pctOwnerOcc
+		dataType: double
+		lineageTag: adc75630-aaa9-406d-9f8d-911acc3ae729
+		sourceColumn: pctOwnerOcc
+
+	column pctRenterOcc
+		dataType: double
+		lineageTag: 5146a6c9-e185-4b12-99cd-c3b713273975
+		sourceColumn: pctRenterOcc
+
+	column MedianHValue
+		dataType: decimal
+		lineageTag: 29ec0847-af2a-434a-b3c5-5c678438f3b4
+		sourceColumn: MedianHValue
+
+	column IsEligible
+		dataType: int64
+		lineageTag: cb8d85db-9408-4ed7-beee-3fd62b8fc4ea
+		sourceColumn: IsEligible
+
+	/// All-time distinct ordering households (Orders joined to Customers, CustomerId <> 0) in eligible zips; Power Query (pattern 1).
+	column 'LA Households'
+		dataType: int64
+		formatString: #,0
+		displayFolder: Look-Alike (static)
+		lineageTag: a07513f1-c25a-4182-924e-a0ab33496c4e
+		sourceColumn: LA Households
+
+	/// 1 for eligible zips (>= 1,000 households) with at least one ordering household: the look-alike model set (oz).
+	column 'Is Look-Alike Set'
+		dataType: int64
+		displayFolder: Look-Alike (static)
+		lineageTag: 5be4f1d2-c1ef-4c4c-af21-56ccca738809
+		sourceColumn: Is Look-Alike Set
+
+	/// All-time household penetration = LA Households / TotHHs; blank outside the look-alike set.
+	column 'LA Penetration'
+		dataType: double
+		formatString: 0.000%
+		displayFolder: Look-Alike (static)
+		lineageTag: 1abae36f-0ce1-473b-be32-359d4c3a7c69
+		sourceColumn: LA Penetration
+
+	/// Penetration rank in the look-alike set, 1 = highest, ties share a rank (Power Query competition rank).
+	column 'LA Rank'
+		dataType: int64
+		formatString: #,0
+		displayFolder: Look-Alike (static)
+		lineageTag: cfff748b-8d4a-4fea-a6fe-71e3a30ca0b0
+		sourceColumn: LA Rank
+
+	/// NTILE(3) penetration tier from LA Rank: 1 = high, 2 = middle, 3 = low (pattern 2).
+	column 'LA Tertile'
+		dataType: int64
+		displayFolder: Look-Alike (static)
+		lineageTag: d8cf8664-dab3-4de7-a7a7-8d10ad61323b
+		sourceColumn: LA Tertile
+
+	/// z-score of median household income within the look-alike set (sample SD; pattern 4).
+	column 'LA Income Z'
+		dataType: double
+		formatString: 0.000
+		displayFolder: Look-Alike (static)
+		lineageTag: 655f6707-0c97-4ec2-98b0-896382eaafc4
+		sourceColumn: LA Income Z
+
+	/// z-score of college share within the look-alike set (sample SD; pattern 4).
+	column 'LA College Z'
+		dataType: double
+		formatString: 0.000
+		displayFolder: Look-Alike (static)
+		lineageTag: 5da27855-06ba-4207-bba9-fed51c5f1cf0
+		sourceColumn: LA College Z
+
+	partition ZipCensus = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadTsv("ZipCensus.tsv", {{"state", type text}, {"zcta5", type text}, {"ZIPName", type text}, {"County", type text}, {"Stab", type text}, {"Latitude", type number}, {"Longitude", type number}, {"LandSQMI", type number}, {"TotPop", Int64.Type}, {"TotHHs", Int64.Type}, {"MedianAge", type number}, {"pctUnder18", type number}, {"pctOver65", type number}, {"pctWhite1", type number}, {"MedianHHInc", Currency.Type}, {"AvgHHInc", Currency.Type}, {"MedianFamInc", Currency.Type}, {"pctBachelorsormore", type number}, {"pctForeignBorn", type number}, {"pctOwnerOcc", type number}, {"pctRenterOcc", type number}, {"MedianHValue", Currency.Type}}),
+				    IsEligible = Table.AddColumn(Source, "IsEligible", each if [TotHHs] <> null and [TotHHs] >= 1000 then 1 else 0, Int64.Type),
+				    // Look-alike set (reference pattern 1): distinct ordering households per zip from Orders JOIN Customers
+				    OrdersKeys = Table.SelectRows(fnLoadTsv("Orders.tsv", {{"CustomerId", Int64.Type}, {"ZipCode", type text}}), each [CustomerId] <> 0 and [ZipCode] <> null),
+				    CustKeys = fnLoadTsv("Customers.tsv", {{"CustomerId", Int64.Type}, {"HouseholdId", Int64.Type}}),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(OrdersKeys, {"CustomerId"}, CustKeys, {"CustomerId"}, "C", JoinKind.Inner), "C", {"HouseholdId"}),
+				    Pairs = Table.Distinct(Table.SelectRows(Table.SelectColumns(Joined, {"ZipCode", "HouseholdId"}), each [HouseholdId] <> null)),
+				    HH = Table.Buffer(Table.Group(Pairs, {"ZipCode"}, {{"OrderHH", each Table.RowCount(_), Int64.Type}})),
+				    WithHH = Table.ExpandTableColumn(Table.NestedJoin(IsEligible, {"zcta5"}, HH, {"ZipCode"}, "H", JoinKind.LeftOuter), "H", {"OrderHH"}),
+				    LAHH = Table.AddColumn(WithHH, "LA Households", each if [IsEligible] = 1 and [OrderHH] <> null and [OrderHH] > 0 then [OrderHH] else null, Int64.Type),
+				    InSet = Table.AddColumn(Table.RemoveColumns(LAHH, {"OrderHH"}), "Is Look-Alike Set", each if [LA Households] <> null then 1 else 0, Int64.Type),
+				    Pen = Table.Buffer(Table.AddColumn(InSet, "LA Penetration", each if [#"Is Look-Alike Set"] = 1 then [LA Households] / [TotHHs] else null, type number)),
+				    Members = Table.Buffer(Table.SelectRows(Pen, each [#"Is Look-Alike Set"] = 1)),
+				    n = Table.RowCount(Members),
+				    q = Number.IntegerDivide(n, 3),
+				    r = Number.Mod(n, 3),
+				    IncList = List.Buffer(List.Transform(Members[MedianHHInc], each if _ = null then null else Number.From(_))),
+				    IncMean = List.Average(IncList),
+				    IncSD = List.StandardDeviation(List.RemoveNulls(IncList)),
+				    ColMean = List.Average(Members[pctBachelorsormore]),
+				    ColSD = List.StandardDeviation(List.RemoveNulls(Members[pctBachelorsormore])),
+				    Ranked = Table.AddRankColumn(Table.SelectColumns(Members, {"zcta5", "LA Penetration"}), "LA Rank", {"LA Penetration", Order.Descending}, [RankKind = RankKind.Competition]),
+				    Tertile = Table.Buffer(Table.AddColumn(Ranked, "LA Tertile", each let k = [LA Rank] in if k <= r * (q + 1) then Number.RoundUp(k / (q + 1)) else r + Number.RoundUp((k - r * (q + 1)) / q), Int64.Type)),
+				    WithRank = Table.ExpandTableColumn(Table.NestedJoin(Pen, {"zcta5"}, Table.SelectColumns(Tertile, {"zcta5", "LA Rank", "LA Tertile"}), {"zcta5"}, "R", JoinKind.LeftOuter), "R", {"LA Rank", "LA Tertile"}),
+				    IncZ = Table.AddColumn(WithRank, "LA Income Z", each if [#"Is Look-Alike Set"] = 1 and [MedianHHInc] <> null then (Number.From([MedianHHInc]) - IncMean) / IncSD else null, type number),
+				    ColZ = Table.AddColumn(IncZ, "LA College Z", each if [#"Is Look-Alike Set"] = 1 and [pctBachelorsormore] <> null then ([pctBachelorsormore] - ColMean) / ColSD else null, type number),
+				    Typed = Table.TransformColumnTypes(ColZ, {{"LA Rank", Int64.Type}, {"LA Tertile", Int64.Type}})
+				in
+				    Typed
+

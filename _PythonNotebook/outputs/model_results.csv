@@ -1,0 +1,1363 @@
+result_set,item,series,value,value2,note,item_sort,series_sort
+Churn model leaderboard,Logistic regression,AUC,0.6187358853979523,,"2005 starts, out of time",11,9
+Churn model leaderboard,Naive Bayes + MonthlyFee,AUC,0.6171961667097305,,"2005 starts, out of time",12,9
+Churn model leaderboard,Market x Channel x MonthlyFee,AUC,0.6167610984230415,,"2005 starts, out of time",13,9
+Churn model leaderboard,Gradient boosting,AUC,0.6120372455561696,,"2005 starts, out of time",14,9
+Churn model leaderboard,Decision tree,AUC,0.6087028699301144,,"2005 starts, out of time",15,9
+Churn model leaderboard,MonthlyFee,AUC,0.5992155589657415,,"2005 starts, out of time",16,9
+Churn model leaderboard,Market x Channel x RatePlan,AUC,0.596204394263148,,"2005 starts, out of time",17,9
+Churn model leaderboard,Naive Bayes (4 attributes),AUC,0.5936887483838093,,"2005 starts, out of time",18,9
+Churn model leaderboard,Market,AUC,0.5631064268509417,,"2005 starts, out of time",19,9
+Churn model leaderboard,Channel,AUC,0.5466577986228116,,"2005 starts, out of time",20,9
+Churn model leaderboard,RatePlan,AUC,0.5328872528075708,,"2005 starts, out of time",21,9
+Churn model leaderboard,Start Month,AUC,0.5106672671671476,,"2005 starts, out of time",22,9
+Churn model leaderboard,Logistic regression,AUC 95% CI low,0.6176230584457308,,"2005 starts, out of time",11,10
+Churn model leaderboard,Naive Bayes + MonthlyFee,AUC 95% CI low,0.6160819243019044,,"2005 starts, out of time",12,10
+Churn model leaderboard,Market x Channel x MonthlyFee,AUC 95% CI low,0.6156516966487907,,"2005 starts, out of time",13,10
+Churn model leaderboard,Gradient boosting,AUC 95% CI low,0.6109224126461545,,"2005 starts, out of time",14,10
+Churn model leaderboard,Decision tree,AUC 95% CI low,0.6075933387781066,,"2005 starts, out of time",15,10
+Churn model leaderboard,MonthlyFee,AUC 95% CI low,0.5981212930638898,,"2005 starts, out of time",16,10
+Churn model leaderboard,Market x Channel x RatePlan,AUC 95% CI low,0.595152542816071,,"2005 starts, out of time",17,10
+Churn model leaderboard,Naive Bayes (4 attributes),AUC 95% CI low,0.5926096930109543,,"2005 starts, out of time",18,10
+Churn model leaderboard,Market,AUC 95% CI low,0.5621267470606653,,"2005 starts, out of time",19,10
+Churn model leaderboard,Channel,AUC 95% CI low,0.5456890563840545,,"2005 starts, out of time",20,10
+Churn model leaderboard,RatePlan,AUC 95% CI low,0.5321187052478765,,"2005 starts, out of time",21,10
+Churn model leaderboard,Start Month,AUC 95% CI low,0.5095481531089203,,"2005 starts, out of time",22,10
+Churn model leaderboard,Logistic regression,AUC 95% CI high,0.6198487123501738,,"2005 starts, out of time",11,11
+Churn model leaderboard,Naive Bayes + MonthlyFee,AUC 95% CI high,0.6183104091175566,,"2005 starts, out of time",12,11
+Churn model leaderboard,Market x Channel x MonthlyFee,AUC 95% CI high,0.6178705001972923,,"2005 starts, out of time",13,11
+Churn model leaderboard,Gradient boosting,AUC 95% CI high,0.6131520784661846,,"2005 starts, out of time",14,11
+Churn model leaderboard,Decision tree,AUC 95% CI high,0.6098124010821221,,"2005 starts, out of time",15,11
+Churn model leaderboard,MonthlyFee,AUC 95% CI high,0.6003098248675932,,"2005 starts, out of time",16,11
+Churn model leaderboard,Market x Channel x RatePlan,AUC 95% CI high,0.597256245710225,,"2005 starts, out of time",17,11
+Churn model leaderboard,Naive Bayes (4 attributes),AUC 95% CI high,0.5947678037566642,,"2005 starts, out of time",18,11
+Churn model leaderboard,Market,AUC 95% CI high,0.564086106641218,,"2005 starts, out of time",19,11
+Churn model leaderboard,Channel,AUC 95% CI high,0.5476265408615687,,"2005 starts, out of time",20,11
+Churn model leaderboard,RatePlan,AUC 95% CI high,0.533655800367265,,"2005 starts, out of time",21,11
+Churn model leaderboard,Start Month,AUC 95% CI high,0.5117863812253749,,"2005 starts, out of time",22,11
+Churn model leaderboard,Logistic regression,Capture at 20%,0.2978899003268087,,"2005 starts, out of time",11,12
+Churn model leaderboard,Naive Bayes + MonthlyFee,Capture at 20%,0.2961357930790896,,"2005 starts, out of time",12,12
+Churn model leaderboard,Market x Channel x MonthlyFee,Capture at 20%,0.28519214219973804,,"2005 starts, out of time",13,12
+Churn model leaderboard,Gradient boosting,Capture at 20%,0.29239479094063053,,"2005 starts, out of time",14,12
+Churn model leaderboard,Decision tree,Capture at 20%,0.2840365884134517,,"2005 starts, out of time",15,12
+Churn model leaderboard,MonthlyFee,Capture at 20%,0.27969848437543016,,"2005 starts, out of time",16,12
+Churn model leaderboard,Market x Channel x RatePlan,Capture at 20%,0.2599913041613928,,"2005 starts, out of time",17,12
+Churn model leaderboard,Naive Bayes (4 attributes),Capture at 20%,0.2588246926930495,,"2005 starts, out of time",18,12
+Churn model leaderboard,Market,Capture at 20%,0.2277084237653231,,"2005 starts, out of time",19,12
+Churn model leaderboard,Channel,Capture at 20%,0.22306570265516623,,"2005 starts, out of time",20,12
+Churn model leaderboard,RatePlan,Capture at 20%,0.2432628226584223,,"2005 starts, out of time",21,12
+Churn model leaderboard,Start Month,Capture at 20%,0.19848312121211925,,"2005 starts, out of time",22,12
+Churn model leaderboard,Logistic regression,ECE (points),7.111548362715357,,"2005 starts, out of time",11,13
+Churn model leaderboard,Naive Bayes + MonthlyFee,ECE (points),8.198631877649259,,"2005 starts, out of time",12,13
+Churn model leaderboard,Market x Channel x MonthlyFee,ECE (points),6.795226314171004,,"2005 starts, out of time",13,13
+Churn model leaderboard,Gradient boosting,ECE (points),7.7994558225099055,,"2005 starts, out of time",14,13
+Churn model leaderboard,Decision tree,ECE (points),7.843719622130273,,"2005 starts, out of time",15,13
+Churn model leaderboard,MonthlyFee,ECE (points),6.490928167503779,,"2005 starts, out of time",16,13
+Churn model leaderboard,Market x Channel x RatePlan,ECE (points),4.06622389503684,,"2005 starts, out of time",17,13
+Churn model leaderboard,Naive Bayes (4 attributes),ECE (points),4.912634461006108,,"2005 starts, out of time",18,13
+Churn model leaderboard,Market,ECE (points),3.3105006174699962,,"2005 starts, out of time",19,13
+Churn model leaderboard,Channel,ECE (points),3.365368556181648,,"2005 starts, out of time",20,13
+Churn model leaderboard,RatePlan,ECE (points),2.128749576045296,,"2005 starts, out of time",21,13
+Churn model leaderboard,Start Month,ECE (points),4.796335494424408,,"2005 starts, out of time",22,13
+Cumulative gains,0%,Channel,0.0,,share of 2005 stoppers captured,100000,4
+Cumulative gains,1%,Channel,0.009029981459764561,,share of 2005 stoppers captured,100001,4
+Cumulative gains,2%,Channel,0.018059962919529122,,share of 2005 stoppers captured,100002,4
+Cumulative gains,3%,Channel,0.027089944379293678,,share of 2005 stoppers captured,100003,4
+Cumulative gains,4%,Channel,0.036119925839058244,,share of 2005 stoppers captured,100004,4
+Cumulative gains,5%,Channel,0.0451499072988228,,share of 2005 stoppers captured,100005,4
+Cumulative gains,6%,Channel,0.054179888758587355,,share of 2005 stoppers captured,100006,4
+Cumulative gains,7%,Channel,0.06320987021835194,,share of 2005 stoppers captured,100007,4
+Cumulative gains,8%,Channel,0.07223985167811649,,share of 2005 stoppers captured,100008,4
+Cumulative gains,9%,Channel,0.08126983313788104,,share of 2005 stoppers captured,100009,4
+Cumulative gains,10%,Channel,0.09277388149550483,,share of 2005 stoppers captured,100010,4
+Cumulative gains,11%,Channel,0.10580306361147096,,share of 2005 stoppers captured,100011,4
+Cumulative gains,12%,Channel,0.11883224572743709,,share of 2005 stoppers captured,100012,4
+Cumulative gains,13%,Channel,0.13186142784340324,,share of 2005 stoppers captured,100013,4
+Cumulative gains,14%,Channel,0.1448906099593694,,share of 2005 stoppers captured,100014,4
+Cumulative gains,15%,Channel,0.15791979207533552,,share of 2005 stoppers captured,100015,4
+Cumulative gains,16%,Channel,0.17094897419130164,,share of 2005 stoppers captured,100016,4
+Cumulative gains,17%,Channel,0.18397815630726783,,share of 2005 stoppers captured,100017,4
+Cumulative gains,18%,Channel,0.19700733842323392,,share of 2005 stoppers captured,100018,4
+Cumulative gains,19%,Channel,0.2100365205392001,,share of 2005 stoppers captured,100019,4
+Cumulative gains,20%,Channel,0.22306570265516623,,share of 2005 stoppers captured,100020,4
+Cumulative gains,21%,Channel,0.23609488477113239,,share of 2005 stoppers captured,100021,4
+Cumulative gains,22%,Channel,0.24912406688709848,,share of 2005 stoppers captured,100022,4
+Cumulative gains,23%,Channel,0.26215324900306464,,share of 2005 stoppers captured,100023,4
+Cumulative gains,24%,Channel,0.27518243111903073,,share of 2005 stoppers captured,100024,4
+Cumulative gains,25%,Channel,0.28821161323499694,,share of 2005 stoppers captured,100025,4
+Cumulative gains,26%,Channel,0.3012407953509631,,share of 2005 stoppers captured,100026,4
+Cumulative gains,27%,Channel,0.31299991451256787,,share of 2005 stoppers captured,100027,4
+Cumulative gains,28%,Channel,0.32316959759490976,,share of 2005 stoppers captured,100028,4
+Cumulative gains,29%,Channel,0.33333928067725166,,share of 2005 stoppers captured,100029,4
+Cumulative gains,30%,Channel,0.34350896375959367,,share of 2005 stoppers captured,100030,4
+Cumulative gains,31%,Channel,0.35367864684193556,,share of 2005 stoppers captured,100031,4
+Cumulative gains,32%,Channel,0.3638483299242775,,share of 2005 stoppers captured,100032,4
+Cumulative gains,33%,Channel,0.3740180130066194,,share of 2005 stoppers captured,100033,4
+Cumulative gains,34%,Channel,0.38418769608896136,,share of 2005 stoppers captured,100034,4
+Cumulative gains,35%,Channel,0.39435737917130326,,share of 2005 stoppers captured,100035,4
+Cumulative gains,36%,Channel,0.4045270622536452,,share of 2005 stoppers captured,100036,4
+Cumulative gains,37%,Channel,0.4146967453359871,,share of 2005 stoppers captured,100037,4
+Cumulative gains,38%,Channel,0.4248664284183291,,share of 2005 stoppers captured,100038,4
+Cumulative gains,39%,Channel,0.435036111500671,,share of 2005 stoppers captured,100039,4
+Cumulative gains,40%,Channel,0.44520579458301296,,share of 2005 stoppers captured,100040,4
+Cumulative gains,41%,Channel,0.45537547766535486,,share of 2005 stoppers captured,100041,4
+Cumulative gains,42%,Channel,0.4655451607476967,,share of 2005 stoppers captured,100042,4
+Cumulative gains,43%,Channel,0.4757148438300387,,share of 2005 stoppers captured,100043,4
+Cumulative gains,44%,Channel,0.4858845269123806,,share of 2005 stoppers captured,100044,4
+Cumulative gains,45%,Channel,0.49605420999472255,,share of 2005 stoppers captured,100045,4
+Cumulative gains,46%,Channel,0.5062238930770645,,share of 2005 stoppers captured,100046,4
+Cumulative gains,47%,Channel,0.5163935761594064,,share of 2005 stoppers captured,100047,4
+Cumulative gains,48%,Channel,0.5265632592417483,,share of 2005 stoppers captured,100048,4
+Cumulative gains,49%,Channel,0.5367329423240902,,share of 2005 stoppers captured,100049,4
+Cumulative gains,50%,Channel,0.5469026254064321,,share of 2005 stoppers captured,100050,4
+Cumulative gains,51%,Channel,0.5570723084887741,,share of 2005 stoppers captured,100051,4
+Cumulative gains,52%,Channel,0.567241991571116,,share of 2005 stoppers captured,100052,4
+Cumulative gains,53%,Channel,0.5774116746534579,,share of 2005 stoppers captured,100053,4
+Cumulative gains,54%,Channel,0.5875813577357998,,share of 2005 stoppers captured,100054,4
+Cumulative gains,55%,Channel,0.5977510408181418,,share of 2005 stoppers captured,100055,4
+Cumulative gains,56%,Channel,0.6079207239004837,,share of 2005 stoppers captured,100056,4
+Cumulative gains,57%,Channel,0.6180904069828257,,share of 2005 stoppers captured,100057,4
+Cumulative gains,58%,Channel,0.6282600900651675,,share of 2005 stoppers captured,100058,4
+Cumulative gains,59%,Channel,0.6384297731475094,,share of 2005 stoppers captured,100059,4
+Cumulative gains,60%,Channel,0.6485994562298514,,share of 2005 stoppers captured,100060,4
+Cumulative gains,61%,Channel,0.6587691393121933,,share of 2005 stoppers captured,100061,4
+Cumulative gains,62%,Channel,0.6689388223945353,,share of 2005 stoppers captured,100062,4
+Cumulative gains,63%,Channel,0.6791085054768772,,share of 2005 stoppers captured,100063,4
+Cumulative gains,64%,Channel,0.6892781885592192,,share of 2005 stoppers captured,100064,4
+Cumulative gains,65%,Channel,0.699447871641561,,share of 2005 stoppers captured,100065,4
+Cumulative gains,66%,Channel,0.709617554723903,,share of 2005 stoppers captured,100066,4
+Cumulative gains,67%,Channel,0.719787237806245,,share of 2005 stoppers captured,100067,4
+Cumulative gains,68%,Channel,0.7299569208885868,,share of 2005 stoppers captured,100068,4
+Cumulative gains,69%,Channel,0.7401266039709288,,share of 2005 stoppers captured,100069,4
+Cumulative gains,70%,Channel,0.7502962870532707,,share of 2005 stoppers captured,100070,4
+Cumulative gains,71%,Channel,0.7604659701356126,,share of 2005 stoppers captured,100071,4
+Cumulative gains,72%,Channel,0.7706356532179544,,share of 2005 stoppers captured,100072,4
+Cumulative gains,73%,Channel,0.7808053363002965,,share of 2005 stoppers captured,100073,4
+Cumulative gains,74%,Channel,0.7909750193826383,,share of 2005 stoppers captured,100074,4
+Cumulative gains,75%,Channel,0.8011447024649803,,share of 2005 stoppers captured,100075,4
+Cumulative gains,76%,Channel,0.8113143855473222,,share of 2005 stoppers captured,100076,4
+Cumulative gains,77%,Channel,0.8214840686296639,,share of 2005 stoppers captured,100077,4
+Cumulative gains,78%,Channel,0.8316537517120061,,share of 2005 stoppers captured,100078,4
+Cumulative gains,79%,Channel,0.841823434794348,,share of 2005 stoppers captured,100079,4
+Cumulative gains,80%,Channel,0.8519931178766901,,share of 2005 stoppers captured,100080,4
+Cumulative gains,81%,Channel,0.862162800959032,,share of 2005 stoppers captured,100081,4
+Cumulative gains,82%,Channel,0.8723324840413739,,share of 2005 stoppers captured,100082,4
+Cumulative gains,83%,Channel,0.8825021671237158,,share of 2005 stoppers captured,100083,4
+Cumulative gains,84%,Channel,0.8926718502060574,,share of 2005 stoppers captured,100084,4
+Cumulative gains,85%,Channel,0.9006761128325439,,share of 2005 stoppers captured,100085,4
+Cumulative gains,86%,Channel,0.9072977053103743,,share of 2005 stoppers captured,100086,4
+Cumulative gains,87%,Channel,0.9139192977882047,,share of 2005 stoppers captured,100087,4
+Cumulative gains,88%,Channel,0.9205408902660352,,share of 2005 stoppers captured,100088,4
+Cumulative gains,89%,Channel,0.9271624827438656,,share of 2005 stoppers captured,100089,4
+Cumulative gains,90%,Channel,0.9337840752216959,,share of 2005 stoppers captured,100090,4
+Cumulative gains,91%,Channel,0.9404056676995265,,share of 2005 stoppers captured,100091,4
+Cumulative gains,92%,Channel,0.9470272601773568,,share of 2005 stoppers captured,100092,4
+Cumulative gains,93%,Channel,0.9536488526551872,,share of 2005 stoppers captured,100093,4
+Cumulative gains,94%,Channel,0.9602704451330177,,share of 2005 stoppers captured,100094,4
+Cumulative gains,95%,Channel,0.9668920376108481,,share of 2005 stoppers captured,100095,4
+Cumulative gains,96%,Channel,0.9735136300886784,,share of 2005 stoppers captured,100096,4
+Cumulative gains,97%,Channel,0.9801352225665088,,share of 2005 stoppers captured,100097,4
+Cumulative gains,98%,Channel,0.9867568150443391,,share of 2005 stoppers captured,100098,4
+Cumulative gains,99%,Channel,0.9933784075221697,,share of 2005 stoppers captured,100099,4
+Cumulative gains,100%,Channel,1.0,,share of 2005 stoppers captured,100100,4
+Cumulative gains,0%,Market,0.0,,share of 2005 stoppers captured,100000,14
+Cumulative gains,1%,Market,0.011385421188266156,,share of 2005 stoppers captured,100001,14
+Cumulative gains,2%,Market,0.022770842376532312,,share of 2005 stoppers captured,100002,14
+Cumulative gains,3%,Market,0.034156263564798464,,share of 2005 stoppers captured,100003,14
+Cumulative gains,4%,Market,0.045541684753064623,,share of 2005 stoppers captured,100004,14
+Cumulative gains,5%,Market,0.056927105941330776,,share of 2005 stoppers captured,100005,14
+Cumulative gains,6%,Market,0.06831252712959693,,share of 2005 stoppers captured,100006,14
+Cumulative gains,7%,Market,0.07969794831786309,,share of 2005 stoppers captured,100007,14
+Cumulative gains,8%,Market,0.09108336950612925,,share of 2005 stoppers captured,100008,14
+Cumulative gains,9%,Market,0.10246879069439539,,share of 2005 stoppers captured,100009,14
+Cumulative gains,10%,Market,0.11385421188266155,,share of 2005 stoppers captured,100010,14
+Cumulative gains,11%,Market,0.12523963307092773,,share of 2005 stoppers captured,100011,14
+Cumulative gains,12%,Market,0.13662505425919386,,share of 2005 stoppers captured,100012,14
+Cumulative gains,13%,Market,0.14801047544746002,,share of 2005 stoppers captured,100013,14
+Cumulative gains,14%,Market,0.15939589663572618,,share of 2005 stoppers captured,100014,14
+Cumulative gains,15%,Market,0.17078131782399233,,share of 2005 stoppers captured,100015,14
+Cumulative gains,16%,Market,0.1821667390122585,,share of 2005 stoppers captured,100016,14
+Cumulative gains,17%,Market,0.19355216020052468,,share of 2005 stoppers captured,100017,14
+Cumulative gains,18%,Market,0.20493758138879078,,share of 2005 stoppers captured,100018,14
+Cumulative gains,19%,Market,0.21632300257705694,,share of 2005 stoppers captured,100019,14
+Cumulative gains,20%,Market,0.2277084237653231,,share of 2005 stoppers captured,100020,14
+Cumulative gains,21%,Market,0.23909384495358926,,share of 2005 stoppers captured,100021,14
+Cumulative gains,22%,Market,0.25047926614185545,,share of 2005 stoppers captured,100022,14
+Cumulative gains,23%,Market,0.2618646873301216,,share of 2005 stoppers captured,100023,14
+Cumulative gains,24%,Market,0.2732501085183877,,share of 2005 stoppers captured,100024,14
+Cumulative gains,25%,Market,0.2846355297066539,,share of 2005 stoppers captured,100025,14
+Cumulative gains,26%,Market,0.29602095089492003,,share of 2005 stoppers captured,100026,14
+Cumulative gains,27%,Market,0.3074063720831862,,share of 2005 stoppers captured,100027,14
+Cumulative gains,28%,Market,0.31879179327145235,,share of 2005 stoppers captured,100028,14
+Cumulative gains,29%,Market,0.3301772144597185,,share of 2005 stoppers captured,100029,14
+Cumulative gains,30%,Market,0.34156263564798467,,share of 2005 stoppers captured,100030,14
+Cumulative gains,31%,Market,0.3529480568362508,,share of 2005 stoppers captured,100031,14
+Cumulative gains,32%,Market,0.364333478024517,,share of 2005 stoppers captured,100032,14
+Cumulative gains,33%,Market,0.3757188992127832,,share of 2005 stoppers captured,100033,14
+Cumulative gains,34%,Market,0.38710432040104936,,share of 2005 stoppers captured,100034,14
+Cumulative gains,35%,Market,0.39848974158931544,,share of 2005 stoppers captured,100035,14
+Cumulative gains,36%,Market,0.40987516277758157,,share of 2005 stoppers captured,100036,14
+Cumulative gains,37%,Market,0.42126058396584776,,share of 2005 stoppers captured,100037,14
+Cumulative gains,38%,Market,0.4326460051541139,,share of 2005 stoppers captured,100038,14
+Cumulative gains,39%,Market,0.4440314263423801,,share of 2005 stoppers captured,100039,14
+Cumulative gains,40%,Market,0.4554168475306462,,share of 2005 stoppers captured,100040,14
+Cumulative gains,41%,Market,0.4668022687189124,,share of 2005 stoppers captured,100041,14
+Cumulative gains,42%,Market,0.4781876899071785,,share of 2005 stoppers captured,100042,14
+Cumulative gains,43%,Market,0.4895731110954447,,share of 2005 stoppers captured,100043,14
+Cumulative gains,44%,Market,0.5009585322837109,,share of 2005 stoppers captured,100044,14
+Cumulative gains,45%,Market,0.512343953471977,,share of 2005 stoppers captured,100045,14
+Cumulative gains,46%,Market,0.5237293746602432,,share of 2005 stoppers captured,100046,14
+Cumulative gains,47%,Market,0.5351147958485094,,share of 2005 stoppers captured,100047,14
+Cumulative gains,48%,Market,0.5465002170367754,,share of 2005 stoppers captured,100048,14
+Cumulative gains,49%,Market,0.5578856382250416,,share of 2005 stoppers captured,100049,14
+Cumulative gains,50%,Market,0.5692710594133078,,share of 2005 stoppers captured,100050,14
+Cumulative gains,51%,Market,0.5806186007657674,,share of 2005 stoppers captured,100051,14
+Cumulative gains,52%,Market,0.5907632565065298,,share of 2005 stoppers captured,100052,14
+Cumulative gains,53%,Market,0.6009079122472923,,share of 2005 stoppers captured,100053,14
+Cumulative gains,54%,Market,0.6110525679880547,,share of 2005 stoppers captured,100054,14
+Cumulative gains,55%,Market,0.6211972237288171,,share of 2005 stoppers captured,100055,14
+Cumulative gains,56%,Market,0.6313418794695795,,share of 2005 stoppers captured,100056,14
+Cumulative gains,57%,Market,0.641486535210342,,share of 2005 stoppers captured,100057,14
+Cumulative gains,58%,Market,0.6516311909511043,,share of 2005 stoppers captured,100058,14
+Cumulative gains,59%,Market,0.6617758466918668,,share of 2005 stoppers captured,100059,14
+Cumulative gains,60%,Market,0.6719205024326292,,share of 2005 stoppers captured,100060,14
+Cumulative gains,61%,Market,0.6820651581733916,,share of 2005 stoppers captured,100061,14
+Cumulative gains,62%,Market,0.6922098139141541,,share of 2005 stoppers captured,100062,14
+Cumulative gains,63%,Market,0.7023544696549165,,share of 2005 stoppers captured,100063,14
+Cumulative gains,64%,Market,0.712499125395679,,share of 2005 stoppers captured,100064,14
+Cumulative gains,65%,Market,0.7226437811364413,,share of 2005 stoppers captured,100065,14
+Cumulative gains,66%,Market,0.7327884368772037,,share of 2005 stoppers captured,100066,14
+Cumulative gains,67%,Market,0.7429330926179663,,share of 2005 stoppers captured,100067,14
+Cumulative gains,68%,Market,0.7530777483587286,,share of 2005 stoppers captured,100068,14
+Cumulative gains,69%,Market,0.7632224040994912,,share of 2005 stoppers captured,100069,14
+Cumulative gains,70%,Market,0.7733670598402537,,share of 2005 stoppers captured,100070,14
+Cumulative gains,71%,Market,0.783511715581016,,share of 2005 stoppers captured,100071,14
+Cumulative gains,72%,Market,0.7936563713217784,,share of 2005 stoppers captured,100072,14
+Cumulative gains,73%,Market,0.8038010270625409,,share of 2005 stoppers captured,100073,14
+Cumulative gains,74%,Market,0.8139456828033031,,share of 2005 stoppers captured,100074,14
+Cumulative gains,75%,Market,0.8240903385440657,,share of 2005 stoppers captured,100075,14
+Cumulative gains,76%,Market,0.8342349942848282,,share of 2005 stoppers captured,100076,14
+Cumulative gains,77%,Market,0.8443796500255905,,share of 2005 stoppers captured,100077,14
+Cumulative gains,78%,Market,0.854524305766353,,share of 2005 stoppers captured,100078,14
+Cumulative gains,79%,Market,0.8646689615071154,,share of 2005 stoppers captured,100079,14
+Cumulative gains,80%,Market,0.8723634490273467,,share of 2005 stoppers captured,100080,14
+Cumulative gains,81%,Market,0.8787452765759793,,share of 2005 stoppers captured,100081,14
+Cumulative gains,82%,Market,0.885127104124612,,share of 2005 stoppers captured,100082,14
+Cumulative gains,83%,Market,0.8915089316732447,,share of 2005 stoppers captured,100083,14
+Cumulative gains,84%,Market,0.8978907592218773,,share of 2005 stoppers captured,100084,14
+Cumulative gains,85%,Market,0.90427258677051,,share of 2005 stoppers captured,100085,14
+Cumulative gains,86%,Market,0.9106544143191427,,share of 2005 stoppers captured,100086,14
+Cumulative gains,87%,Market,0.9170362418677753,,share of 2005 stoppers captured,100087,14
+Cumulative gains,88%,Market,0.923418069416408,,share of 2005 stoppers captured,100088,14
+Cumulative gains,89%,Market,0.9297998969650407,,share of 2005 stoppers captured,100089,14
+Cumulative gains,90%,Market,0.9361817245136733,,share of 2005 stoppers captured,100090,14
+Cumulative gains,91%,Market,0.942563552062306,,share of 2005 stoppers captured,100091,14
+Cumulative gains,92%,Market,0.9489453796109387,,share of 2005 stoppers captured,100092,14
+Cumulative gains,93%,Market,0.9553272071595715,,share of 2005 stoppers captured,100093,14
+Cumulative gains,94%,Market,0.961709034708204,,share of 2005 stoppers captured,100094,14
+Cumulative gains,95%,Market,0.9680908622568367,,share of 2005 stoppers captured,100095,14
+Cumulative gains,96%,Market,0.9744726898054693,,share of 2005 stoppers captured,100096,14
+Cumulative gains,97%,Market,0.980854517354102,,share of 2005 stoppers captured,100097,14
+Cumulative gains,98%,Market,0.9872363449027347,,share of 2005 stoppers captured,100098,14
+Cumulative gains,99%,Market,0.9936181724513673,,share of 2005 stoppers captured,100099,14
+Cumulative gains,100%,Market,1.0,,share of 2005 stoppers captured,100100,14
+Cumulative gains,0%,MonthlyFee,0.0,,share of 2005 stoppers captured,100000,15
+Cumulative gains,1%,MonthlyFee,0.022844113790414813,,share of 2005 stoppers captured,100001,15
+Cumulative gains,2%,MonthlyFee,0.0427829882305733,,share of 2005 stoppers captured,100002,15
+Cumulative gains,3%,MonthlyFee,0.060629752615798414,,share of 2005 stoppers captured,100003,15
+Cumulative gains,4%,MonthlyFee,0.07416803882043801,,share of 2005 stoppers captured,100004,15
+Cumulative gains,5%,MonthlyFee,0.08722817664212967,,share of 2005 stoppers captured,100005,15
+Cumulative gains,6%,MonthlyFee,0.1002883144638213,,share of 2005 stoppers captured,100006,15
+Cumulative gains,7%,MonthlyFee,0.11334845228551298,,share of 2005 stoppers captured,100007,15
+Cumulative gains,8%,MonthlyFee,0.12640859010720462,,share of 2005 stoppers captured,100008,15
+Cumulative gains,9%,MonthlyFee,0.13946872792889628,,share of 2005 stoppers captured,100009,15
+Cumulative gains,10%,MonthlyFee,0.15252886575058794,,share of 2005 stoppers captured,100010,15
+Cumulative gains,11%,MonthlyFee,0.1655596711115341,,share of 2005 stoppers captured,100011,15
+Cumulative gains,12%,MonthlyFee,0.17824176147418921,,share of 2005 stoppers captured,100012,15
+Cumulative gains,13%,MonthlyFee,0.19092385183684432,,share of 2005 stoppers captured,100013,15
+Cumulative gains,14%,MonthlyFee,0.20360594219949946,,share of 2005 stoppers captured,100014,15
+Cumulative gains,15%,MonthlyFee,0.21628803256215454,,share of 2005 stoppers captured,100015,15
+Cumulative gains,16%,MonthlyFee,0.22897012292480967,,share of 2005 stoppers captured,100016,15
+Cumulative gains,17%,MonthlyFee,0.2416522132874648,,share of 2005 stoppers captured,100017,15
+Cumulative gains,18%,MonthlyFee,0.2543343036501199,,share of 2005 stoppers captured,100018,15
+Cumulative gains,19%,MonthlyFee,0.26701639401277505,,share of 2005 stoppers captured,100019,15
+Cumulative gains,20%,MonthlyFee,0.27969848437543016,,share of 2005 stoppers captured,100020,15
+Cumulative gains,21%,MonthlyFee,0.29238057473808526,,share of 2005 stoppers captured,100021,15
+Cumulative gains,22%,MonthlyFee,0.30506266510074037,,share of 2005 stoppers captured,100022,15
+Cumulative gains,23%,MonthlyFee,0.3177447554633954,,share of 2005 stoppers captured,100023,15
+Cumulative gains,24%,MonthlyFee,0.3304268458260506,,share of 2005 stoppers captured,100024,15
+Cumulative gains,25%,MonthlyFee,0.3431089361887057,,share of 2005 stoppers captured,100025,15
+Cumulative gains,26%,MonthlyFee,0.3557910265513608,,share of 2005 stoppers captured,100026,15
+Cumulative gains,27%,MonthlyFee,0.3684731169140159,,share of 2005 stoppers captured,100027,15
+Cumulative gains,28%,MonthlyFee,0.38115520727667107,,share of 2005 stoppers captured,100028,15
+Cumulative gains,29%,MonthlyFee,0.39383729763932607,,share of 2005 stoppers captured,100029,15
+Cumulative gains,30%,MonthlyFee,0.40651938800198134,,share of 2005 stoppers captured,100030,15
+Cumulative gains,31%,MonthlyFee,0.4192014783646364,,share of 2005 stoppers captured,100031,15
+Cumulative gains,32%,MonthlyFee,0.4318835687272915,,share of 2005 stoppers captured,100032,15
+Cumulative gains,33%,MonthlyFee,0.4445656590899466,,share of 2005 stoppers captured,100033,15
+Cumulative gains,34%,MonthlyFee,0.4572477494526017,,share of 2005 stoppers captured,100034,15
+Cumulative gains,35%,MonthlyFee,0.4699298398152569,,share of 2005 stoppers captured,100035,15
+Cumulative gains,36%,MonthlyFee,0.4826119301779119,,share of 2005 stoppers captured,100036,15
+Cumulative gains,37%,MonthlyFee,0.49529402054056704,,share of 2005 stoppers captured,100037,15
+Cumulative gains,38%,MonthlyFee,0.5079761109032223,,share of 2005 stoppers captured,100038,15
+Cumulative gains,39%,MonthlyFee,0.5206582012658774,,share of 2005 stoppers captured,100039,15
+Cumulative gains,40%,MonthlyFee,0.5333402916285324,,share of 2005 stoppers captured,100040,15
+Cumulative gains,41%,MonthlyFee,0.5460223819911876,,share of 2005 stoppers captured,100041,15
+Cumulative gains,42%,MonthlyFee,0.5587044723538427,,share of 2005 stoppers captured,100042,15
+Cumulative gains,43%,MonthlyFee,0.5707238651973687,,share of 2005 stoppers captured,100043,15
+Cumulative gains,44%,MonthlyFee,0.5780466302492736,,share of 2005 stoppers captured,100044,15
+Cumulative gains,45%,MonthlyFee,0.5853693953011786,,share of 2005 stoppers captured,100045,15
+Cumulative gains,46%,MonthlyFee,0.5926921603530835,,share of 2005 stoppers captured,100046,15
+Cumulative gains,47%,MonthlyFee,0.6000149254049884,,share of 2005 stoppers captured,100047,15
+Cumulative gains,48%,MonthlyFee,0.6073376904568932,,share of 2005 stoppers captured,100048,15
+Cumulative gains,49%,MonthlyFee,0.614660455508798,,share of 2005 stoppers captured,100049,15
+Cumulative gains,50%,MonthlyFee,0.621983220560703,,share of 2005 stoppers captured,100050,15
+Cumulative gains,51%,MonthlyFee,0.629305985612608,,share of 2005 stoppers captured,100051,15
+Cumulative gains,52%,MonthlyFee,0.6366287506645129,,share of 2005 stoppers captured,100052,15
+Cumulative gains,53%,MonthlyFee,0.6439515157164177,,share of 2005 stoppers captured,100053,15
+Cumulative gains,54%,MonthlyFee,0.6512742807683226,,share of 2005 stoppers captured,100054,15
+Cumulative gains,55%,MonthlyFee,0.6585970458202275,,share of 2005 stoppers captured,100055,15
+Cumulative gains,56%,MonthlyFee,0.6659198108721324,,share of 2005 stoppers captured,100056,15
+Cumulative gains,57%,MonthlyFee,0.6732425759240374,,share of 2005 stoppers captured,100057,15
+Cumulative gains,58%,MonthlyFee,0.6805653409759421,,share of 2005 stoppers captured,100058,15
+Cumulative gains,59%,MonthlyFee,0.6878881060278471,,share of 2005 stoppers captured,100059,15
+Cumulative gains,60%,MonthlyFee,0.695210871079752,,share of 2005 stoppers captured,100060,15
+Cumulative gains,61%,MonthlyFee,0.7025336361316569,,share of 2005 stoppers captured,100061,15
+Cumulative gains,62%,MonthlyFee,0.7098564011835619,,share of 2005 stoppers captured,100062,15
+Cumulative gains,63%,MonthlyFee,0.7171791662354667,,share of 2005 stoppers captured,100063,15
+Cumulative gains,64%,MonthlyFee,0.7245019312873716,,share of 2005 stoppers captured,100064,15
+Cumulative gains,65%,MonthlyFee,0.7318246963392765,,share of 2005 stoppers captured,100065,15
+Cumulative gains,66%,MonthlyFee,0.7391474613911814,,share of 2005 stoppers captured,100066,15
+Cumulative gains,67%,MonthlyFee,0.7464702264430864,,share of 2005 stoppers captured,100067,15
+Cumulative gains,68%,MonthlyFee,0.7537929914949912,,share of 2005 stoppers captured,100068,15
+Cumulative gains,69%,MonthlyFee,0.7611157565468962,,share of 2005 stoppers captured,100069,15
+Cumulative gains,70%,MonthlyFee,0.768438521598801,,share of 2005 stoppers captured,100070,15
+Cumulative gains,71%,MonthlyFee,0.775761286650706,,share of 2005 stoppers captured,100071,15
+Cumulative gains,72%,MonthlyFee,0.7833395373765705,,share of 2005 stoppers captured,100072,15
+Cumulative gains,73%,MonthlyFee,0.7909311063528733,,share of 2005 stoppers captured,100073,15
+Cumulative gains,74%,MonthlyFee,0.797442019133287,,share of 2005 stoppers captured,100074,15
+Cumulative gains,75%,MonthlyFee,0.8039529319137009,,share of 2005 stoppers captured,100075,15
+Cumulative gains,76%,MonthlyFee,0.8104638446941146,,share of 2005 stoppers captured,100076,15
+Cumulative gains,77%,MonthlyFee,0.8169747574745284,,share of 2005 stoppers captured,100077,15
+Cumulative gains,78%,MonthlyFee,0.8238723368606895,,share of 2005 stoppers captured,100078,15
+Cumulative gains,79%,MonthlyFee,0.8308937154053834,,share of 2005 stoppers captured,100079,15
+Cumulative gains,80%,MonthlyFee,0.838847688700956,,share of 2005 stoppers captured,100080,15
+Cumulative gains,81%,MonthlyFee,0.8468294440225345,,share of 2005 stoppers captured,100081,15
+Cumulative gains,82%,MonthlyFee,0.8548111993441128,,share of 2005 stoppers captured,100082,15
+Cumulative gains,83%,MonthlyFee,0.8627929546656911,,share of 2005 stoppers captured,100083,15
+Cumulative gains,84%,MonthlyFee,0.8707747099872694,,share of 2005 stoppers captured,100084,15
+Cumulative gains,85%,MonthlyFee,0.8787564653088478,,share of 2005 stoppers captured,100085,15
+Cumulative gains,86%,MonthlyFee,0.8867382206304262,,share of 2005 stoppers captured,100086,15
+Cumulative gains,87%,MonthlyFee,0.8947199759520046,,share of 2005 stoppers captured,100087,15
+Cumulative gains,88%,MonthlyFee,0.9027017312735829,,share of 2005 stoppers captured,100088,15
+Cumulative gains,89%,MonthlyFee,0.9106834865951612,,share of 2005 stoppers captured,100089,15
+Cumulative gains,90%,MonthlyFee,0.9186652419167397,,share of 2005 stoppers captured,100090,15
+Cumulative gains,91%,MonthlyFee,0.926646997238318,,share of 2005 stoppers captured,100091,15
+Cumulative gains,92%,MonthlyFee,0.9346287525598963,,share of 2005 stoppers captured,100092,15
+Cumulative gains,93%,MonthlyFee,0.9426105078814748,,share of 2005 stoppers captured,100093,15
+Cumulative gains,94%,MonthlyFee,0.9505922632030531,,share of 2005 stoppers captured,100094,15
+Cumulative gains,95%,MonthlyFee,0.9585740185246316,,share of 2005 stoppers captured,100095,15
+Cumulative gains,96%,MonthlyFee,0.9665557738462098,,share of 2005 stoppers captured,100096,15
+Cumulative gains,97%,MonthlyFee,0.9745375291677884,,share of 2005 stoppers captured,100097,15
+Cumulative gains,98%,MonthlyFee,0.9825192844893667,,share of 2005 stoppers captured,100098,15
+Cumulative gains,99%,MonthlyFee,0.990762663830202,,share of 2005 stoppers captured,100099,15
+Cumulative gains,100%,MonthlyFee,1.0,,share of 2005 stoppers captured,100100,15
+Cumulative gains,0%,Start Month,0.0,,share of 2005 stoppers captured,100000,16
+Cumulative gains,1%,Start Month,0.011174936778696102,,share of 2005 stoppers captured,100001,16
+Cumulative gains,2%,Start Month,0.022349873557392205,,share of 2005 stoppers captured,100002,16
+Cumulative gains,3%,Start Month,0.0335248103360883,,share of 2005 stoppers captured,100003,16
+Cumulative gains,4%,Start Month,0.04469974711478441,,share of 2005 stoppers captured,100004,16
+Cumulative gains,5%,Start Month,0.055874683893480506,,share of 2005 stoppers captured,100005,16
+Cumulative gains,6%,Start Month,0.0670496206721766,,share of 2005 stoppers captured,100006,16
+Cumulative gains,7%,Start Month,0.0782245574508727,,share of 2005 stoppers captured,100007,16
+Cumulative gains,8%,Start Month,0.08809570367542628,,share of 2005 stoppers captured,100008,16
+Cumulative gains,9%,Start Month,0.0969070977585736,,share of 2005 stoppers captured,100009,16
+Cumulative gains,10%,Start Month,0.10571849184172095,,share of 2005 stoppers captured,100010,16
+Cumulative gains,11%,Start Month,0.11452988592486829,,share of 2005 stoppers captured,100011,16
+Cumulative gains,12%,Start Month,0.12334128000801561,,share of 2005 stoppers captured,100012,16
+Cumulative gains,13%,Start Month,0.13215267409116294,,share of 2005 stoppers captured,100013,16
+Cumulative gains,14%,Start Month,0.1409640681743103,,share of 2005 stoppers captured,100014,16
+Cumulative gains,15%,Start Month,0.1497754622574576,,share of 2005 stoppers captured,100015,16
+Cumulative gains,16%,Start Month,0.15858685634060496,,share of 2005 stoppers captured,100016,16
+Cumulative gains,17%,Start Month,0.1673982504237523,,share of 2005 stoppers captured,100017,16
+Cumulative gains,18%,Start Month,0.1776344668200732,,share of 2005 stoppers captured,100018,16
+Cumulative gains,19%,Start Month,0.18805879401609624,,share of 2005 stoppers captured,100019,16
+Cumulative gains,20%,Start Month,0.19848312121211925,,share of 2005 stoppers captured,100020,16
+Cumulative gains,21%,Start Month,0.2089074484081422,,share of 2005 stoppers captured,100021,16
+Cumulative gains,22%,Start Month,0.21933177560416522,,share of 2005 stoppers captured,100022,16
+Cumulative gains,23%,Start Month,0.22975610280018824,,share of 2005 stoppers captured,100023,16
+Cumulative gains,24%,Start Month,0.24018042999621128,,share of 2005 stoppers captured,100024,16
+Cumulative gains,25%,Start Month,0.2506047571922343,,share of 2005 stoppers captured,100025,16
+Cumulative gains,26%,Start Month,0.2612531035740301,,share of 2005 stoppers captured,100026,16
+Cumulative gains,27%,Start Month,0.2720588088948889,,share of 2005 stoppers captured,100027,16
+Cumulative gains,28%,Start Month,0.28286451421574776,,share of 2005 stoppers captured,100028,16
+Cumulative gains,29%,Start Month,0.2936702195366066,,share of 2005 stoppers captured,100029,16
+Cumulative gains,30%,Start Month,0.30447592485746544,,share of 2005 stoppers captured,100030,16
+Cumulative gains,31%,Start Month,0.31528163017832433,,share of 2005 stoppers captured,100031,16
+Cumulative gains,32%,Start Month,0.3260873354991832,,share of 2005 stoppers captured,100032,16
+Cumulative gains,33%,Start Month,0.33690586290624347,,share of 2005 stoppers captured,100033,16
+Cumulative gains,34%,Start Month,0.34783779235969403,,share of 2005 stoppers captured,100034,16
+Cumulative gains,35%,Start Month,0.3587697218131446,,share of 2005 stoppers captured,100035,16
+Cumulative gains,36%,Start Month,0.3697016512665951,,share of 2005 stoppers captured,100036,16
+Cumulative gains,37%,Start Month,0.38063358072004566,,share of 2005 stoppers captured,100037,16
+Cumulative gains,38%,Start Month,0.3915655101734963,,share of 2005 stoppers captured,100038,16
+Cumulative gains,39%,Start Month,0.40249743962694684,,share of 2005 stoppers captured,100039,16
+Cumulative gains,40%,Start Month,0.4134293690803974,,share of 2005 stoppers captured,100040,16
+Cumulative gains,41%,Start Month,0.4237684197046614,,share of 2005 stoppers captured,100041,16
+Cumulative gains,42%,Start Month,0.4338796829385609,,share of 2005 stoppers captured,100042,16
+Cumulative gains,43%,Start Month,0.4439909461724605,,share of 2005 stoppers captured,100043,16
+Cumulative gains,44%,Start Month,0.45410220940636,,share of 2005 stoppers captured,100044,16
+Cumulative gains,45%,Start Month,0.4642134726402595,,share of 2005 stoppers captured,100045,16
+Cumulative gains,46%,Start Month,0.47432473587415896,,share of 2005 stoppers captured,100046,16
+Cumulative gains,47%,Start Month,0.4844359991080585,,share of 2005 stoppers captured,100047,16
+Cumulative gains,48%,Start Month,0.494547262341958,,share of 2005 stoppers captured,100048,16
+Cumulative gains,49%,Start Month,0.5047032212420701,,share of 2005 stoppers captured,100049,16
+Cumulative gains,50%,Start Month,0.5149132542958552,,share of 2005 stoppers captured,100050,16
+Cumulative gains,51%,Start Month,0.5251232873496402,,share of 2005 stoppers captured,100051,16
+Cumulative gains,52%,Start Month,0.5353333204034252,,share of 2005 stoppers captured,100052,16
+Cumulative gains,53%,Start Month,0.5455433534572102,,share of 2005 stoppers captured,100053,16
+Cumulative gains,54%,Start Month,0.5557533865109952,,share of 2005 stoppers captured,100054,16
+Cumulative gains,55%,Start Month,0.5659634195647801,,share of 2005 stoppers captured,100055,16
+Cumulative gains,56%,Start Month,0.5761734526185651,,share of 2005 stoppers captured,100056,16
+Cumulative gains,57%,Start Month,0.5863372111182091,,share of 2005 stoppers captured,100057,16
+Cumulative gains,58%,Start Month,0.5964956126016593,,share of 2005 stoppers captured,100058,16
+Cumulative gains,59%,Start Month,0.6066540140851098,,share of 2005 stoppers captured,100059,16
+Cumulative gains,60%,Start Month,0.61681241556856,,share of 2005 stoppers captured,100060,16
+Cumulative gains,61%,Start Month,0.6269708170520104,,share of 2005 stoppers captured,100061,16
+Cumulative gains,62%,Start Month,0.6371292185354608,,share of 2005 stoppers captured,100062,16
+Cumulative gains,63%,Start Month,0.647287620018911,,share of 2005 stoppers captured,100063,16
+Cumulative gains,64%,Start Month,0.6574460215023614,,share of 2005 stoppers captured,100064,16
+Cumulative gains,65%,Start Month,0.6671655819195378,,share of 2005 stoppers captured,100065,16
+Cumulative gains,66%,Start Month,0.6763756235302639,,share of 2005 stoppers captured,100066,16
+Cumulative gains,67%,Start Month,0.6855856651409901,,share of 2005 stoppers captured,100067,16
+Cumulative gains,68%,Start Month,0.6947957067517161,,share of 2005 stoppers captured,100068,16
+Cumulative gains,69%,Start Month,0.7040057483624422,,share of 2005 stoppers captured,100069,16
+Cumulative gains,70%,Start Month,0.7132157899731683,,share of 2005 stoppers captured,100070,16
+Cumulative gains,71%,Start Month,0.7224258315838944,,share of 2005 stoppers captured,100071,16
+Cumulative gains,72%,Start Month,0.7316358731946204,,share of 2005 stoppers captured,100072,16
+Cumulative gains,73%,Start Month,0.7408459148053466,,share of 2005 stoppers captured,100073,16
+Cumulative gains,74%,Start Month,0.7500559564160726,,share of 2005 stoppers captured,100074,16
+Cumulative gains,75%,Start Month,0.7595292089944559,,share of 2005 stoppers captured,100075,16
+Cumulative gains,76%,Start Month,0.769015651571774,,share of 2005 stoppers captured,100076,16
+Cumulative gains,77%,Start Month,0.778502094149092,,share of 2005 stoppers captured,100077,16
+Cumulative gains,78%,Start Month,0.7879885367264101,,share of 2005 stoppers captured,100078,16
+Cumulative gains,79%,Start Month,0.7974749793037282,,share of 2005 stoppers captured,100079,16
+Cumulative gains,80%,Start Month,0.8069614218810461,,share of 2005 stoppers captured,100080,16
+Cumulative gains,81%,Start Month,0.8164478644583643,,share of 2005 stoppers captured,100081,16
+Cumulative gains,82%,Start Month,0.8259343070356824,,share of 2005 stoppers captured,100082,16
+Cumulative gains,83%,Start Month,0.8354207496130003,,share of 2005 stoppers captured,100083,16
+Cumulative gains,84%,Start Month,0.8450026040650962,,share of 2005 stoppers captured,100084,16
+Cumulative gains,85%,Start Month,0.8547747807806464,,share of 2005 stoppers captured,100085,16
+Cumulative gains,86%,Start Month,0.864546957496197,,share of 2005 stoppers captured,100086,16
+Cumulative gains,87%,Start Month,0.8743191342117473,,share of 2005 stoppers captured,100087,16
+Cumulative gains,88%,Start Month,0.8840913109272978,,share of 2005 stoppers captured,100088,16
+Cumulative gains,89%,Start Month,0.893863487642848,,share of 2005 stoppers captured,100089,16
+Cumulative gains,90%,Start Month,0.9036356643583986,,share of 2005 stoppers captured,100090,16
+Cumulative gains,91%,Start Month,0.9134028975306018,,share of 2005 stoppers captured,100091,16
+Cumulative gains,92%,Start Month,0.9230247978049793,,share of 2005 stoppers captured,100092,16
+Cumulative gains,93%,Start Month,0.9326466980793569,,share of 2005 stoppers captured,100093,16
+Cumulative gains,94%,Start Month,0.9422685983537346,,share of 2005 stoppers captured,100094,16
+Cumulative gains,95%,Start Month,0.951890498628112,,share of 2005 stoppers captured,100095,16
+Cumulative gains,96%,Start Month,0.9615123989024897,,share of 2005 stoppers captured,100096,16
+Cumulative gains,97%,Start Month,0.9711342991768672,,share of 2005 stoppers captured,100097,16
+Cumulative gains,98%,Start Month,0.9807561994512447,,share of 2005 stoppers captured,100098,16
+Cumulative gains,99%,Start Month,0.9903780997256225,,share of 2005 stoppers captured,100099,16
+Cumulative gains,100%,Start Month,1.0,,share of 2005 stoppers captured,100100,16
+Cumulative gains,0%,Market x Channel x RatePlan,0.0,,share of 2005 stoppers captured,100000,17
+Cumulative gains,1%,Market x Channel x RatePlan,0.017130123798546153,,share of 2005 stoppers captured,100001,17
+Cumulative gains,2%,Market x Channel x RatePlan,0.03654965604509307,,share of 2005 stoppers captured,100002,17
+Cumulative gains,3%,Market x Channel x RatePlan,0.05125378284220929,,share of 2005 stoppers captured,100003,17
+Cumulative gains,4%,Market x Channel x RatePlan,0.06431539519362431,,share of 2005 stoppers captured,100004,17
+Cumulative gains,5%,Market x Channel x RatePlan,0.07737700754503934,,share of 2005 stoppers captured,100005,17
+Cumulative gains,6%,Market x Channel x RatePlan,0.09043861989645437,,share of 2005 stoppers captured,100006,17
+Cumulative gains,7%,Market x Channel x RatePlan,0.10350023224786938,,share of 2005 stoppers captured,100007,17
+Cumulative gains,8%,Market x Channel x RatePlan,0.11656184459928438,,share of 2005 stoppers captured,100008,17
+Cumulative gains,9%,Market x Channel x RatePlan,0.12910864480932216,,share of 2005 stoppers captured,100009,17
+Cumulative gains,10%,Market x Channel x RatePlan,0.14121064535775926,,share of 2005 stoppers captured,100010,17
+Cumulative gains,11%,Market x Channel x RatePlan,0.1533126459061963,,share of 2005 stoppers captured,100011,17
+Cumulative gains,12%,Market x Channel x RatePlan,0.1654146464546334,,share of 2005 stoppers captured,100012,17
+Cumulative gains,13%,Market x Channel x RatePlan,0.17751664700307052,,share of 2005 stoppers captured,100013,17
+Cumulative gains,14%,Market x Channel x RatePlan,0.19148121803086887,,share of 2005 stoppers captured,100014,17
+Cumulative gains,15%,Market x Channel x RatePlan,0.20756720334016718,,share of 2005 stoppers captured,100015,17
+Cumulative gains,16%,Market x Channel x RatePlan,0.22179199707605474,,share of 2005 stoppers captured,100016,17
+Cumulative gains,17%,Market x Channel x RatePlan,0.23134182384738924,,share of 2005 stoppers captured,100017,17
+Cumulative gains,18%,Market x Channel x RatePlan,0.24089165061872378,,share of 2005 stoppers captured,100018,17
+Cumulative gains,19%,Market x Channel x RatePlan,0.2504414773900583,,share of 2005 stoppers captured,100019,17
+Cumulative gains,20%,Market x Channel x RatePlan,0.2599913041613928,,share of 2005 stoppers captured,100020,17
+Cumulative gains,21%,Market x Channel x RatePlan,0.2695411309327273,,share of 2005 stoppers captured,100021,17
+Cumulative gains,22%,Market x Channel x RatePlan,0.2849854799784611,,share of 2005 stoppers captured,100022,17
+Cumulative gains,23%,Market x Channel x RatePlan,0.29693272235565427,,share of 2005 stoppers captured,100023,17
+Cumulative gains,24%,Market x Channel x RatePlan,0.30874075663374867,,share of 2005 stoppers captured,100024,17
+Cumulative gains,25%,Market x Channel x RatePlan,0.320548790911843,,share of 2005 stoppers captured,100025,17
+Cumulative gains,26%,Market x Channel x RatePlan,0.3323568251899374,,share of 2005 stoppers captured,100026,17
+Cumulative gains,27%,Market x Channel x RatePlan,0.34436792510986236,,share of 2005 stoppers captured,100027,17
+Cumulative gains,28%,Market x Channel x RatePlan,0.35519205856547337,,share of 2005 stoppers captured,100028,17
+Cumulative gains,29%,Market x Channel x RatePlan,0.3659991603329834,,share of 2005 stoppers captured,100029,17
+Cumulative gains,30%,Market x Channel x RatePlan,0.37680626210049356,,share of 2005 stoppers captured,100030,17
+Cumulative gains,31%,Market x Channel x RatePlan,0.38761336386800366,,share of 2005 stoppers captured,100031,17
+Cumulative gains,32%,Market x Channel x RatePlan,0.39842046563551375,,share of 2005 stoppers captured,100032,17
+Cumulative gains,33%,Market x Channel x RatePlan,0.4092275674030238,,share of 2005 stoppers captured,100033,17
+Cumulative gains,34%,Market x Channel x RatePlan,0.4200346691705339,,share of 2005 stoppers captured,100034,17
+Cumulative gains,35%,Market x Channel x RatePlan,0.430841770938044,,share of 2005 stoppers captured,100035,17
+Cumulative gains,36%,Market x Channel x RatePlan,0.44164887270555403,,share of 2005 stoppers captured,100036,17
+Cumulative gains,37%,Market x Channel x RatePlan,0.45245597447306407,,share of 2005 stoppers captured,100037,17
+Cumulative gains,38%,Market x Channel x RatePlan,0.46326307624057417,,share of 2005 stoppers captured,100038,17
+Cumulative gains,39%,Market x Channel x RatePlan,0.47407017800808426,,share of 2005 stoppers captured,100039,17
+Cumulative gains,40%,Market x Channel x RatePlan,0.48487727977559436,,share of 2005 stoppers captured,100040,17
+Cumulative gains,41%,Market x Channel x RatePlan,0.49568438154310446,,share of 2005 stoppers captured,100041,17
+Cumulative gains,42%,Market x Channel x RatePlan,0.5064914833106146,,share of 2005 stoppers captured,100042,17
+Cumulative gains,43%,Market x Channel x RatePlan,0.5172985850781247,,share of 2005 stoppers captured,100043,17
+Cumulative gains,44%,Market x Channel x RatePlan,0.5281056868456346,,share of 2005 stoppers captured,100044,17
+Cumulative gains,45%,Market x Channel x RatePlan,0.5389127886131448,,share of 2005 stoppers captured,100045,17
+Cumulative gains,46%,Market x Channel x RatePlan,0.5497198903806548,,share of 2005 stoppers captured,100046,17
+Cumulative gains,47%,Market x Channel x RatePlan,0.5605269921481649,,share of 2005 stoppers captured,100047,17
+Cumulative gains,48%,Market x Channel x RatePlan,0.5713340939156749,,share of 2005 stoppers captured,100048,17
+Cumulative gains,49%,Market x Channel x RatePlan,0.582141195683185,,share of 2005 stoppers captured,100049,17
+Cumulative gains,50%,Market x Channel x RatePlan,0.5929482974506951,,share of 2005 stoppers captured,100050,17
+Cumulative gains,51%,Market x Channel x RatePlan,0.6037553992182053,,share of 2005 stoppers captured,100051,17
+Cumulative gains,52%,Market x Channel x RatePlan,0.6145625009857153,,share of 2005 stoppers captured,100052,17
+Cumulative gains,53%,Market x Channel x RatePlan,0.6253696027532254,,share of 2005 stoppers captured,100053,17
+Cumulative gains,54%,Market x Channel x RatePlan,0.6361767045207355,,share of 2005 stoppers captured,100054,17
+Cumulative gains,55%,Market x Channel x RatePlan,0.6469838062882456,,share of 2005 stoppers captured,100055,17
+Cumulative gains,56%,Market x Channel x RatePlan,0.6577909080557556,,share of 2005 stoppers captured,100056,17
+Cumulative gains,57%,Market x Channel x RatePlan,0.6685980098232658,,share of 2005 stoppers captured,100057,17
+Cumulative gains,58%,Market x Channel x RatePlan,0.6794051115907758,,share of 2005 stoppers captured,100058,17
+Cumulative gains,59%,Market x Channel x RatePlan,0.6902122133582859,,share of 2005 stoppers captured,100059,17
+Cumulative gains,60%,Market x Channel x RatePlan,0.701019315125796,,share of 2005 stoppers captured,100060,17
+Cumulative gains,61%,Market x Channel x RatePlan,0.711826416893306,,share of 2005 stoppers captured,100061,17
+Cumulative gains,62%,Market x Channel x RatePlan,0.7234736971673463,,share of 2005 stoppers captured,100062,17
+Cumulative gains,63%,Market x Channel x RatePlan,0.734653729597551,,share of 2005 stoppers captured,100063,17
+Cumulative gains,64%,Market x Channel x RatePlan,0.7443926125249137,,share of 2005 stoppers captured,100064,17
+Cumulative gains,65%,Market x Channel x RatePlan,0.7541314954522765,,share of 2005 stoppers captured,100065,17
+Cumulative gains,66%,Market x Channel x RatePlan,0.7638703783796392,,share of 2005 stoppers captured,100066,17
+Cumulative gains,67%,Market x Channel x RatePlan,0.773609261307002,,share of 2005 stoppers captured,100067,17
+Cumulative gains,68%,Market x Channel x RatePlan,0.7833481442343647,,share of 2005 stoppers captured,100068,17
+Cumulative gains,69%,Market x Channel x RatePlan,0.7930870271617274,,share of 2005 stoppers captured,100069,17
+Cumulative gains,70%,Market x Channel x RatePlan,0.8028248851350667,,share of 2005 stoppers captured,100070,17
+Cumulative gains,71%,Market x Channel x RatePlan,0.8104604664182906,,share of 2005 stoppers captured,100071,17
+Cumulative gains,72%,Market x Channel x RatePlan,0.8180960477015146,,share of 2005 stoppers captured,100072,17
+Cumulative gains,73%,Market x Channel x RatePlan,0.8257209426987753,,share of 2005 stoppers captured,100073,17
+Cumulative gains,74%,Market x Channel x RatePlan,0.8374835886609755,,share of 2005 stoppers captured,100074,17
+Cumulative gains,75%,Market x Channel x RatePlan,0.8440935862883207,,share of 2005 stoppers captured,100075,17
+Cumulative gains,76%,Market x Channel x RatePlan,0.8507035839156659,,share of 2005 stoppers captured,100076,17
+Cumulative gains,77%,Market x Channel x RatePlan,0.8573135815430112,,share of 2005 stoppers captured,100077,17
+Cumulative gains,78%,Market x Channel x RatePlan,0.8639235791703564,,share of 2005 stoppers captured,100078,17
+Cumulative gains,79%,Market x Channel x RatePlan,0.8705335767977016,,share of 2005 stoppers captured,100079,17
+Cumulative gains,80%,Market x Channel x RatePlan,0.8792799617079471,,share of 2005 stoppers captured,100080,17
+Cumulative gains,81%,Market x Channel x RatePlan,0.8885436748874782,,share of 2005 stoppers captured,100081,17
+Cumulative gains,82%,Market x Channel x RatePlan,0.8975463582415103,,share of 2005 stoppers captured,100082,17
+Cumulative gains,83%,Market x Channel x RatePlan,0.90656463339759,,share of 2005 stoppers captured,100083,17
+Cumulative gains,84%,Market x Channel x RatePlan,0.9165297080295216,,share of 2005 stoppers captured,100084,17
+Cumulative gains,85%,Market x Channel x RatePlan,0.9241789782238917,,share of 2005 stoppers captured,100085,17
+Cumulative gains,86%,Market x Channel x RatePlan,0.9292659276111401,,share of 2005 stoppers captured,100086,17
+Cumulative gains,87%,Market x Channel x RatePlan,0.9343528769983884,,share of 2005 stoppers captured,100087,17
+Cumulative gains,88%,Market x Channel x RatePlan,0.9394398263856368,,share of 2005 stoppers captured,100088,17
+Cumulative gains,89%,Market x Channel x RatePlan,0.9445267757728851,,share of 2005 stoppers captured,100089,17
+Cumulative gains,90%,Market x Channel x RatePlan,0.9496137251601336,,share of 2005 stoppers captured,100090,17
+Cumulative gains,91%,Market x Channel x RatePlan,0.954700674547382,,share of 2005 stoppers captured,100091,17
+Cumulative gains,92%,Market x Channel x RatePlan,0.9597876239346304,,share of 2005 stoppers captured,100092,17
+Cumulative gains,93%,Market x Channel x RatePlan,0.9649864009928786,,share of 2005 stoppers captured,100093,17
+Cumulative gains,94%,Market x Channel x RatePlan,0.970387457056891,,share of 2005 stoppers captured,100094,17
+Cumulative gains,95%,Market x Channel x RatePlan,0.975800681398806,,share of 2005 stoppers captured,100095,17
+Cumulative gains,96%,Market x Channel x RatePlan,0.9812162964859807,,share of 2005 stoppers captured,100096,17
+Cumulative gains,97%,Market x Channel x RatePlan,0.9859122223644855,,share of 2005 stoppers captured,100097,17
+Cumulative gains,98%,Market x Channel x RatePlan,0.9906081482429904,,share of 2005 stoppers captured,100098,17
+Cumulative gains,99%,Market x Channel x RatePlan,0.9953040741214952,,share of 2005 stoppers captured,100099,17
+Cumulative gains,100%,Market x Channel x RatePlan,1.0,,share of 2005 stoppers captured,100100,17
+Cumulative gains,0%,Market x Channel x MonthlyFee,0.0,,share of 2005 stoppers captured,100000,18
+Cumulative gains,1%,Market x Channel x MonthlyFee,0.020607889325430995,,share of 2005 stoppers captured,100001,18
+Cumulative gains,2%,Market x Channel x MonthlyFee,0.03150589113526464,,share of 2005 stoppers captured,100002,18
+Cumulative gains,3%,Market x Channel x MonthlyFee,0.0488187729400596,,share of 2005 stoppers captured,100003,18
+Cumulative gains,4%,Market x Channel x MonthlyFee,0.0656550722252026,,share of 2005 stoppers captured,100004,18
+Cumulative gains,5%,Market x Channel x MonthlyFee,0.08446974759533055,,share of 2005 stoppers captured,100005,18
+Cumulative gains,6%,Market x Channel x MonthlyFee,0.1008850429181124,,share of 2005 stoppers captured,100006,18
+Cumulative gains,7%,Market x Channel x MonthlyFee,0.11405646428854652,,share of 2005 stoppers captured,100007,18
+Cumulative gains,8%,Market x Channel x MonthlyFee,0.12568237652594869,,share of 2005 stoppers captured,100008,18
+Cumulative gains,9%,Market x Channel x MonthlyFee,0.13730828876335086,,share of 2005 stoppers captured,100009,18
+Cumulative gains,10%,Market x Channel x MonthlyFee,0.14861978962488037,,share of 2005 stoppers captured,100010,18
+Cumulative gains,11%,Market x Channel x MonthlyFee,0.1594897562763595,,share of 2005 stoppers captured,100011,18
+Cumulative gains,12%,Market x Channel x MonthlyFee,0.17035972292783863,,share of 2005 stoppers captured,100012,18
+Cumulative gains,13%,Market x Channel x MonthlyFee,0.18779701774754487,,share of 2005 stoppers captured,100013,18
+Cumulative gains,14%,Market x Channel x MonthlyFee,0.20302066078554076,,share of 2005 stoppers captured,100014,18
+Cumulative gains,15%,Market x Channel x MonthlyFee,0.2172336974316831,,share of 2005 stoppers captured,100015,18
+Cumulative gains,16%,Market x Channel x MonthlyFee,0.22991770962297,,share of 2005 stoppers captured,100016,18
+Cumulative gains,17%,Market x Channel x MonthlyFee,0.24260172181425696,,share of 2005 stoppers captured,100017,18
+Cumulative gains,18%,Market x Channel x MonthlyFee,0.2556189200956312,,share of 2005 stoppers captured,100018,18
+Cumulative gains,19%,Market x Channel x MonthlyFee,0.2704055311476846,,share of 2005 stoppers captured,100019,18
+Cumulative gains,20%,Market x Channel x MonthlyFee,0.28519214219973804,,share of 2005 stoppers captured,100020,18
+Cumulative gains,21%,Market x Channel x MonthlyFee,0.29997875325179135,,share of 2005 stoppers captured,100021,18
+Cumulative gains,22%,Market x Channel x MonthlyFee,0.3147653643038448,,share of 2005 stoppers captured,100022,18
+Cumulative gains,23%,Market x Channel x MonthlyFee,0.3295519753558982,,share of 2005 stoppers captured,100023,18
+Cumulative gains,24%,Market x Channel x MonthlyFee,0.34433858640795156,,share of 2005 stoppers captured,100024,18
+Cumulative gains,25%,Market x Channel x MonthlyFee,0.359125197460005,,share of 2005 stoppers captured,100025,18
+Cumulative gains,26%,Market x Channel x MonthlyFee,0.37391180851205835,,share of 2005 stoppers captured,100026,18
+Cumulative gains,27%,Market x Channel x MonthlyFee,0.3886984195641118,,share of 2005 stoppers captured,100027,18
+Cumulative gains,28%,Market x Channel x MonthlyFee,0.40348503061616514,,share of 2005 stoppers captured,100028,18
+Cumulative gains,29%,Market x Channel x MonthlyFee,0.41827164166821845,,share of 2005 stoppers captured,100029,18
+Cumulative gains,30%,Market x Channel x MonthlyFee,0.43305825272027193,,share of 2005 stoppers captured,100030,18
+Cumulative gains,31%,Market x Channel x MonthlyFee,0.4478448637723253,,share of 2005 stoppers captured,100031,18
+Cumulative gains,32%,Market x Channel x MonthlyFee,0.4626314748243787,,share of 2005 stoppers captured,100032,18
+Cumulative gains,33%,Market x Channel x MonthlyFee,0.4774180858764321,,share of 2005 stoppers captured,100033,18
+Cumulative gains,34%,Market x Channel x MonthlyFee,0.49169196797337683,,share of 2005 stoppers captured,100034,18
+Cumulative gains,35%,Market x Channel x MonthlyFee,0.5040647742608874,,share of 2005 stoppers captured,100035,18
+Cumulative gains,36%,Market x Channel x MonthlyFee,0.5126543668692174,,share of 2005 stoppers captured,100036,18
+Cumulative gains,37%,Market x Channel x MonthlyFee,0.521221198906609,,share of 2005 stoppers captured,100037,18
+Cumulative gains,38%,Market x Channel x MonthlyFee,0.53031390239062,,share of 2005 stoppers captured,100038,18
+Cumulative gains,39%,Market x Channel x MonthlyFee,0.5406761836101673,,share of 2005 stoppers captured,100039,18
+Cumulative gains,40%,Market x Channel x MonthlyFee,0.5532930186900707,,share of 2005 stoppers captured,100040,18
+Cumulative gains,41%,Market x Channel x MonthlyFee,0.566366963148244,,share of 2005 stoppers captured,100041,18
+Cumulative gains,42%,Market x Channel x MonthlyFee,0.5794409076064171,,share of 2005 stoppers captured,100042,18
+Cumulative gains,43%,Market x Channel x MonthlyFee,0.5905780827874371,,share of 2005 stoppers captured,100043,18
+Cumulative gains,44%,Market x Channel x MonthlyFee,0.5982629726778791,,share of 2005 stoppers captured,100044,18
+Cumulative gains,45%,Market x Channel x MonthlyFee,0.6053170314970365,,share of 2005 stoppers captured,100045,18
+Cumulative gains,46%,Market x Channel x MonthlyFee,0.6123710903161941,,share of 2005 stoppers captured,100046,18
+Cumulative gains,47%,Market x Channel x MonthlyFee,0.6194251491353514,,share of 2005 stoppers captured,100047,18
+Cumulative gains,48%,Market x Channel x MonthlyFee,0.626479207954509,,share of 2005 stoppers captured,100048,18
+Cumulative gains,49%,Market x Channel x MonthlyFee,0.6335332667736664,,share of 2005 stoppers captured,100049,18
+Cumulative gains,50%,Market x Channel x MonthlyFee,0.6412724420840397,,share of 2005 stoppers captured,100050,18
+Cumulative gains,51%,Market x Channel x MonthlyFee,0.6494978529104074,,share of 2005 stoppers captured,100051,18
+Cumulative gains,52%,Market x Channel x MonthlyFee,0.6598108396883378,,share of 2005 stoppers captured,100052,18
+Cumulative gains,53%,Market x Channel x MonthlyFee,0.6668027182840124,,share of 2005 stoppers captured,100053,18
+Cumulative gains,54%,Market x Channel x MonthlyFee,0.6737945968796869,,share of 2005 stoppers captured,100054,18
+Cumulative gains,55%,Market x Channel x MonthlyFee,0.6804030486634229,,share of 2005 stoppers captured,100055,18
+Cumulative gains,56%,Market x Channel x MonthlyFee,0.686993215544239,,share of 2005 stoppers captured,100056,18
+Cumulative gains,57%,Market x Channel x MonthlyFee,0.6967653085388325,,share of 2005 stoppers captured,100057,18
+Cumulative gains,58%,Market x Channel x MonthlyFee,0.7027195992603577,,share of 2005 stoppers captured,100058,18
+Cumulative gains,59%,Market x Channel x MonthlyFee,0.7086738899818827,,share of 2005 stoppers captured,100059,18
+Cumulative gains,60%,Market x Channel x MonthlyFee,0.7171905214152637,,share of 2005 stoppers captured,100060,18
+Cumulative gains,61%,Market x Channel x MonthlyFee,0.7253640637380492,,share of 2005 stoppers captured,100061,18
+Cumulative gains,62%,Market x Channel x MonthlyFee,0.7349199828973714,,share of 2005 stoppers captured,100062,18
+Cumulative gains,63%,Market x Channel x MonthlyFee,0.7413691165911442,,share of 2005 stoppers captured,100063,18
+Cumulative gains,64%,Market x Channel x MonthlyFee,0.7478182502849172,,share of 2005 stoppers captured,100064,18
+Cumulative gains,65%,Market x Channel x MonthlyFee,0.7551846119216316,,share of 2005 stoppers captured,100065,18
+Cumulative gains,66%,Market x Channel x MonthlyFee,0.7638162722980437,,share of 2005 stoppers captured,100066,18
+Cumulative gains,67%,Market x Channel x MonthlyFee,0.7706506677144325,,share of 2005 stoppers captured,100067,18
+Cumulative gains,68%,Market x Channel x MonthlyFee,0.7765561638549539,,share of 2005 stoppers captured,100068,18
+Cumulative gains,69%,Market x Channel x MonthlyFee,0.7827173062334918,,share of 2005 stoppers captured,100069,18
+Cumulative gains,70%,Market x Channel x MonthlyFee,0.7897984854220657,,share of 2005 stoppers captured,100070,18
+Cumulative gains,71%,Market x Channel x MonthlyFee,0.7965416980653358,,share of 2005 stoppers captured,100071,18
+Cumulative gains,72%,Market x Channel x MonthlyFee,0.803435082366087,,share of 2005 stoppers captured,100072,18
+Cumulative gains,73%,Market x Channel x MonthlyFee,0.8089957630259603,,share of 2005 stoppers captured,100073,18
+Cumulative gains,74%,Market x Channel x MonthlyFee,0.8128425867847355,,share of 2005 stoppers captured,100074,18
+Cumulative gains,75%,Market x Channel x MonthlyFee,0.8166894105435106,,share of 2005 stoppers captured,100075,18
+Cumulative gains,76%,Market x Channel x MonthlyFee,0.8210204983615353,,share of 2005 stoppers captured,100076,18
+Cumulative gains,77%,Market x Channel x MonthlyFee,0.8254609163458537,,share of 2005 stoppers captured,100077,18
+Cumulative gains,78%,Market x Channel x MonthlyFee,0.8294416098046395,,share of 2005 stoppers captured,100078,18
+Cumulative gains,79%,Market x Channel x MonthlyFee,0.833954662629082,,share of 2005 stoppers captured,100079,18
+Cumulative gains,80%,Market x Channel x MonthlyFee,0.8385980854881672,,share of 2005 stoppers captured,100080,18
+Cumulative gains,81%,Market x Channel x MonthlyFee,0.8488508760474436,,share of 2005 stoppers captured,100081,18
+Cumulative gains,82%,Market x Channel x MonthlyFee,0.861195502013176,,share of 2005 stoppers captured,100082,18
+Cumulative gains,83%,Market x Channel x MonthlyFee,0.8714634002377177,,share of 2005 stoppers captured,100083,18
+Cumulative gains,84%,Market x Channel x MonthlyFee,0.8791957266933224,,share of 2005 stoppers captured,100084,18
+Cumulative gains,85%,Market x Channel x MonthlyFee,0.8869280531489271,,share of 2005 stoppers captured,100085,18
+Cumulative gains,86%,Market x Channel x MonthlyFee,0.8946603796045319,,share of 2005 stoppers captured,100086,18
+Cumulative gains,87%,Market x Channel x MonthlyFee,0.9023927060601368,,share of 2005 stoppers captured,100087,18
+Cumulative gains,88%,Market x Channel x MonthlyFee,0.9101250325157415,,share of 2005 stoppers captured,100088,18
+Cumulative gains,89%,Market x Channel x MonthlyFee,0.9178573589713461,,share of 2005 stoppers captured,100089,18
+Cumulative gains,90%,Market x Channel x MonthlyFee,0.9255896854269511,,share of 2005 stoppers captured,100090,18
+Cumulative gains,91%,Market x Channel x MonthlyFee,0.9333220118825557,,share of 2005 stoppers captured,100091,18
+Cumulative gains,92%,Market x Channel x MonthlyFee,0.9410543383381605,,share of 2005 stoppers captured,100092,18
+Cumulative gains,93%,Market x Channel x MonthlyFee,0.9487866647937654,,share of 2005 stoppers captured,100093,18
+Cumulative gains,94%,Market x Channel x MonthlyFee,0.9565189912493701,,share of 2005 stoppers captured,100094,18
+Cumulative gains,95%,Market x Channel x MonthlyFee,0.963475993624388,,share of 2005 stoppers captured,100095,18
+Cumulative gains,96%,Market x Channel x MonthlyFee,0.9707247599533239,,share of 2005 stoppers captured,100096,18
+Cumulative gains,97%,Market x Channel x MonthlyFee,0.9821532796826382,,share of 2005 stoppers captured,100097,18
+Cumulative gains,98%,Market x Channel x MonthlyFee,0.9869099332031056,,share of 2005 stoppers captured,100098,18
+Cumulative gains,99%,Market x Channel x MonthlyFee,0.993336291244963,,share of 2005 stoppers captured,100099,18
+Cumulative gains,100%,Market x Channel x MonthlyFee,1.0,,share of 2005 stoppers captured,100100,18
+Retention net value,1%,by risk (NB + MonthlyFee),1509736.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100001,35
+Retention net value,2%,by risk (NB + MonthlyFee),2253380.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100002,35
+Retention net value,3%,by risk (NB + MonthlyFee),2626372.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100003,35
+Retention net value,4%,by risk (NB + MonthlyFee),3148676.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100004,35
+Retention net value,5%,by risk (NB + MonthlyFee),3651564.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100005,35
+Retention net value,6%,by risk (NB + MonthlyFee),4042216.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100006,35
+Retention net value,7%,by risk (NB + MonthlyFee),4360496.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100007,35
+Retention net value,8%,by risk (NB + MonthlyFee),4639132.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100008,35
+Retention net value,9%,by risk (NB + MonthlyFee),4908044.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100009,35
+Retention net value,10%,by risk (NB + MonthlyFee),5232156.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100010,35
+Retention net value,11%,by risk (NB + MonthlyFee),5428516.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100011,35
+Retention net value,12%,by risk (NB + MonthlyFee),5637860.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100012,35
+Retention net value,13%,by risk (NB + MonthlyFee),5785932.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100013,35
+Retention net value,14%,by risk (NB + MonthlyFee),6005528.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100014,35
+Retention net value,15%,by risk (NB + MonthlyFee),6156055.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100015,35
+Retention net value,16%,by risk (NB + MonthlyFee),6343151.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100016,35
+Retention net value,17%,by risk (NB + MonthlyFee),6567759.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100017,35
+Retention net value,18%,by risk (NB + MonthlyFee),6795631.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100018,35
+Retention net value,19%,by risk (NB + MonthlyFee),6993339.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100019,35
+Retention net value,20%,by risk (NB + MonthlyFee),7133635.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100020,35
+Retention net value,21%,by risk (NB + MonthlyFee),7377083.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100021,35
+Retention net value,22%,by risk (NB + MonthlyFee),7719675.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100022,35
+Retention net value,23%,by risk (NB + MonthlyFee),7857211.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100023,35
+Retention net value,24%,by risk (NB + MonthlyFee),8047623.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100024,35
+Retention net value,25%,by risk (NB + MonthlyFee),8209519.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100025,35
+Retention net value,26%,by risk (NB + MonthlyFee),8397455.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100026,35
+Retention net value,27%,by risk (NB + MonthlyFee),8581503.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100027,35
+Retention net value,28%,by risk (NB + MonthlyFee),8870191.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100028,35
+Retention net value,29%,by risk (NB + MonthlyFee),9063723.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100029,35
+Retention net value,30%,by risk (NB + MonthlyFee),9236491.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100030,35
+Retention net value,31%,by risk (NB + MonthlyFee),9317675.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100031,35
+Retention net value,32%,by risk (NB + MonthlyFee),9591663.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100032,35
+Retention net value,33%,by risk (NB + MonthlyFee),9698359.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100033,35
+Retention net value,34%,by risk (NB + MonthlyFee),9928631.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100034,35
+Retention net value,35%,by risk (NB + MonthlyFee),9882259.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100035,35
+Retention net value,36%,by risk (NB + MonthlyFee),9910475.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100036,35
+Retention net value,37%,by risk (NB + MonthlyFee),9965823.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100037,35
+Retention net value,38%,by risk (NB + MonthlyFee),10166239.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100038,35
+Retention net value,39%,by risk (NB + MonthlyFee),10167155.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100039,35
+Retention net value,40%,by risk (NB + MonthlyFee),10168423.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100040,35
+Retention net value,41%,by risk (NB + MonthlyFee),10289135.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100041,35
+Retention net value,42%,by risk (NB + MonthlyFee),10455615.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100042,35
+Retention net value,43%,by risk (NB + MonthlyFee),10571407.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100043,35
+Retention net value,44%,by risk (NB + MonthlyFee),10567103.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100044,35
+Retention net value,45%,by risk (NB + MonthlyFee),10524223.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100045,35
+Retention net value,46%,by risk (NB + MonthlyFee),10573895.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100046,35
+Retention net value,47%,by risk (NB + MonthlyFee),10731351.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100047,35
+Retention net value,48%,by risk (NB + MonthlyFee),10792507.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100048,35
+Retention net value,49%,by risk (NB + MonthlyFee),10921259.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100049,35
+Retention net value,50%,by risk (NB + MonthlyFee),10911379.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100050,35
+Retention net value,51%,by risk (NB + MonthlyFee),11018747.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100051,35
+Retention net value,52%,by risk (NB + MonthlyFee),11001992.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100052,35
+Retention net value,53%,by risk (NB + MonthlyFee),10968096.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100053,35
+Retention net value,54%,by risk (NB + MonthlyFee),10937776.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100054,35
+Retention net value,55%,by risk (NB + MonthlyFee),10883780.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100055,35
+Retention net value,56%,by risk (NB + MonthlyFee),10842112.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100056,35
+Retention net value,57%,by risk (NB + MonthlyFee),10797944.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100057,35
+Retention net value,58%,by risk (NB + MonthlyFee),10753800.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100058,35
+Retention net value,59%,by risk (NB + MonthlyFee),10721752.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100059,35
+Retention net value,60%,by risk (NB + MonthlyFee),10719480.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100060,35
+Retention net value,61%,by risk (NB + MonthlyFee),10674932.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100061,35
+Retention net value,62%,by risk (NB + MonthlyFee),10650948.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100062,35
+Retention net value,63%,by risk (NB + MonthlyFee),10639612.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100063,35
+Retention net value,64%,by risk (NB + MonthlyFee),10577816.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100064,35
+Retention net value,65%,by risk (NB + MonthlyFee),10543452.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100065,35
+Retention net value,66%,by risk (NB + MonthlyFee),10470121.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100066,35
+Retention net value,67%,by risk (NB + MonthlyFee),10404821.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100067,35
+Retention net value,68%,by risk (NB + MonthlyFee),10346930.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100068,35
+Retention net value,69%,by risk (NB + MonthlyFee),10263570.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100069,35
+Retention net value,70%,by risk (NB + MonthlyFee),10147390.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100070,35
+Retention net value,71%,by risk (NB + MonthlyFee),10035422.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100071,35
+Retention net value,72%,by risk (NB + MonthlyFee),9950254.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100072,35
+Retention net value,73%,by risk (NB + MonthlyFee),9874334.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100073,35
+Retention net value,74%,by risk (NB + MonthlyFee),9773502.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100074,35
+Retention net value,75%,by risk (NB + MonthlyFee),9636994.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100075,35
+Retention net value,76%,by risk (NB + MonthlyFee),9519434.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100076,35
+Retention net value,77%,by risk (NB + MonthlyFee),9385786.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100077,35
+Retention net value,78%,by risk (NB + MonthlyFee),9238406.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100078,35
+Retention net value,79%,by risk (NB + MonthlyFee),9091278.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100079,35
+Retention net value,80%,by risk (NB + MonthlyFee),9174694.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100080,35
+Retention net value,81%,by risk (NB + MonthlyFee),9247286.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100081,35
+Retention net value,82%,by risk (NB + MonthlyFee),9291574.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100082,35
+Retention net value,83%,by risk (NB + MonthlyFee),9335054.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100083,35
+Retention net value,84%,by risk (NB + MonthlyFee),9418134.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100084,35
+Retention net value,85%,by risk (NB + MonthlyFee),9464086.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100085,35
+Retention net value,86%,by risk (NB + MonthlyFee),9440306.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100086,35
+Retention net value,87%,by risk (NB + MonthlyFee),9411310.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100087,35
+Retention net value,88%,by risk (NB + MonthlyFee),9380558.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100088,35
+Retention net value,89%,by risk (NB + MonthlyFee),9344718.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100089,35
+Retention net value,90%,by risk (NB + MonthlyFee),9308422.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100090,35
+Retention net value,91%,by risk (NB + MonthlyFee),9280490.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100091,35
+Retention net value,92%,by risk (NB + MonthlyFee),9301410.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100092,35
+Retention net value,93%,by risk (NB + MonthlyFee),9280250.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100093,35
+Retention net value,94%,by risk (NB + MonthlyFee),9255978.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100094,35
+Retention net value,95%,by risk (NB + MonthlyFee),9234970.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100095,35
+Retention net value,96%,by risk (NB + MonthlyFee),9204218.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100096,35
+Retention net value,97%,by risk (NB + MonthlyFee),9168522.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100097,35
+Retention net value,98%,by risk (NB + MonthlyFee),9119558.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100098,35
+Retention net value,99%,by risk (NB + MonthlyFee),9014538.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100099,35
+Retention net value,100%,by risk (NB + MonthlyFee),8907670.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100100,35
+Retention net value,1%,by expected value,1973584.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100001,36
+Retention net value,2%,by expected value,3156416.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100002,36
+Retention net value,3%,by expected value,4071868.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100003,36
+Retention net value,4%,by expected value,4511636.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100004,36
+Retention net value,5%,by expected value,4874004.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100005,36
+Retention net value,6%,by expected value,5125612.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100006,36
+Retention net value,7%,by expected value,5379452.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100007,36
+Retention net value,8%,by expected value,5691064.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100008,36
+Retention net value,9%,by expected value,5923784.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100009,36
+Retention net value,10%,by expected value,6288960.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100010,36
+Retention net value,11%,by expected value,6606664.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100011,36
+Retention net value,12%,by expected value,6879224.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100012,36
+Retention net value,13%,by expected value,7052280.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100013,36
+Retention net value,14%,by expected value,7261508.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100014,36
+Retention net value,15%,by expected value,7485156.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100015,36
+Retention net value,16%,by expected value,7702480.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100016,36
+Retention net value,17%,by expected value,7903280.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100017,36
+Retention net value,18%,by expected value,8088600.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100018,36
+Retention net value,19%,by expected value,8256068.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100019,36
+Retention net value,20%,by expected value,8480388.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100020,36
+Retention net value,21%,by expected value,8679556.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100021,36
+Retention net value,22%,by expected value,8874500.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100022,36
+Retention net value,23%,by expected value,9071364.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100023,36
+Retention net value,24%,by expected value,9260432.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100024,36
+Retention net value,25%,by expected value,9439344.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100025,36
+Retention net value,26%,by expected value,9636640.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100026,36
+Retention net value,27%,by expected value,9894848.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100027,36
+Retention net value,28%,by expected value,10165620.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100028,36
+Retention net value,29%,by expected value,10267952.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100029,36
+Retention net value,30%,by expected value,10549104.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100030,36
+Retention net value,31%,by expected value,10788184.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100031,36
+Retention net value,32%,by expected value,10864424.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100032,36
+Retention net value,33%,by expected value,11112048.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100033,36
+Retention net value,34%,by expected value,11145664.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100034,36
+Retention net value,35%,by expected value,11189652.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100035,36
+Retention net value,36%,by expected value,11244676.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100036,36
+Retention net value,37%,by expected value,11417768.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100037,36
+Retention net value,38%,by expected value,11477256.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100038,36
+Retention net value,39%,by expected value,11772568.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100039,36
+Retention net value,40%,by expected value,11780196.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100040,36
+Retention net value,41%,by expected value,11731060.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100041,36
+Retention net value,42%,by expected value,11677976.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100042,36
+Retention net value,43%,by expected value,11627712.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100043,36
+Retention net value,44%,by expected value,11745376.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100044,36
+Retention net value,45%,by expected value,11672844.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100045,36
+Retention net value,46%,by expected value,11659084.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100046,36
+Retention net value,47%,by expected value,11676992.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100047,36
+Retention net value,48%,by expected value,11595120.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100048,36
+Retention net value,49%,by expected value,11564224.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100049,36
+Retention net value,50%,by expected value,11565660.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100050,36
+Retention net value,51%,by expected value,11628508.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100051,36
+Retention net value,52%,by expected value,11660648.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100052,36
+Retention net value,53%,by expected value,11637120.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100053,36
+Retention net value,54%,by expected value,11622880.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100054,36
+Retention net value,55%,by expected value,11606888.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100055,36
+Retention net value,56%,by expected value,11569972.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100056,36
+Retention net value,57%,by expected value,11527028.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100057,36
+Retention net value,58%,by expected value,11432340.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100058,36
+Retention net value,59%,by expected value,11356804.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100059,36
+Retention net value,60%,by expected value,11251995.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100060,36
+Retention net value,61%,by expected value,11175431.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100061,36
+Retention net value,62%,by expected value,11118183.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100062,36
+Retention net value,63%,by expected value,11061895.2,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100063,36
+Retention net value,64%,by expected value,11056684.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100064,36
+Retention net value,65%,by expected value,10957700.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100065,36
+Retention net value,66%,by expected value,10902964.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100066,36
+Retention net value,67%,by expected value,10817180.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100067,36
+Retention net value,68%,by expected value,10717536.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100068,36
+Retention net value,69%,by expected value,10556608.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100069,36
+Retention net value,70%,by expected value,10396976.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100070,36
+Retention net value,71%,by expected value,10282560.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100071,36
+Retention net value,72%,by expected value,10163444.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100072,36
+Retention net value,73%,by expected value,10039252.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100073,36
+Retention net value,74%,by expected value,9879121.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100074,36
+Retention net value,75%,by expected value,9726785.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100075,36
+Retention net value,76%,by expected value,9572505.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100076,36
+Retention net value,77%,by expected value,9425477.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100077,36
+Retention net value,78%,by expected value,9267237.600000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100078,36
+Retention net value,79%,by expected value,9137346.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100079,36
+Retention net value,80%,by expected value,9191566.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100080,36
+Retention net value,81%,by expected value,9495218.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100081,36
+Retention net value,82%,by expected value,9393898.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100082,36
+Retention net value,83%,by expected value,9372470.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100083,36
+Retention net value,84%,by expected value,9352638.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100084,36
+Retention net value,85%,by expected value,9340366.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100085,36
+Retention net value,86%,by expected value,9319778.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100086,36
+Retention net value,87%,by expected value,9302362.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100087,36
+Retention net value,88%,by expected value,9296390.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100088,36
+Retention net value,89%,by expected value,9307134.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100089,36
+Retention net value,90%,by expected value,9291670.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100090,36
+Retention net value,91%,by expected value,9289478.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100091,36
+Retention net value,92%,by expected value,9284598.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100092,36
+Retention net value,93%,by expected value,9296414.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100093,36
+Retention net value,94%,by expected value,9292374.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100094,36
+Retention net value,95%,by expected value,9291526.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100095,36
+Retention net value,96%,by expected value,9248090.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100096,36
+Retention net value,97%,by expected value,9181386.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100097,36
+Retention net value,98%,by expected value,9098030.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100098,36
+Retention net value,99%,by expected value,8993358.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100099,36
+Retention net value,100%,by expected value,8907670.400000002,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100100,36
+Retention net value,1%,MonthlyFee lookup,1530078.4000000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100001,37
+Retention net value,2%,MonthlyFee lookup,2954758.4000000004,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100002,37
+Retention net value,3%,MonthlyFee lookup,4170258.4000000004,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100003,37
+Retention net value,4%,MonthlyFee lookup,4549498.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100004,37
+Retention net value,5%,MonthlyFee lookup,4824698.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100005,37
+Retention net value,6%,MonthlyFee lookup,5100258.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100006,37
+Retention net value,7%,MonthlyFee lookup,5376418.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100007,37
+Retention net value,8%,MonthlyFee lookup,5657238.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100008,37
+Retention net value,9%,MonthlyFee lookup,5942518.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100009,37
+Retention net value,10%,MonthlyFee lookup,6222758.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100010,37
+Retention net value,11%,MonthlyFee lookup,6498582.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100011,37
+Retention net value,12%,MonthlyFee lookup,6653686.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100012,37
+Retention net value,13%,MonthlyFee lookup,6816662.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100013,37
+Retention net value,14%,MonthlyFee lookup,6976642.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100014,37
+Retention net value,15%,MonthlyFee lookup,7136546.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100015,37
+Retention net value,16%,MonthlyFee lookup,7295682.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100016,37
+Retention net value,17%,MonthlyFee lookup,7453858.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100017,37
+Retention net value,18%,MonthlyFee lookup,7607138.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100018,37
+Retention net value,19%,MonthlyFee lookup,7768750.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100019,37
+Retention net value,20%,MonthlyFee lookup,7927886.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100020,37
+Retention net value,21%,MonthlyFee lookup,8088846.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100021,37
+Retention net value,22%,MonthlyFee lookup,8246542.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100022,37
+Retention net value,23%,MonthlyFee lookup,8407694.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100023,37
+Retention net value,24%,MonthlyFee lookup,8564890.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100024,37
+Retention net value,25%,MonthlyFee lookup,8724794.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100025,37
+Retention net value,26%,MonthlyFee lookup,8880858.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100026,37
+Retention net value,27%,MonthlyFee lookup,9048250.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100027,37
+Retention net value,28%,MonthlyFee lookup,9205178.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100028,37
+Retention net value,29%,MonthlyFee lookup,9368902.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100029,37
+Retention net value,30%,MonthlyFee lookup,9531878.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100030,37
+Retention net value,31%,MonthlyFee lookup,9686022.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100031,37
+Retention net value,32%,MonthlyFee lookup,9845062.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100032,37
+Retention net value,33%,MonthlyFee lookup,10010726.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100033,37
+Retention net value,34%,MonthlyFee lookup,10169382.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100034,37
+Retention net value,35%,MonthlyFee lookup,10332626.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100035,37
+Retention net value,36%,MonthlyFee lookup,10492050.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100036,37
+Retention net value,37%,MonthlyFee lookup,10649266.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100037,37
+Retention net value,38%,MonthlyFee lookup,10820114.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100038,37
+Retention net value,39%,MonthlyFee lookup,10985874.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100039,37
+Retention net value,40%,MonthlyFee lookup,11140766.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100040,37
+Retention net value,41%,MonthlyFee lookup,11286462.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100041,37
+Retention net value,42%,MonthlyFee lookup,11453182.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100042,37
+Retention net value,43%,MonthlyFee lookup,11717251.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100043,37
+Retention net value,44%,MonthlyFee lookup,11649131.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100044,37
+Retention net value,45%,MonthlyFee lookup,11569903.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100045,37
+Retention net value,46%,MonthlyFee lookup,11491343.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100046,37
+Retention net value,47%,MonthlyFee lookup,11406591.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100047,37
+Retention net value,48%,MonthlyFee lookup,11330551.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100048,37
+Retention net value,49%,MonthlyFee lookup,11252207.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100049,37
+Retention net value,50%,MonthlyFee lookup,11173267.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100050,37
+Retention net value,51%,MonthlyFee lookup,11099891.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100051,37
+Retention net value,52%,MonthlyFee lookup,11026155.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100052,37
+Retention net value,53%,MonthlyFee lookup,10945219.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100053,37
+Retention net value,54%,MonthlyFee lookup,10864859.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100054,37
+Retention net value,55%,MonthlyFee lookup,10791627.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100055,37
+Retention net value,56%,MonthlyFee lookup,10712543.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100056,37
+Retention net value,57%,MonthlyFee lookup,10634559.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100057,37
+Retention net value,58%,MonthlyFee lookup,10556863.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100058,37
+Retention net value,59%,MonthlyFee lookup,10476935.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100059,37
+Retention net value,60%,MonthlyFee lookup,10402335.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100060,37
+Retention net value,61%,MonthlyFee lookup,10329155.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100061,37
+Retention net value,62%,MonthlyFee lookup,10246419.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100062,37
+Retention net value,63%,MonthlyFee lookup,10172395.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100063,37
+Retention net value,64%,MonthlyFee lookup,10096427.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100064,37
+Retention net value,65%,MonthlyFee lookup,10020531.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100065,37
+Retention net value,66%,MonthlyFee lookup,9940727.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100066,37
+Retention net value,67%,MonthlyFee lookup,9862959.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100067,37
+Retention net value,68%,MonthlyFee lookup,9780079.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100068,37
+Retention net value,69%,MonthlyFee lookup,9703607.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100069,37
+Retention net value,70%,MonthlyFee lookup,9627063.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100070,37
+Retention net value,71%,MonthlyFee lookup,9550015.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100071,37
+Retention net value,72%,MonthlyFee lookup,9620907.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100072,37
+Retention net value,73%,MonthlyFee lookup,9713611.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100073,37
+Retention net value,74%,MonthlyFee lookup,9561803.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100074,37
+Retention net value,75%,MonthlyFee lookup,9409899.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100075,37
+Retention net value,76%,MonthlyFee lookup,9259243.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100076,37
+Retention net value,77%,MonthlyFee lookup,9107463.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100077,37
+Retention net value,78%,MonthlyFee lookup,9071863.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100078,37
+Retention net value,79%,MonthlyFee lookup,9075419.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100079,37
+Retention net value,80%,MonthlyFee lookup,9043419.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100080,37
+Retention net value,81%,MonthlyFee lookup,9020227.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100081,37
+Retention net value,82%,MonthlyFee lookup,8987187.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100082,37
+Retention net value,83%,MonthlyFee lookup,8960047.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100083,37
+Retention net value,84%,MonthlyFee lookup,8935175.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100084,37
+Retention net value,85%,MonthlyFee lookup,8908455.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100085,37
+Retention net value,86%,MonthlyFee lookup,8875099.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100086,37
+Retention net value,87%,MonthlyFee lookup,8846343.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100087,37
+Retention net value,88%,MonthlyFee lookup,8809375.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100088,37
+Retention net value,89%,MonthlyFee lookup,8784167.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100089,37
+Retention net value,90%,MonthlyFee lookup,8751399.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100090,37
+Retention net value,91%,MonthlyFee lookup,8726023.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100091,37
+Retention net value,92%,MonthlyFee lookup,8696951.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100092,37
+Retention net value,93%,MonthlyFee lookup,8678443.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100093,37
+Retention net value,94%,MonthlyFee lookup,8651303.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100094,37
+Retention net value,95%,MonthlyFee lookup,8619879.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100095,37
+Retention net value,96%,MonthlyFee lookup,8596855.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100096,37
+Retention net value,97%,MonthlyFee lookup,8573075.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100097,37
+Retention net value,98%,MonthlyFee lookup,8543647.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100098,37
+Retention net value,99%,MonthlyFee lookup,8588399.200000001,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100099,37
+Retention net value,100%,MonthlyFee lookup,8907670.4,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100100,37
+Retention net value,1%,random,105496.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100001,38
+Retention net value,2%,random,184856.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100002,38
+Retention net value,3%,random,271084.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100003,38
+Retention net value,4%,random,363272.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100004,38
+Retention net value,5%,random,457872.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100005,38
+Retention net value,6%,random,542308.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100006,38
+Retention net value,7%,random,629960.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100007,38
+Retention net value,8%,random,724624.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100008,38
+Retention net value,9%,random,812972.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100009,38
+Retention net value,10%,random,910872.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100010,38
+Retention net value,11%,random,1000144.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100011,38
+Retention net value,12%,random,1090280.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100012,38
+Retention net value,13%,random,1176120.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100013,38
+Retention net value,14%,random,1272716.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100014,38
+Retention net value,15%,random,1356276.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100015,38
+Retention net value,16%,random,1439104.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100016,38
+Retention net value,17%,random,1519976.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100017,38
+Retention net value,18%,random,1611228.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100018,38
+Retention net value,19%,random,1701464.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100019,38
+Retention net value,20%,random,1788036.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100020,38
+Retention net value,21%,random,1875964.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100021,38
+Retention net value,22%,random,1967528.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100022,38
+Retention net value,23%,random,2059072.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100023,38
+Retention net value,24%,random,2139780.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100024,38
+Retention net value,25%,random,2224708.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100025,38
+Retention net value,26%,random,2311412.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100026,38
+Retention net value,27%,random,2394156.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100027,38
+Retention net value,28%,random,2481544.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100028,38
+Retention net value,29%,random,2567508.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100029,38
+Retention net value,30%,random,2660980.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100030,38
+Retention net value,31%,random,2754020.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100031,38
+Retention net value,32%,random,2852928.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100032,38
+Retention net value,33%,random,2951476.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100033,38
+Retention net value,34%,random,3048160.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100034,38
+Retention net value,35%,random,3148416.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100035,38
+Retention net value,36%,random,3244576.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100036,38
+Retention net value,37%,random,3332192.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100037,38
+Retention net value,38%,random,3419604.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100038,38
+Retention net value,39%,random,3505660.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100039,38
+Retention net value,40%,random,3599088.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100040,38
+Retention net value,41%,random,3677428.0,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100041,38
+Retention net value,42%,random,3764580.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100042,38
+Retention net value,43%,random,3861136.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100043,38
+Retention net value,44%,random,3952592.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100044,38
+Retention net value,45%,random,4034812.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100045,38
+Retention net value,46%,random,4135184.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100046,38
+Retention net value,47%,random,4223664.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100047,38
+Retention net value,48%,random,4310116.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100048,38
+Retention net value,49%,random,4400564.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100049,38
+Retention net value,50%,random,4497232.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100050,38
+Retention net value,51%,random,4580468.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100051,38
+Retention net value,52%,random,4674816.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100052,38
+Retention net value,53%,random,4764268.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100053,38
+Retention net value,54%,random,4850792.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100054,38
+Retention net value,55%,random,4940028.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100055,38
+Retention net value,56%,random,5016752.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100056,38
+Retention net value,57%,random,5105412.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100057,38
+Retention net value,58%,random,5199268.8,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100058,38
+Retention net value,59%,random,5296513.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100059,38
+Retention net value,60%,random,5387561.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100060,38
+Retention net value,61%,random,5478085.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100061,38
+Retention net value,62%,random,5561441.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100062,38
+Retention net value,63%,random,5662605.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100063,38
+Retention net value,64%,random,5743453.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100064,38
+Retention net value,65%,random,5835485.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100065,38
+Retention net value,66%,random,5933881.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100066,38
+Retention net value,67%,random,6038333.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100067,38
+Retention net value,68%,random,6124353.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100068,38
+Retention net value,69%,random,6212809.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100069,38
+Retention net value,70%,random,6302597.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100070,38
+Retention net value,71%,random,6382377.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100071,38
+Retention net value,72%,random,6460205.6,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100072,38
+Retention net value,73%,random,6535322.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100073,38
+Retention net value,74%,random,6625938.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100074,38
+Retention net value,75%,random,6708286.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100075,38
+Retention net value,76%,random,6788042.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100076,38
+Retention net value,77%,random,6879358.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100077,38
+Retention net value,78%,random,6974726.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100078,38
+Retention net value,79%,random,7053786.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100079,38
+Retention net value,80%,random,7142926.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100080,38
+Retention net value,81%,random,7224158.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100081,38
+Retention net value,82%,random,7314790.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100082,38
+Retention net value,83%,random,7392662.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100083,38
+Retention net value,84%,random,7477986.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100084,38
+Retention net value,85%,random,7571554.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100085,38
+Retention net value,86%,random,7650098.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100086,38
+Retention net value,87%,random,7737958.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100087,38
+Retention net value,88%,random,7837106.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100088,38
+Retention net value,89%,random,7930086.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100089,38
+Retention net value,90%,random,8014594.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100090,38
+Retention net value,91%,random,8100830.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100091,38
+Retention net value,92%,random,8193582.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100092,38
+Retention net value,93%,random,8281286.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100093,38
+Retention net value,94%,random,8376198.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100094,38
+Retention net value,95%,random,8464054.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100095,38
+Retention net value,96%,random,8549426.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100096,38
+Retention net value,97%,random,8641746.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100097,38
+Retention net value,98%,random,8734418.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100098,38
+Retention net value,99%,random,8822874.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100099,38
+Retention net value,100%,random,8907670.399999999,,"realised on 2005 starts; £20 offer, 20% save, 12 months' fee",100100,38
+Average value chart (actual),D1,Overall,113.52694610778443,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,1,1
+Average value chart (actual),D2,Overall,113.93228210246174,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,2,1
+Average value chart (actual),D3,Overall,107.87583499667332,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,3,1
+Average value chart (actual),D4,Overall,110.71324683965403,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,4,1
+Average value chart (actual),D5,Overall,104.30540918163672,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,5,1
+Average value chart (actual),D6,Overall,138.551497005988,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,6,1
+Average value chart (actual),D7,Overall,101.36683965402527,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,7,1
+Average value chart (actual),D8,Overall,120.57524950099801,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,8,1
+Average value chart (actual),D9,Overall,114.17628077178976,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,9,1
+Average value chart (actual),D10,Overall,101.62278775781769,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,10,1
+Average value chart (actual),D1,State,115.90828343313373,113.6215425359911,Jan-Sep 2016 orders; value2 = predicted,1,2
+Average value chart (actual),D2,State,137.15741849634065,97.6195018059166,Jan-Sep 2016 orders; value2 = predicted,2,2
+Average value chart (actual),D3,State,117.09781769793746,94.66694411368205,Jan-Sep 2016 orders; value2 = predicted,3,2
+Average value chart (actual),D4,State,112.9398602794411,94.60607135658132,Jan-Sep 2016 orders; value2 = predicted,4,2
+Average value chart (actual),D5,State,109.49683300066533,92.65397328185803,Jan-Sep 2016 orders; value2 = predicted,5,2
+Average value chart (actual),D6,State,119.27975382568196,88.39931928479506,Jan-Sep 2016 orders; value2 = predicted,6,2
+Average value chart (actual),D7,State,107.71349301397206,80.42627169882262,Jan-Sep 2016 orders; value2 = predicted,7,2
+Average value chart (actual),D8,State,109.56925482368595,74.96253336456174,Jan-Sep 2016 orders; value2 = predicted,8,2
+Average value chart (actual),D9,State,110.63034597471723,69.57672845950904,Jan-Sep 2016 orders; value2 = predicted,9,2
+Average value chart (actual),D10,State,86.8533133732535,60.40226908558993,Jan-Sep 2016 orders; value2 = predicted,10,2
+Average value chart (actual),D1,ZipCode,146.0302860944777,291.55067241220286,Jan-Sep 2016 orders; value2 = predicted,1,3
+Average value chart (actual),D2,ZipCode,129.92090485695275,130.85071919415816,Jan-Sep 2016 orders; value2 = predicted,2,3
+Average value chart (actual),D3,ZipCode,116.81288090485695,95.41949468383831,Jan-Sep 2016 orders; value2 = predicted,3,3
+Average value chart (actual),D4,ZipCode,99.52055888223552,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,4,3
+Average value chart (actual),D5,ZipCode,112.11867598137059,85.3012771433173,Jan-Sep 2016 orders; value2 = predicted,5,3
+Average value chart (actual),D6,ZipCode,120.37163672654691,68.83853761324846,Jan-Sep 2016 orders; value2 = predicted,6,3
+Average value chart (actual),D7,ZipCode,88.74198270126415,51.15072001486781,Jan-Sep 2016 orders; value2 = predicted,7,3
+Average value chart (actual),D8,ZipCode,101.86791749833667,36.104155721812575,Jan-Sep 2016 orders; value2 = predicted,8,3
+Average value chart (actual),D9,ZipCode,106.01616766467065,25.359411227661226,Jan-Sep 2016 orders; value2 = predicted,9,3
+Average value chart (actual),D10,ZipCode,105.2453626081171,14.985945755490166,Jan-Sep 2016 orders; value2 = predicted,10,3
+Average value chart (actual),D1,Channel,132.94916833000667,109.09008896439452,Jan-Sep 2016 orders; value2 = predicted,1,4
+Average value chart (actual),D2,Channel,122.17433133732534,107.84069605568445,Jan-Sep 2016 orders; value2 = predicted,2,4
+Average value chart (actual),D3,Channel,142.8975382568197,107.84069605568445,Jan-Sep 2016 orders; value2 = predicted,3,4
+Average value chart (actual),D4,Channel,121.429374584165,99.24062880730035,Jan-Sep 2016 orders; value2 = predicted,4,4
+Average value chart (actual),D5,Channel,113.57830339321357,79.79812121212122,Jan-Sep 2016 orders; value2 = predicted,5,4
+Average value chart (actual),D6,Channel,127.90149035262807,79.79812121212122,Jan-Sep 2016 orders; value2 = predicted,6,4
+Average value chart (actual),D7,Channel,108.9164005322688,79.79812121212122,Jan-Sep 2016 orders; value2 = predicted,7,4
+Average value chart (actual),D8,Channel,103.39171656686626,79.10396204238405,Jan-Sep 2016 orders; value2 = predicted,8,4
+Average value chart (actual),D9,Channel,88.36065868263474,77.54958407394241,Jan-Sep 2016 orders; value2 = predicted,9,4
+Average value chart (actual),D10,Channel,65.04739188290087,60.47689687538208,Jan-Sep 2016 orders; value2 = predicted,10,4
+Average value chart (actual),D1,Month,117.75558882235528,103.95123873103005,Jan-Sep 2016 orders; value2 = predicted,1,5
+Average value chart (actual),D2,Month,140.6399001996008,101.90964845064829,Jan-Sep 2016 orders; value2 = predicted,2,5
+Average value chart (actual),D3,Month,145.97832335329343,96.14860451977401,Jan-Sep 2016 orders; value2 = predicted,3,5
+Average value chart (actual),D4,Month,103.57497005988023,89.62064022488252,Jan-Sep 2016 orders; value2 = predicted,4,5
+Average value chart (actual),D5,Month,91.36727877578176,86.27065126151052,Jan-Sep 2016 orders; value2 = predicted,5,5
+Average value chart (actual),D6,Month,91.77131736526947,86.05009948551279,Jan-Sep 2016 orders; value2 = predicted,6,5
+Average value chart (actual),D7,Month,132.0471124417831,81.68470811220622,Jan-Sep 2016 orders; value2 = predicted,7,5
+Average value chart (actual),D8,Month,109.68298070525614,81.40436311075953,Jan-Sep 2016 orders; value2 = predicted,8,5
+Average value chart (actual),D9,Month,98.23613439787093,77.90940699066641,Jan-Sep 2016 orders; value2 = predicted,9,5
+Average value chart (actual),D10,Month,95.59276779773785,74.21443871917556,Jan-Sep 2016 orders; value2 = predicted,10,5
+Average value chart (actual),D1,PaymentType,165.98034597471724,124.760964950238,Jan-Sep 2016 orders; value2 = predicted,1,6
+Average value chart (actual),D2,PaymentType,165.2624484364604,124.760964950238,Jan-Sep 2016 orders; value2 = predicted,2,6
+Average value chart (actual),D3,PaymentType,129.4873120425815,107.38102708700286,Jan-Sep 2016 orders; value2 = predicted,3,6
+Average value chart (actual),D4,PaymentType,99.96828343313372,84.07241883116883,Jan-Sep 2016 orders; value2 = predicted,4,6
+Average value chart (actual),D5,PaymentType,106.05584165003326,84.07241883116883,Jan-Sep 2016 orders; value2 = predicted,5,6
+Average value chart (actual),D6,PaymentType,93.61514304723886,80.11249025750726,Jan-Sep 2016 orders; value2 = predicted,6,6
+Average value chart (actual),D7,PaymentType,94.75923486360612,77.48859953226028,Jan-Sep 2016 orders; value2 = predicted,7,6
+Average value chart (actual),D8,PaymentType,99.83481037924152,77.48859953226028,Jan-Sep 2016 orders; value2 = predicted,8,6
+Average value chart (actual),D9,PaymentType,95.06862940785096,77.48859953226028,Jan-Sep 2016 orders; value2 = predicted,9,6
+Average value chart (actual),D10,PaymentType,76.6143246839654,59.00466519096034,Jan-Sep 2016 orders; value2 = predicted,10,6
+Average value chart (actual),D1,Month x ZipCode,132.69379906852961,293.109567142162,Jan-Sep 2016 orders; value2 = predicted,1,7
+Average value chart (actual),D2,Month x ZipCode,119.09891550232868,93.34705645640332,Jan-Sep 2016 orders; value2 = predicted,2,7
+Average value chart (actual),D3,Month x ZipCode,103.72502328675981,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,3,7
+Average value chart (actual),D4,Month x ZipCode,96.14435129740518,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,4,7
+Average value chart (actual),D5,Month x ZipCode,121.83737192282103,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,5,7
+Average value chart (actual),D6,Month x ZipCode,110.5130738522954,87.04642292912041,Jan-Sep 2016 orders; value2 = predicted,6,7
+Average value chart (actual),D7,Month x ZipCode,97.22184298070525,86.57640440794117,Jan-Sep 2016 orders; value2 = predicted,7,7
+Average value chart (actual),D8,Month x ZipCode,118.25293413173652,53.15755546139742,Jan-Sep 2016 orders; value2 = predicted,8,7
+Average value chart (actual),D9,Month x ZipCode,114.0880505655356,27.49097866822318,Jan-Sep 2016 orders; value2 = predicted,9,7
+Average value chart (actual),D10,Month x ZipCode,113.07101131071191,12.783206287078919,Jan-Sep 2016 orders; value2 = predicted,10,7
+Average value chart (actual),D1,Channel x Payment x Gender,195.25449101796409,159.0746985172963,Jan-Sep 2016 orders; value2 = predicted,1,8
+Average value chart (actual),D2,Channel x Payment x Gender,156.38064537591484,125.1884428117697,Jan-Sep 2016 orders; value2 = predicted,2,8
+Average value chart (actual),D3,Channel x Payment x Gender,126.74864271457085,102.64229454048895,Jan-Sep 2016 orders; value2 = predicted,3,8
+Average value chart (actual),D4,Channel x Payment x Gender,115.52842315369261,96.19657732682089,Jan-Sep 2016 orders; value2 = predicted,4,8
+Average value chart (actual),D5,Channel x Payment x Gender,109.45997338656021,87.04317016905132,Jan-Sep 2016 orders; value2 = predicted,5,8
+Average value chart (actual),D6,Channel x Payment x Gender,109.68835662009315,85.71396348384961,Jan-Sep 2016 orders; value2 = predicted,6,8
+Average value chart (actual),D7,Channel x Payment x Gender,81.65714570858283,73.98253875951613,Jan-Sep 2016 orders; value2 = predicted,7,8
+Average value chart (actual),D8,Channel x Payment x Gender,93.87259481037925,67.13961093419852,Jan-Sep 2016 orders; value2 = predicted,8,8
+Average value chart (actual),D9,Channel x Payment x Gender,86.23932135728543,63.26906311210021,Jan-Sep 2016 orders; value2 = predicted,9,8
+Average value chart (actual),D10,Channel x Payment x Gender,51.81677977378576,35.73233618121926,Jan-Sep 2016 orders; value2 = predicted,10,8
+Order-value lookup scorecard,Overall,Bias,-0.22738469723782395,,,141,23
+Order-value lookup scorecard,State,Bias,-0.23051706812685546,,,142,23
+Order-value lookup scorecard,ZipCode,Bias,-0.21305621957329945,,,143,23
+Order-value lookup scorecard,Channel,Bias,-0.21844428128024518,,,20,23
+Order-value lookup scorecard,Month,Bias,-0.21966304604686315,,,144,23
+Order-value lookup scorecard,PaymentType,Bias,-0.20415955755815163,,,145,23
+Order-value lookup scorecard,Month x ZipCode,Bias,-0.18816544275712122,,,146,23
+Order-value lookup scorecard,Channel x Payment x Gender,Bias,-0.20473476276340152,,,147,23
+Order-value lookup scorecard,Overall,Bias (drift adjusted),0.0303638539451776,,,141,24
+Order-value lookup scorecard,State,Bias (drift adjusted),0.026186507561188455,,,142,24
+Order-value lookup scorecard,ZipCode,Bias (drift adjusted),0.049472387538552764,,,143,24
+Order-value lookup scorecard,Channel,Bias (drift adjusted),0.04228683994997273,,,20,24
+Order-value lookup scorecard,Month,Bias (drift adjusted),0.040661488811449154,,,144,24
+Order-value lookup scorecard,PaymentType,Bias (drift adjusted),0.06133702305431754,,,145,24
+Order-value lookup scorecard,Month x ZipCode,Bias (drift adjusted),0.08266685914210226,,,146,24
+Order-value lookup scorecard,Channel x Payment x Gender,Bias (drift adjusted),0.06056992635047065,,,147,24
+Order-value lookup scorecard,Overall,Decile monotonicity,,,,141,25
+Order-value lookup scorecard,State,Decile monotonicity,0.6969696969696969,,,142,25
+Order-value lookup scorecard,ZipCode,Decile monotonicity,0.6242424242424242,,,143,25
+Order-value lookup scorecard,Channel,Decile monotonicity,0.8787878787878788,,,20,25
+Order-value lookup scorecard,Month,Decile monotonicity,0.49090909090909085,,,144,25
+Order-value lookup scorecard,PaymentType,Decile monotonicity,0.8787878787878788,,,145,25
+Order-value lookup scorecard,Month x ZipCode,Decile monotonicity,0.24848484848484845,,,146,25
+Order-value lookup scorecard,Channel x Payment x Gender,Decile monotonicity,0.9515151515151514,,,147,25
+Order-value lookup scorecard,Overall,Top / bottom decile ratio,1.1171406395417545,,,141,26
+Order-value lookup scorecard,State,Top / bottom decile ratio,1.3345292071358985,,,142,26
+Order-value lookup scorecard,ZipCode,Top / bottom decile ratio,1.3875222857868232,,,143,26
+Order-value lookup scorecard,Channel,Top / bottom decile ratio,2.043881614336566,,,20,26
+Order-value lookup scorecard,Month,Top / bottom decile ratio,1.2318462111224893,,,144,26
+Order-value lookup scorecard,PaymentType,Top / bottom decile ratio,2.1664401097234394,,,145,26
+Order-value lookup scorecard,Month x ZipCode,Top / bottom decile ratio,1.1735439307595432,,,146,26
+Order-value lookup scorecard,Channel x Payment x Gender,Top / bottom decile ratio,3.7681710803021344,,,147,26
+Monthly AOV,2009-10,AOV,30.465206454674895,2107.0,value2 = orders,23,19
+Monthly AOV,2009-11,AOV,36.73956261885357,3681.0,value2 = orders,24,19
+Monthly AOV,2009-12,AOV,33.17532283464567,1905.0,value2 = orders,25,19
+Monthly AOV,2010-01,AOV,36.99437684003925,1019.0,value2 = orders,26,19
+Monthly AOV,2010-02,AOV,41.64387351778656,253.0,value2 = orders,27,19
+Monthly AOV,2010-03,AOV,63.435079006772014,443.0,value2 = orders,28,19
+Monthly AOV,2010-04,AOV,113.00373352855051,683.0,value2 = orders,29,19
+Monthly AOV,2010-05,AOV,155.7212584269663,445.0,value2 = orders,30,19
+Monthly AOV,2010-06,AOV,110.00854838709678,744.0,value2 = orders,31,19
+Monthly AOV,2010-07,AOV,97.04228571428573,700.0,value2 = orders,32,19
+Monthly AOV,2010-08,AOV,64.28068020304569,985.0,value2 = orders,33,19
+Monthly AOV,2010-09,AOV,36.28357142857143,2296.0,value2 = orders,34,19
+Monthly AOV,2010-10,AOV,44.700811615785554,1343.0,value2 = orders,35,19
+Monthly AOV,2010-11,AOV,43.695851712810885,4262.0,value2 = orders,36,19
+Monthly AOV,2010-12,AOV,37.77635054246165,5346.0,value2 = orders,37,19
+Monthly AOV,2011-01,AOV,29.574519008264463,6050.0,value2 = orders,38,19
+Monthly AOV,2011-02,AOV,53.92719822812846,1806.0,value2 = orders,39,19
+Monthly AOV,2011-03,AOV,63.58122587376109,1917.0,value2 = orders,40,19
+Monthly AOV,2011-04,AOV,48.716523605150215,1165.0,value2 = orders,41,19
+Monthly AOV,2011-05,AOV,51.04408485446473,2027.0,value2 = orders,42,19
+Monthly AOV,2011-06,AOV,44.27572564612326,1509.0,value2 = orders,43,19
+Monthly AOV,2011-07,AOV,59.91469205834684,1234.0,value2 = orders,44,19
+Monthly AOV,2011-08,AOV,68.75488411531938,1769.0,value2 = orders,45,19
+Monthly AOV,2011-09,AOV,76.73012670565302,1026.0,value2 = orders,46,19
+Monthly AOV,2011-10,AOV,65.63154761904761,1512.0,value2 = orders,47,19
+Monthly AOV,2011-11,AOV,54.687658190419874,3382.0,value2 = orders,48,19
+Monthly AOV,2011-12,AOV,56.461442087155966,3488.0,value2 = orders,49,19
+Monthly AOV,2012-01,AOV,43.424177877429,2676.0,value2 = orders,50,19
+Monthly AOV,2012-02,AOV,47.92076784912438,2227.0,value2 = orders,51,19
+Monthly AOV,2012-03,AOV,48.99709110867179,1822.0,value2 = orders,52,19
+Monthly AOV,2012-04,AOV,56.93930666666667,1125.0,value2 = orders,53,19
+Monthly AOV,2012-05,AOV,54.59803478260869,1150.0,value2 = orders,54,19
+Monthly AOV,2012-06,AOV,69.30424975798644,1033.0,value2 = orders,55,19
+Monthly AOV,2012-07,AOV,65.70764814814814,1080.0,value2 = orders,56,19
+Monthly AOV,2012-08,AOV,72.82027027027027,1221.0,value2 = orders,57,19
+Monthly AOV,2012-09,AOV,72.64060998151571,1082.0,value2 = orders,58,19
+Monthly AOV,2012-10,AOV,66.67371704745167,1138.0,value2 = orders,59,19
+Monthly AOV,2012-11,AOV,94.68996432393865,2803.0,value2 = orders,60,19
+Monthly AOV,2012-12,AOV,98.9443046357616,3171.0,value2 = orders,61,19
+Monthly AOV,2013-01,AOV,88.51269113149847,1962.0,value2 = orders,62,19
+Monthly AOV,2013-02,AOV,63.94959365079365,1575.0,value2 = orders,63,19
+Monthly AOV,2013-03,AOV,68.43769320162696,1721.0,value2 = orders,64,19
+Monthly AOV,2013-04,AOV,66.7102552415679,2194.0,value2 = orders,65,19
+Monthly AOV,2013-05,AOV,65.9189670886076,1975.0,value2 = orders,66,19
+Monthly AOV,2013-06,AOV,87.58999289267946,1407.0,value2 = orders,67,19
+Monthly AOV,2013-07,AOV,86.9075141242938,1593.0,value2 = orders,68,19
+Monthly AOV,2013-08,AOV,72.33161554192229,1467.0,value2 = orders,69,19
+Monthly AOV,2013-09,AOV,48.570047543581616,2524.0,value2 = orders,70,19
+Monthly AOV,2013-10,AOV,74.58464925373134,1340.0,value2 = orders,71,19
+Monthly AOV,2013-11,AOV,83.11304395908212,3617.0,value2 = orders,72,19
+Monthly AOV,2013-12,AOV,80.98238386648121,7190.0,value2 = orders,73,19
+Monthly AOV,2014-01,AOV,70.99690681003584,2790.0,value2 = orders,74,19
+Monthly AOV,2014-02,AOV,63.208160687215766,1979.0,value2 = orders,75,19
+Monthly AOV,2014-03,AOV,104.74066014669927,1636.0,value2 = orders,76,19
+Monthly AOV,2014-04,AOV,83.43929458740018,2254.0,value2 = orders,77,19
+Monthly AOV,2014-05,AOV,75.53472853535354,3168.0,value2 = orders,78,19
+Monthly AOV,2014-06,AOV,52.32645107448362,4793.0,value2 = orders,79,19
+Monthly AOV,2014-07,AOV,70.35097103918228,2935.0,value2 = orders,80,19
+Monthly AOV,2014-08,AOV,35.693884940026656,4502.0,value2 = orders,81,19
+Monthly AOV,2014-09,AOV,74.99291613316261,3124.0,value2 = orders,82,19
+Monthly AOV,2014-10,AOV,71.58339601008943,4361.0,value2 = orders,83,19
+Monthly AOV,2014-11,AOV,79.79353488372094,4945.0,value2 = orders,84,19
+Monthly AOV,2014-12,AOV,83.05322848973226,7694.0,value2 = orders,85,19
+Monthly AOV,2015-01,AOV,74.21443871917556,2717.0,value2 = orders,86,19
+Monthly AOV,2015-02,AOV,104.29465432770822,1837.0,value2 = orders,87,19
+Monthly AOV,2015-03,AOV,81.68470811220622,2638.0,value2 = orders,88,19
+Monthly AOV,2015-04,AOV,81.28607184241021,1726.0,value2 = orders,89,19
+Monthly AOV,2015-05,AOV,102.46432226456179,1837.0,value2 = orders,90,19
+Monthly AOV,2015-06,AOV,86.06759604412323,2629.0,value2 = orders,91,19
+Monthly AOV,2015-07,AOV,96.14860451977401,1770.0,value2 = orders,92,19
+Monthly AOV,2015-08,AOV,89.4967195467422,1765.0,value2 = orders,93,19
+Monthly AOV,2015-09,AOV,76.63425426527243,1817.0,value2 = orders,94,19
+Monthly AOV,2015-10,AOV,72.230266384778,2365.0,value2 = orders,95,19
+Monthly AOV,2015-11,AOV,88.67039593249676,4622.0,value2 = orders,96,19
+Monthly AOV,2015-12,AOV,86.51452893175075,5392.0,value2 = orders,97,19
+Monthly AOV,2016-01,AOV,95.53109359104782,1966.0,value2 = orders,98,19
+Monthly AOV,2016-02,AOV,114.28748195669607,1247.0,value2 = orders,99,19
+Monthly AOV,2016-03,AOV,126.24649774209733,1993.0,value2 = orders,100,19
+Monthly AOV,2016-04,AOV,111.68807736720554,1732.0,value2 = orders,101,19
+Monthly AOV,2016-05,AOV,135.2789775833789,1829.0,value2 = orders,102,19
+Monthly AOV,2016-06,AOV,92.1570168918919,2960.0,value2 = orders,103,19
+Monthly AOV,2016-07,AOV,147.70752650176678,1698.0,value2 = orders,104,19
+Monthly AOV,2016-08,AOV,101.9779776674938,1612.0,value2 = orders,105,19
+Monthly AOV,2016-09,AOV,94.27467391304347,460.0,value2 = orders,106,19
+Profiling confusion matrix,APPAREL,APPAREL,16.0,,"item = predicted, series = actual",153,28
+Profiling confusion matrix,APPAREL,ARTWORK,30.0,,"item = predicted, series = actual",153,29
+Profiling confusion matrix,APPAREL,BOOK,46.0,,"item = predicted, series = actual",153,30
+Profiling confusion matrix,APPAREL,CALENDAR,1.0,,"item = predicted, series = actual",153,31
+Profiling confusion matrix,APPAREL,GAME,6.0,,"item = predicted, series = actual",153,32
+Profiling confusion matrix,APPAREL,OCCASION,15.0,,"item = predicted, series = actual",153,33
+Profiling confusion matrix,APPAREL,OTHER,2.0,,"item = predicted, series = actual",153,34
+Profiling confusion matrix,ARTWORK,APPAREL,20.0,,"item = predicted, series = actual",154,28
+Profiling confusion matrix,ARTWORK,ARTWORK,227.0,,"item = predicted, series = actual",154,29
+Profiling confusion matrix,ARTWORK,BOOK,225.0,,"item = predicted, series = actual",154,30
+Profiling confusion matrix,ARTWORK,CALENDAR,2.0,,"item = predicted, series = actual",154,31
+Profiling confusion matrix,ARTWORK,GAME,64.0,,"item = predicted, series = actual",154,32
+Profiling confusion matrix,ARTWORK,OCCASION,114.0,,"item = predicted, series = actual",154,33
+Profiling confusion matrix,ARTWORK,OTHER,8.0,,"item = predicted, series = actual",154,34
+Profiling confusion matrix,BOOK,APPAREL,149.0,,"item = predicted, series = actual",155,28
+Profiling confusion matrix,BOOK,ARTWORK,938.0,,"item = predicted, series = actual",155,29
+Profiling confusion matrix,BOOK,BOOK,1406.0,,"item = predicted, series = actual",155,30
+Profiling confusion matrix,BOOK,CALENDAR,30.0,,"item = predicted, series = actual",155,31
+Profiling confusion matrix,BOOK,GAME,303.0,,"item = predicted, series = actual",155,32
+Profiling confusion matrix,BOOK,OCCASION,483.0,,"item = predicted, series = actual",155,33
+Profiling confusion matrix,BOOK,OTHER,38.0,,"item = predicted, series = actual",155,34
+Profiling confusion matrix,CALENDAR,APPAREL,4.0,,"item = predicted, series = actual",156,28
+Profiling confusion matrix,CALENDAR,ARTWORK,10.0,,"item = predicted, series = actual",156,29
+Profiling confusion matrix,CALENDAR,BOOK,26.0,,"item = predicted, series = actual",156,30
+Profiling confusion matrix,CALENDAR,CALENDAR,4.0,,"item = predicted, series = actual",156,31
+Profiling confusion matrix,CALENDAR,GAME,4.0,,"item = predicted, series = actual",156,32
+Profiling confusion matrix,CALENDAR,OCCASION,11.0,,"item = predicted, series = actual",156,33
+Profiling confusion matrix,CALENDAR,OTHER,3.0,,"item = predicted, series = actual",156,34
+Profiling confusion matrix,GAME,APPAREL,12.0,,"item = predicted, series = actual",157,28
+Profiling confusion matrix,GAME,ARTWORK,30.0,,"item = predicted, series = actual",157,29
+Profiling confusion matrix,GAME,BOOK,56.0,,"item = predicted, series = actual",157,30
+Profiling confusion matrix,GAME,CALENDAR,2.0,,"item = predicted, series = actual",157,31
+Profiling confusion matrix,GAME,GAME,25.0,,"item = predicted, series = actual",157,32
+Profiling confusion matrix,GAME,OCCASION,25.0,,"item = predicted, series = actual",157,33
+Profiling confusion matrix,GAME,OTHER,1.0,,"item = predicted, series = actual",157,34
+Profiling confusion matrix,OCCASION,APPAREL,16.0,,"item = predicted, series = actual",158,28
+Profiling confusion matrix,OCCASION,ARTWORK,84.0,,"item = predicted, series = actual",158,29
+Profiling confusion matrix,OCCASION,BOOK,138.0,,"item = predicted, series = actual",158,30
+Profiling confusion matrix,OCCASION,CALENDAR,6.0,,"item = predicted, series = actual",158,31
+Profiling confusion matrix,OCCASION,GAME,35.0,,"item = predicted, series = actual",158,32
+Profiling confusion matrix,OCCASION,OCCASION,89.0,,"item = predicted, series = actual",158,33
+Profiling confusion matrix,OCCASION,OTHER,5.0,,"item = predicted, series = actual",158,34
+Profiling confusion matrix,OTHER,APPAREL,1.0,,"item = predicted, series = actual",159,28
+Profiling confusion matrix,OTHER,ARTWORK,4.0,,"item = predicted, series = actual",159,29
+Profiling confusion matrix,OTHER,BOOK,6.0,,"item = predicted, series = actual",159,30
+Profiling confusion matrix,OTHER,CALENDAR,1.0,,"item = predicted, series = actual",159,31
+Profiling confusion matrix,OTHER,GAME,1.0,,"item = predicted, series = actual",159,32
+Profiling confusion matrix,OTHER,OCCASION,4.0,,"item = predicted, series = actual",159,33
+Profiling confusion matrix,OTHER,OTHER,1.0,,"item = predicted, series = actual",159,34
+Profiling accuracy by volume,1,Lookup accuracy,0.31736526946107785,334.0,value2 = zips,148,27
+Profiling accuracy by volume,2-3,Lookup accuracy,0.3306288032454361,493.0,value2 = zips,149,27
+Profiling accuracy by volume,4-10,Lookup accuracy,0.3469387755102041,980.0,value2 = zips,150,27
+Profiling accuracy by volume,11-30,Lookup accuracy,0.3849056603773585,1325.0,value2 = zips,151,27
+Profiling accuracy by volume,31+,Lookup accuracy,0.4068965517241379,1595.0,value2 = zips,152,27
+Naive Bayes likelihood ratios,Channel: Chain,Channel,1.793680658448006,,,119,4
+Naive Bayes likelihood ratios,Channel: Dealer,Channel,0.8574256116901401,,,120,4
+Naive Bayes likelihood ratios,Channel: Mail,Channel,1.4993330218399468,,,121,4
+Naive Bayes likelihood ratios,Channel: Store,Channel,0.5018904750834636,,,122,4
+Naive Bayes likelihood ratios,Market: Gotham,Market,1.2691652225195142,,,123,14
+Naive Bayes likelihood ratios,Market: Metropolis,Market,1.0499299806106765,,,124,14
+Naive Bayes likelihood ratios,Market: Smallville,Market,0.28796720487563954,,,125,14
+Naive Bayes likelihood ratios,RatePlan: Bottom,RatePlan,0.9626510415306444,,,126,21
+Naive Bayes likelihood ratios,RatePlan: Middle,RatePlan,1.0597821469196682,,,127,21
+Naive Bayes likelihood ratios,RatePlan: Top,RatePlan,1.4856034474519764,,,128,21
+Naive Bayes likelihood ratios,Start month: Jan,Start month,1.431932489540806,,,129,22
+Naive Bayes likelihood ratios,Start month: Feb,Start month,1.5515174394362596,,,130,22
+Naive Bayes likelihood ratios,Start month: Mar,Start month,1.4058054452152093,,,131,22
+Naive Bayes likelihood ratios,Start month: Apr,Start month,1.35422128454062,,,132,22
+Naive Bayes likelihood ratios,Start month: May,Start month,1.3372342546264395,,,133,22
+Naive Bayes likelihood ratios,Start month: Jun,Start month,1.1778054777972553,,,134,22
+Naive Bayes likelihood ratios,Start month: Jul,Start month,0.9850402586967073,,,135,22
+Naive Bayes likelihood ratios,Start month: Aug,Start month,0.8271344416027866,,,136,22
+Naive Bayes likelihood ratios,Start month: Sep,Start month,0.7881551341361663,,,137,22
+Naive Bayes likelihood ratios,Start month: Oct,Start month,0.8428970153735286,,,138,22
+Naive Bayes likelihood ratios,Start month: Nov,Start month,0.7201675773764757,,,139,22
+Naive Bayes likelihood ratios,Start month: Dec,Start month,0.6305246603879184,,,140,22
+Naive Bayes independence (actual),Gotham · Chain,Actual 2004 rate,0.5870926946865058,0.4690985858394048,value2 = Naive Bayes,107,20
+Naive Bayes independence (actual),Gotham · Dealer,Actual 2004 rate,0.28866291188804327,0.2969521398208988,value2 = Naive Bayes,108,20
+Naive Bayes independence (actual),Gotham · Mail,Actual 2004 rate,0.41879547715018584,0.4248211502808109,value2 = Naive Bayes,109,20
+Naive Bayes independence (actual),Gotham · Store,Actual 2004 rate,0.21323939378579757,0.1982279840333524,value2 = Naive Bayes,110,20
+Naive Bayes independence (actual),Metropolis · Chain,Actual 2004 rate,0.3817117444182247,0.4222852271093584,value2 = Naive Bayes,111,20
+Naive Bayes independence (actual),Metropolis · Dealer,Actual 2004 rate,0.23147927489951226,0.2589391034213242,value2 = Naive Bayes,112,20
+Naive Bayes independence (actual),Metropolis · Mail,Actual 2004 rate,0.4108017268855214,0.37926980504646635,value2 = Naive Bayes,113,20
+Naive Bayes independence (actual),Metropolis · Store,Actual 2004 rate,0.1788940164872007,0.16980041783436273,value2 = Naive Bayes,114,20
+Naive Bayes independence (actual),Smallville · Chain,Actual 2004 rate,0.0907530454042082,0.1670011658406378,value2 = Naive Bayes,115,20
+Naive Bayes independence (actual),Smallville · Dealer,Actual 2004 rate,0.09700476947535772,0.08745428002235756,value2 = Naive Bayes,116,20
+Naive Bayes independence (actual),Smallville · Mail,Actual 2004 rate,0.13934726806013933,0.14352930960940202,value2 = Naive Bayes,117,20
+Naive Bayes independence (actual),Smallville · Store,Actual 2004 rate,0.08511239005320882,0.05311719907165942,value2 = Naive Bayes,118,20
+Retention sensitivity,£10,10% save,5890098.0,0.4,value2 = optimal contact depth,160,39
+Retention sensitivity,£10,20% save,21835860.400000002,1.0,value2 = optimal contact depth,160,40
+Retention sensitivity,£10,30% save,39217885.60000001,1.0,value2 = optimal contact depth,160,41
+Retention sensitivity,£20,10% save,1888232.0,0.12,value2 = optimal contact depth,161,39
+Retention sensitivity,£20,20% save,11780196.0,0.4,value2 = optimal contact depth,161,40
+Retention sensitivity,£20,30% save,26316675.599999998,0.98,value2 = optimal contact depth,161,41
+Retention sensitivity,£30,10% save,1260234.0,0.03,value2 = optimal contact depth,162,39
+Retention sensitivity,£30,20% save,6845748.0,0.33,value2 = optimal contact depth,162,40
+Retention sensitivity,£30,30% save,17670294.0,0.4,value2 = optimal contact depth,162,41
+Retention sensitivity,£50,10% save,543968.0,0.02,value2 = optimal contact depth,163,39
+Retention sensitivity,£50,20% save,2960246.0,0.04,value2 = optimal contact depth,163,40
+Retention sensitivity,£50,30% save,8166796.0,0.31,value2 = optimal contact depth,163,41

@@ -1,0 +1,25 @@
+/// Analytical pillars P1-P7 with their business question; used for navigation and ordering.
+table Pillars
+	lineageTag: 55b34630-5d2c-4fb2-b2ed-a4540b06e546
+
+	column 'Pillar Key'
+		isHidden
+		lineageTag: 26d2308f-4642-4e71-a3aa-55349bb9d2e7
+		isNameInferred
+		sourceColumn: [Pillar Key]
+
+	column Pillar
+		lineageTag: 877443b1-49ed-4661-a5e4-34b895602955
+		isNameInferred
+		sourceColumn: [Pillar]
+		sortByColumn: 'Pillar Key'
+
+	column 'Business Question'
+		lineageTag: 776f92db-4689-4741-afd6-a552ce74e8ee
+		isNameInferred
+		sourceColumn: [Business Question]
+
+	partition Pillars = calculated
+		mode: import
+		source = DATATABLE("Pillar Key", INTEGER, "Pillar", STRING, "Business Question", STRING, {{1, "P1 Market Look-Alike", "Which untapped markets look like our best markets?"}, {2, "P2 Product Profiling", "Which product group should we promote in each market?"}, {3, "P3 Order-Value Prediction", "Which orders will be high value, and is value drifting?"}, {4, "P4 Churn-Risk Scoring", "Which new subscribers will stop within a year?"}, {5, "P5 Bayesian Evidence", "How much does each attribute change stop risk?"}, {6, "P6 Robustness & Benchmarking", "Can we trust the simple models?"}, {7, "P7 Targeting Decision", "Whom do we contact, and what is it worth?"}})
+

@@ -1,0 +1,20 @@
+/// Disconnected product-group axis for the profiling confusion matrix (rows = predicted).
+table 'Predicted Group'
+	lineageTag: 881aefb2-3ff0-4fcb-90a2-33c23cf63551
+
+	column 'Predicted Group'
+		lineageTag: de4bcfaf-b207-4b5f-a814-9c7b3f07c4cd
+		isNameInferred
+		sourceColumn: [Predicted Group]
+		sortByColumn: 'Predicted Group Sort'
+
+	column 'Predicted Group Sort'
+		isHidden
+		lineageTag: d0fccce8-6832-470b-ab9a-fb0354dda2a0
+		isNameInferred
+		sourceColumn: [Predicted Group Sort]
+
+	partition 'Predicted Group' = calculated
+		mode: import
+		source = DATATABLE("Predicted Group", STRING, "Predicted Group Sort", INTEGER, {{"APPAREL", 1}, {"ARTWORK", 2}, {"BOOK", 3}, {"CALENDAR", 4}, {"GAME", 5}, {"OCCASION", 6}, {"OTHER", 7}})
+

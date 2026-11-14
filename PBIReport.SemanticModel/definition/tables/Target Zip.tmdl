@@ -1,0 +1,21 @@
+/// Disconnected list of eligible zips (>= 1,000 households) with orders; drives the look-alike target selection (default 10021).
+table 'Target Zip'
+	lineageTag: 26af39f0-7b09-4863-a97b-7e4bafbe2fa9
+
+	column 'Target Zip'
+		lineageTag: accaabf3-3fc7-483d-b550-fa784354e841
+		isNameInferred
+		sourceColumn: [Target Zip]
+
+	column 'Target Label'
+		lineageTag: 003cb1a5-28fb-4659-8c55-ddc71bbc0e01
+		isNameInferred
+		sourceColumn: [Target Label]
+		sortByColumn: 'Target Zip'
+
+	partition 'Target Zip' = calculated
+		mode: import
+		source =
+				VAR z = FILTER(ALL(ZipCensus[zcta5], ZipCensus[ZIPName], ZipCensus[Stab], ZipCensus[IsEligible]), ZipCensus[IsEligible] = 1 && CALCULATE(COUNTROWS(Orders)) > 0)
+				RETURN SELECTCOLUMNS(z, "Target Zip", ZipCensus[zcta5], "Target Label", ZipCensus[zcta5] & " - " & COALESCE(ZipCensus[ZIPName], ZipCensus[Stab]))
+
