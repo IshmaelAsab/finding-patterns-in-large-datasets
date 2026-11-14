@@ -1,0 +1,3 @@
+_Data/*.parquet
+.kernel/
+__pycache__/

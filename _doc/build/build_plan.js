@@ -11,7 +11,7 @@ const {
 // ---------- Brand palette (corporate red theme, no brand names) ----------
 const RED = "E60000", DARK = "4A4D4E", INK = "25282B", TEAL = "007C92", LIGHT = "F4F4F4", MID = "BEBEBE", WHITE = "FFFFFF";
 const FONT = "Arial";
-const VERSION = "0.4", ISSUED = "14 November 2026", STATUS = "Phase 2 complete — awaiting approval for Phase 3";
+const VERSION = "0.5", ISSUED = "14 November 2026", STATUS = "Phase 3 complete — awaiting approval for Phase 4";
 
 // ---------- helpers ----------
 const C = [];
@@ -90,6 +90,21 @@ const P2 = fs.existsSync(path.join(RES, "summary.json")) ? JSON.parse(fs.readFil
 const P2Q = P2 ? readCsv("scorecard_by_query.csv") : [];
 const P2F = P2 ? readCsv("scorecard_by_folder.csv") : [];
 const fmtN = n => Number(n).toLocaleString("en-GB");
+function parseCsv(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f.length || row.length) { row.push(f); rows.push(row); }
+  const h = rows[0];
+  return rows.slice(1).filter(r => r.length === h.length).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
+}
+const HYPF = path.join(__dirname, "..", "..", "_PythonNotebook", "outputs", "hypothesis_results.csv");
+const P3H = fs.existsSync(HYPF) ? parseCsv(fs.readFileSync(HYPF, "utf8")) : [];
 
 // =====================================================================
 // CONTENT
@@ -128,7 +143,7 @@ C.push(table(["Dimension", "Plan"], [
   ["Pillars", "P1 Market Look-Alike · P2 Product Profiling · P3 Order-Value Prediction · P4 Churn-Risk Scoring · P5 Bayesian Evidence · P6 Model Robustness & Benchmarking · P7 Targeting Decision"],
   ["Deliverables", "Governed semantic model with _Measures; DAX validation in Python (100% pass at 1e-9); numbered Python notebooks; Python outputs integrated into Power BI; board-level report (corporate-red theme); master documentation and a decision-science walkthrough (.docx + .pdf)."],
   ["Constraints", "Strict phase gates with approval. Both the Power BI model and Python read only the offline extracts in _Data\\raw (no database connection). Backups before every model or report change. No brand names, logos or meta-references."],
-  ["Status", P2 ? `Phases 0-1 approved 14-Nov-2026. Phase 2 (DAX validation) complete: ${P2.measures_passed} of ${P2.measures_in_model} measures re-computed in Python from the offline data; ${fmtN(P2.cells_compared)} cells compared across ${P2.queries} reference queries, ${P2.cells_failed} failures, ${P2.row_set_issues} row-set differences (${P2.result}). Awaiting approval to start Phase 3 (Python analytics).` : "Phase 2 in progress."],
+  ["Status", P3H.length ? `Phases 0-2 approved and committed. Phase 3 (Python analytics) complete: 10 notebooks executed top to bottom from a clean state; all 11 hypotheses tested against their pre-written rules (${P3H.filter(h => h.verdict === "Supported").length} supported, ${P3H.filter(h => h.verdict === "Partly supported").length} partly supported, ${P3H.filter(h => h.verdict === "Rejected").length} rejected); 4 Power BI exports ready. Awaiting approval for Phase 4 (integration).` : P2 ? `Phases 0-1 approved 14-Nov-2026. Phase 2 (DAX validation) complete: ${P2.measures_passed} of ${P2.measures_in_model} measures re-computed in Python from the offline data; ${fmtN(P2.cells_compared)} cells compared across ${P2.queries} reference queries, ${P2.cells_failed} failures, ${P2.row_set_issues} row-set differences (${P2.result}). Awaiting approval to start Phase 3 (Python analytics).` : "Phase 2 in progress."],
 ], [2400, 6960]));
 
 // ======================= 1 SOLUTION OVERVIEW ==========================
@@ -353,7 +368,19 @@ if (P2) {
   C.push(P("Only one cell exceeds the 1e-9 absolute bound: Net Value (Model) at £8,476,639 differs by 7.5e-9, a relative difference of 8.8e-16 (about four units in the last place of a double, from summation order). It passes on the relative rule, which exists because values of this size cannot be held to 1e-9 absolute in floating point."));
   C.push(P("Issues found and resolved while building the validation were all on the Python side (VertiPaq case-insensitive text, bcp NUL markers for SQL empty strings, NaN for unmatched keys, BLANK vs empty text in the export); the three DAX logic issues had already been fixed during Phase 1 testing. Full logs: _DaxValidation\\results\\remediation_log.csv and discrepancy_log.csv."));
 }
-C.push(H2("5.3 Strategic summary"));
+if (P3H.length) {
+  C.push(H2("5.3 Phase 3 verdicts: hypotheses tested in Python"));
+  C.push(P("Each hypothesis was judged only against the decision rule written in Table 1 before the analysis. Evidence is out of time where a model is involved (2004 \u2192 2005 starts; Jan-Sep 2015 \u2192 Jan-Sep 2016 orders; pre-2016 \u2192 2016 profiles)."));
+  C.push(table(["ID", "Hypothesis", "Evidence", "Verdict"], P3H.map(h => [h.id, h.hypothesis, h.evidence, h.verdict]), [600, 2900, 4560, 1300], { flag: { col: 3 } }));
+  C.push(caption("Table 9d \u2014 Hypothesis register (from _PythonNotebook\\outputs\\hypothesis_results.csv)"));
+  C.push(H3("What the verdicts mean for decisions"));
+  B("**Grow where look-alikes already convert (H1, H2).** Penetration tracks education (\u03c1 0.62) and income (\u03c1 0.43); z-score neighbours estimate a market\u2019s potential 28% more accurately than the average, and 548 look-alike zips (5.4%) are prospects holding 32,356 additional households at look-alike penetration.");
+  B("**Do not localise promotions by zip (H3 rejected).** The pre-2016 dominant group is a worse guide to 2016 than always promoting BOOK; the binary version passes its rule but is barely above chance (see OQ-13).");
+  B("**Rank orders by behaviour, re-level for drift (H5, H6).** AOV rises about \u00a38 a year (+30% like-for-like); every lookup under-predicts by ~20%, but the campaign channel \u00d7 payment \u00d7 gender key ranks orders 3.8\u00d7 top-to-bottom.");
+  B("**Score new subscribers on fee, combine with Naive Bayes (H7-H10).** Monthly fee is the strongest single attribute; Naive Bayes with fee matches machine learning (AUC 0.617 vs 0.612-0.619) with an auditable model; the pre-specified rate-plan lookup did not add value (H8 rejected).");
+  B("**Contact about 40% of new starts ranked by expected value (H11 partly supported).** Lift at 20% is 1.48\u00d7 (just under 1.5) but the programme pays at every depth up to 100%; the best plan is worth about \u00a311.8M realised on 2005 starts at the approved economics, and depends heavily on the untested save rate.");
+}
+C.push(H2("5.4 Strategic summary"));
 C.push(P("The solution gives leadership three things: a ranked list of where to grow, a ranked list of whom to keep, and evidence of how much to trust each ranking. It is deliberately explainable: every score can be traced to a lookup cell or an odds ratio a manager can read."));
 
 // ======================= 6 TECHNICAL SPEC ==========================
@@ -452,6 +479,7 @@ C.push(table(["Risk", "Likelihood", "Impact", "Mitigation"], [
   ["Offline extracts drift from the source database", "Low", "Medium", "Re-run run_extract.cmd and compare manifest checksums before each refresh"],
   ["Large refreshes exceed the modelling-tool time limit", "High", "Low", "Run full refreshes in Power BI Desktop; use the tool for metadata and DAX queries only"],
   ["Python replica drifts from DAX after a measure change", "Medium", "Medium", "Re-run export_reference.py and the 00 notebook after every measure change (Phase 7 runbook)"],
+  ["Save rate in the targeting economics is an assumption", "High", "High", "Show sensitivity in the report; recommend a randomised hold-out test before scaling"],
   ["Power Query formula firewall when combining files", "Medium", "Medium", "One source per staging query; combine only staging results"],
 ], [3200, 1100, 1000, 4060]));
 C.push(caption("Table 14 — Risk register"));
@@ -461,6 +489,7 @@ C.push(table(["Date", "Phase", "Entry"], [
   ["14-Nov-2026", "0", "v0.2: all 12 open questions answered (Table 15). Scope confirmed as data mining models; telco file and its benchmark technique removed; model to read offline TSVs; ZipCounty added; removals approved; thresholds, 500-row minimum cell, Jan–Sep like-for-like test, £20 / 20% economics and per-phase commits approved. Awaiting formal plan approval."],
   ["14-Nov-2026", "1", "Plan approved. Backup taken; model repointed to offline TSVs; auto date tables and unused columns removed; ZipCounty added; 9 relationships, 11 helper tables and 150 measures created and tested at total, year, zip, market x channel, product group and lookup-key grains. Fixes during testing: month lookups, prior-year windows, households performance, headline format, firewall-safe staging queries. TMDL verified on disk; catalogue and manifest generated. Awaiting approval for Phase 2."],
   ["14-Nov-2026", "2", P2 ? `Phase 1 approved and committed. Reference values for all ${P2.measures_in_model} measures exported through ADOMD.NET (${P2.queries} queries). Offline pipeline rebuilt every table with the Power Query rules; Python replica of every measure written (dax_engine.py); ${fmtN(P2.cells_compared)} cells reconciled with ${P2.cells_failed} failures and ${P2.row_set_issues} row-set differences. Notebook 00_dax_validation.ipynb executed; scorecards, coverage, discrepancy and remediation logs in _DaxValidation\\results. Awaiting approval for Phase 3.` : "Phase 2 in progress."],
+  ["14-Nov-2026", "3", P3H.length ? `Phase 2 approved and committed. dmlib library and 10 notebooks built in _PythonNotebook; notebook 01 reconciles 13 figures to DAX, notebook 02 passes 40 cross-checks; H1-H11 recorded (${P3H.filter(h => h.verdict === "Supported").length} supported, ${P3H.filter(h => h.verdict === "Partly supported").length} partly, ${P3H.filter(h => h.verdict === "Rejected").length} rejected); 22 figures checked automatically and by eye; clean run of all notebooks with zero errors and warnings; exports zip_analytics, segment_scores, model_results, hypothesis_results with manifest. Awaiting approval for Phase 4.` : "Phase 3 in progress."],
 ], [1500, 900, 6960]));
 
 // ======================= 8 OPEN QUESTIONS ==========================
@@ -479,6 +508,7 @@ C.push(table(["ID", "Question", "Recommended default", "Decision (14-Nov-2026)"]
   ["OQ-10", "Default economics for targeting What-if (offer cost, save rate, subscriber value)?", "Offer £20; save rate 20%; value = 12 × MonthlyFee; all adjustable", "Agreed — £20 offer, 20% save, 12 × MonthlyFee"],
   ["OQ-11", "Currency label: model formats show £; is £ correct for both business lines?", "Use £ throughout", "Agreed — £"],
   ["OQ-12", "Commit project work to git after each approved phase?", "Yes — one commit per approved phase on a feature branch", "Agreed — commit per approved phase on a feature branch"],
+  ["OQ-13 (new, Phase 3)", "H4's rule compares balanced accuracies with different chance levels (50% vs 14%), so it passed although the binary model is barely above chance (kappa 0.065). Keep the verdict as recorded, or add a chance-adjusted note in the report?", "Keep the recorded verdict (rules are not changed after the fact) and show the kappa caveat next to it in the report", "Agreed (Phase 3 approval) — keep verdict, show kappa caveat"],
 ], [800, 3900, 2400, 2260]));
 C.push(caption("Table 15 — Open questions"));
 C.push(H2("8.1 Sign-off checklist"));
