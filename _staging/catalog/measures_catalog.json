@@ -121,6 +121,14 @@
   },
   {
     "table": "_Measures",
+    "measure": "Headline - Hypotheses",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Hypothesis scorecard sentence.",
+    "expression": "FORMAT ( [Hypotheses Supported], \"0\" ) & \" of \" & FORMAT ( [Hypotheses Tested], \"0\" ) & \" hypotheses supported, \" & FORMAT ( [Hypotheses Partly Supported], \"0\" ) & \" partly supported, \" & FORMAT ( [Hypotheses Rejected], \"0\" ) & \" rejected under rules fixed before the analysis.\""
+  },
+  {
+    "table": "_Measures",
     "measure": "Headline - Look-Alike",
     "display_folder": "01 Narrative",
     "format_string": "",
@@ -142,6 +150,22 @@
     "format_string": "",
     "description": "Product profiling page sentence.",
     "expression": "\"The pre-2016 lookup predicts each zip's 2016 dominant product group correctly in \" & FORMAT ( [Profiling Accuracy], \"0.0%\" ) & \" of \" & FORMAT ( [Profiling Zips Scored], \"#,0\" ) & \" zips (baseline \" & FORMAT ( [Profiling Majority Baseline], \"0.0%\" ) & \", kappa \" & FORMAT ( [Profiling Kappa], \"0.00\" ) & \").\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Prospects",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Look-alike prospects sentence (Python results).",
+    "expression": "FORMAT ( [Prospect Zips], \"#,0\" ) & \" prospect zips (\" & FORMAT ( [Prospect Share], \"0.0%\" ) & \" of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add \" & FORMAT ( [Households At Stake], \"#,0\" ) & \" ordering households.\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Headline - Retention Plan",
+    "display_folder": "01 Narrative",
+    "format_string": "",
+    "description": "Retention plan sentence (Python segment scores).",
+    "expression": "\"Contact \" & FORMAT ( [Segments To Contact], \"0\" ) & \" of \" & FORMAT ( [Retention Segments], \"0\" ) & \" segments (\" & FORMAT ( [Contact Share of Starts], \"0%\" ) & \" of new starts): realised net value \" & FORMAT ( [Realised Net Value (Contact Plan)], \"£#,0;-£#,0\" ) & \" on 2005 starts at a £20 offer and 20% save rate.\""
   },
   {
     "table": "_Measures",
@@ -1105,6 +1129,134 @@
   },
   {
     "table": "_Measures",
+    "measure": "Best Model (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Model with the highest out-of-time AUC on the Python leaderboard.",
+    "expression": "VAR t = CALCULATETABLE ( 'Model Results', REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )\nRETURN MAXX ( TOPN ( 1, t, 'Model Results'[Value], DESC ), 'Model Results'[Item] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Best Model AUC (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Highest out-of-time AUC on the Python leaderboard (all models).",
+    "expression": "CALCULATE ( MAX ( 'Model Results'[Value] ), REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = \"Churn model leaderboard\", 'Model Results'[Series] = \"AUC\" )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Partly Supported",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses that met part of their decision rule.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Partly supported\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Rejected",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses rejected under their decision rule.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Rejected\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Supported",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses whose pre-written decision rule was met.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = \"Supported\" ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypotheses Tested",
+    "display_folder": "09 Statistics",
+    "format_string": "0",
+    "description": "Hypotheses in the Python register (H1-H11).",
+    "expression": "COUNTROWS ( 'Hypothesis Results' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypothesis Evidence",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Evidence text of the selected hypothesis.",
+    "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Evidence] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Hypothesis Verdict",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Verdict of the selected hypothesis.",
+    "expression": "SELECTEDVALUE ( 'Hypothesis Results'[Verdict] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC (Python)",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Out-of-time AUC of the model(s) in context from the Python leaderboard (2005 starts).",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC CI High",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Upper 95% DeLong bound of the model's AUC.",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI high\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Model AUC CI Low",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0000",
+    "description": "Lower 95% DeLong bound of the model's AUC.",
+    "expression": "CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = \"Churn model leaderboard\" ), KEEPFILTERS ( 'Model Results'[Series] = \"AUC 95% CI low\" ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value",
+    "display_folder": "09 Statistics",
+    "format_string": "#,0.0000",
+    "description": "Sum of 'Model Results'[Value]; filter each visual to one Result Set.",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value %",
+    "display_folder": "09 Statistics",
+    "format_string": "0.0%",
+    "description": "Result Value formatted as a percentage (capture, rates, accuracy).",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value 2",
+    "display_folder": "09 Statistics",
+    "format_string": "#,0.0000",
+    "description": "Sum of 'Model Results'[Value 2] (secondary value, e.g. predicted AOV or orders).",
+    "expression": "SUM ( 'Model Results'[Value 2] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Result Value £",
+    "display_folder": "09 Statistics",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Result Value formatted as money (net value curves, sensitivity).",
+    "expression": "SUM ( 'Model Results'[Value] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Verdict Colour",
+    "display_folder": "09 Statistics",
+    "format_string": "",
+    "description": "Teal = Supported, amber = Partly supported, red = Rejected (conditional formatting).",
+    "expression": "SWITCH ( [Hypothesis Verdict], \"Supported\", [Colour Positive], \"Partly supported\", \"#E69F00\", \"Rejected\", [Colour Alert], [Colour Neutral] )"
+  },
+  {
+    "table": "_Measures",
     "measure": "Anonymous Orders",
     "display_folder": "10 Data Quality",
     "format_string": "#,0",
@@ -1198,5 +1350,125 @@
     "format_string": "",
     "description": "Favourable colour (teal).",
     "expression": "\"#007C92\""
+  },
+  {
+    "table": "_Measures",
+    "measure": "Contact Share of Starts",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Share of 2005 starts in segments recommended for contact.",
+    "expression": "DIVIDE ( [Starts In Contact Segments], SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Expected Net Value (Contact Plan)",
+    "display_folder": "12 Python Integration",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Expected net value (calibrated risk x save rate x 12 months' fee - offer cost) of the recommended segments.",
+    "expression": "CALCULATE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ExpectedNetPerContact] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Households At Stake",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Additional ordering households if prospect zips reached their look-alike (implied) penetration.",
+    "expression": "CALCULATE ( SUM ( 'Zip Analytics'[HouseholdsAtStake] ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Implied Penetration",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.000%",
+    "description": "Household-weighted penetration implied by each zip's 5 nearest look-alikes.",
+    "expression": "DIVIDE ( SUMX ( 'Zip Analytics', 'Zip Analytics'[ImpliedPenetration] * 'Zip Analytics'[CensusHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Look-Alike Zips (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Zips in the Python look-alike results.",
+    "expression": "COUNTROWS ( 'Zip Analytics' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Observed Penetration (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.000%",
+    "description": "Household-weighted observed penetration of the zips in context (Python results).",
+    "expression": "DIVIDE ( SUM ( 'Zip Analytics'[OrderingHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Penetration Gap (Python)",
+    "display_folder": "12 Python Integration",
+    "format_string": "+0.000%;-0.000%;0.000%",
+    "description": "Observed minus implied penetration (negative = under-penetrated).",
+    "expression": "[Observed Penetration (Python)] - [Implied Penetration]"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Prospect Share",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Prospect zips / look-alike zips.",
+    "expression": "DIVIDE ( [Prospect Zips], [Look-Alike Zips (Python)] )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Prospect Zips",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Look-alike zips whose penetration is at least 1 SD below their 5 nearest look-alikes.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Zip Analytics' ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Realised Net Value (Contact Plan)",
+    "display_folder": "12 Python Integration",
+    "format_string": "\"£\"#,0;-\"£\"#,0",
+    "description": "Realised net value on 2005 starts of contacting every start in the recommended segments.",
+    "expression": "CALCULATE ( SUM ( 'Segment Scores'[RealisedNet] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Retention Segments",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Retention segments (Market x Channel x RatePlan x FeeBand) in context.",
+    "expression": "COUNTROWS ( 'Segment Scores' )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segment Actual Stop Rate",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Starts-weighted actual 2005 first-year stop rate of the segments in context.",
+    "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ActualStopRate] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segment Predicted Risk",
+    "display_folder": "12 Python Integration",
+    "format_string": "0.0%",
+    "description": "Starts-weighted calibrated first-year stop risk of the segments in context.",
+    "expression": "DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[PredictedRisk] ), SUM ( 'Segment Scores'[Starts2005] ) )"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Segments To Contact",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "Segments with positive expected net value per contact at the approved economics.",
+    "expression": "CALCULATE ( COUNTROWS ( 'Segment Scores' ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
+  },
+  {
+    "table": "_Measures",
+    "measure": "Starts In Contact Segments",
+    "display_folder": "12 Python Integration",
+    "format_string": "#,0",
+    "description": "2005 starts in segments recommended for contact.",
+    "expression": "CALCULATE ( SUM ( 'Segment Scores'[Starts2005] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0"
   }
 ]

@@ -1068,6 +1068,205 @@ table _Measures
 		displayFolder: 11 Helpers
 		lineageTag: 4c9ed136-28ae-473e-9713-40c9115c210c
 
+	/// Hypotheses in the Python register (H1-H11).
+	measure 'Hypotheses Tested' = COUNTROWS ( 'Hypothesis Results' )
+		formatString: 0
+		displayFolder: 09 Statistics
+		lineageTag: de120196-c40f-4150-8830-5c3961e151a3
+
+	/// Hypotheses whose pre-written decision rule was met.
+	measure 'Hypotheses Supported' = CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = "Supported" ) ) + 0
+		formatString: 0
+		displayFolder: 09 Statistics
+		lineageTag: bf86c42c-55e8-4b6c-8c1f-9c225b94d1b3
+
+	/// Hypotheses that met part of their decision rule.
+	measure 'Hypotheses Partly Supported' = CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = "Partly supported" ) ) + 0
+		formatString: 0
+		displayFolder: 09 Statistics
+		lineageTag: 77c9044b-91c3-4e3e-a10a-a701f3e3168d
+
+	/// Hypotheses rejected under their decision rule.
+	measure 'Hypotheses Rejected' = CALCULATE ( COUNTROWS ( 'Hypothesis Results' ), KEEPFILTERS ( 'Hypothesis Results'[Verdict] = "Rejected" ) ) + 0
+		formatString: 0
+		displayFolder: 09 Statistics
+		lineageTag: bf2e706f-82d0-49ca-9ff4-77af01a7a568
+
+	/// Verdict of the selected hypothesis.
+	measure 'Hypothesis Verdict' = SELECTEDVALUE ( 'Hypothesis Results'[Verdict] )
+		displayFolder: 09 Statistics
+		lineageTag: 53cebe5d-b9e3-4a8b-bf30-a6b6d58b3933
+
+	/// Evidence text of the selected hypothesis.
+	measure 'Hypothesis Evidence' = SELECTEDVALUE ( 'Hypothesis Results'[Evidence] )
+		displayFolder: 09 Statistics
+		lineageTag: de4c2f93-2578-46f1-a77d-06913f13468c
+
+	/// Teal = Supported, amber = Partly supported, red = Rejected (conditional formatting).
+	measure 'Verdict Colour' = SWITCH ( [Hypothesis Verdict], "Supported", [Colour Positive], "Partly supported", "#E69F00", "Rejected", [Colour Alert], [Colour Neutral] )
+		displayFolder: 09 Statistics
+		lineageTag: e1122838-1423-452c-89e6-78bb60d00ca1
+
+	/// Sum of 'Model Results'[Value]; filter each visual to one Result Set.
+	measure 'Result Value' = SUM ( 'Model Results'[Value] )
+		formatString: #,0.0000
+		displayFolder: 09 Statistics
+		lineageTag: 01788304-6b0e-4134-9d80-f879bcbe2f96
+
+	/// Result Value formatted as a percentage (capture, rates, accuracy).
+	measure 'Result Value %' = SUM ( 'Model Results'[Value] )
+		formatString: 0.0%
+		displayFolder: 09 Statistics
+		lineageTag: 503079e1-5c84-4948-bfe9-f97daeac8f3c
+
+	/// Result Value formatted as money (net value curves, sensitivity).
+	measure 'Result Value £' = SUM ( 'Model Results'[Value] )
+		formatString: "£"#,0;-"£"#,0
+		displayFolder: 09 Statistics
+		lineageTag: e51d199b-2db5-4fb1-8d1a-83cfd4181c8e
+
+	/// Sum of 'Model Results'[Value 2] (secondary value, e.g. predicted AOV or orders).
+	measure 'Result Value 2' = SUM ( 'Model Results'[Value 2] )
+		formatString: #,0.0000
+		displayFolder: 09 Statistics
+		lineageTag: fdedd2e2-c62f-45c9-ada4-13c26e05f0b2
+
+	/// Out-of-time AUC of the model(s) in context from the Python leaderboard (2005 starts).
+	measure 'Model AUC (Python)' = CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = "Churn model leaderboard" ), KEEPFILTERS ( 'Model Results'[Series] = "AUC" ) )
+		formatString: 0.0000
+		displayFolder: 09 Statistics
+		lineageTag: 86a14838-f813-42e0-88d7-211715aaebaa
+
+	/// Lower 95% DeLong bound of the model's AUC.
+	measure 'Model AUC CI Low' = CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = "Churn model leaderboard" ), KEEPFILTERS ( 'Model Results'[Series] = "AUC 95% CI low" ) )
+		formatString: 0.0000
+		displayFolder: 09 Statistics
+		lineageTag: 9f2eca6e-656e-44fc-b83f-5c3d0661d644
+
+	/// Upper 95% DeLong bound of the model's AUC.
+	measure 'Model AUC CI High' = CALCULATE ( SUM ( 'Model Results'[Value] ), KEEPFILTERS ( 'Model Results'[Result Set] = "Churn model leaderboard" ), KEEPFILTERS ( 'Model Results'[Series] = "AUC 95% CI high" ) )
+		formatString: 0.0000
+		displayFolder: 09 Statistics
+		lineageTag: 60dcbc60-812f-4856-a918-16645e508697
+
+	/// Highest out-of-time AUC on the Python leaderboard (all models).
+	measure 'Best Model AUC (Python)' = CALCULATE ( MAX ( 'Model Results'[Value] ), REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = "Churn model leaderboard", 'Model Results'[Series] = "AUC" )
+		formatString: 0.0000
+		displayFolder: 09 Statistics
+		lineageTag: b8055254-3237-4b99-a565-b94c73e31f8e
+
+	/// Model with the highest out-of-time AUC on the Python leaderboard.
+	measure 'Best Model (Python)' =
+			VAR t = CALCULATETABLE ( 'Model Results', REMOVEFILTERS ( 'Model Results' ), 'Model Results'[Result Set] = "Churn model leaderboard", 'Model Results'[Series] = "AUC" )
+			RETURN MAXX ( TOPN ( 1, t, 'Model Results'[Value], DESC ), 'Model Results'[Item] )
+		displayFolder: 09 Statistics
+		lineageTag: 7000b5ef-7a5c-4fcf-b7ad-550cfabc65d4
+
+	/// Zips in the Python look-alike results.
+	measure 'Look-Alike Zips (Python)' = COUNTROWS ( 'Zip Analytics' )
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: e6340482-42c9-431e-b59b-c88a37b81325
+
+	/// Look-alike zips whose penetration is at least 1 SD below their 5 nearest look-alikes.
+	measure 'Prospect Zips' = CALCULATE ( COUNTROWS ( 'Zip Analytics' ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) ) + 0
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: 0258d1de-a7c4-4042-b1ca-46d90745f0ba
+
+	/// Prospect zips / look-alike zips.
+	measure 'Prospect Share' = DIVIDE ( [Prospect Zips], [Look-Alike Zips (Python)] )
+		formatString: 0.0%
+		displayFolder: 12 Python Integration
+		lineageTag: 83e305f8-8223-4c48-9f23-c0773f66c363
+
+	/// Additional ordering households if prospect zips reached their look-alike (implied) penetration.
+	measure 'Households At Stake' = CALCULATE ( SUM ( 'Zip Analytics'[HouseholdsAtStake] ), KEEPFILTERS ( 'Zip Analytics'[Prospect] = 1 ) )
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: c464b16a-f7cf-4609-9ef6-1ad668c9241e
+
+	/// Household-weighted observed penetration of the zips in context (Python results).
+	measure 'Observed Penetration (Python)' = DIVIDE ( SUM ( 'Zip Analytics'[OrderingHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )
+		formatString: 0.000%
+		displayFolder: 12 Python Integration
+		lineageTag: 36e57492-39e0-4364-b4d0-e82174c10753
+
+	/// Household-weighted penetration implied by each zip's 5 nearest look-alikes.
+	measure 'Implied Penetration' = DIVIDE ( SUMX ( 'Zip Analytics', 'Zip Analytics'[ImpliedPenetration] * 'Zip Analytics'[CensusHouseholds] ), SUM ( 'Zip Analytics'[CensusHouseholds] ) )
+		formatString: 0.000%
+		displayFolder: 12 Python Integration
+		lineageTag: f0df13ca-9ac3-4fa5-ab04-43a890540a17
+
+	/// Observed minus implied penetration (negative = under-penetrated).
+	measure 'Penetration Gap (Python)' = [Observed Penetration (Python)] - [Implied Penetration]
+		formatString: +0.000%;-0.000%;0.000%
+		displayFolder: 12 Python Integration
+		lineageTag: 6545e295-2f0f-49d5-a6fb-cde47ad78277
+
+	/// Retention segments (Market x Channel x RatePlan x FeeBand) in context.
+	measure 'Retention Segments' = COUNTROWS ( 'Segment Scores' )
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: 1893a0f8-c470-4ccf-a9eb-73e186d4c74e
+
+	/// Segments with positive expected net value per contact at the approved economics.
+	measure 'Segments To Contact' = CALCULATE ( COUNTROWS ( 'Segment Scores' ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: 9e752915-784b-4a77-9164-f9c16431f82e
+
+	/// 2005 starts in segments recommended for contact.
+	measure 'Starts In Contact Segments' = CALCULATE ( SUM ( 'Segment Scores'[Starts2005] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) ) + 0
+		formatString: #,0
+		displayFolder: 12 Python Integration
+		lineageTag: 8ecc00bf-95c7-4688-867f-45e0d1e1a08b
+
+	/// Share of 2005 starts in segments recommended for contact.
+	measure 'Contact Share of Starts' = DIVIDE ( [Starts In Contact Segments], SUM ( 'Segment Scores'[Starts2005] ) )
+		formatString: 0.0%
+		displayFolder: 12 Python Integration
+		lineageTag: fdac3db9-855c-49da-b25d-2aa77ddb9c4b
+
+	/// Realised net value on 2005 starts of contacting every start in the recommended segments.
+	measure 'Realised Net Value (Contact Plan)' = CALCULATE ( SUM ( 'Segment Scores'[RealisedNet] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )
+		formatString: "£"#,0;-"£"#,0
+		displayFolder: 12 Python Integration
+		lineageTag: 4838eede-1d0e-41fa-9877-3e881e50b0f3
+
+	/// Expected net value (calibrated risk x save rate x 12 months' fee - offer cost) of the recommended segments.
+	measure 'Expected Net Value (Contact Plan)' = CALCULATE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ExpectedNetPerContact] ), KEEPFILTERS ( 'Segment Scores'[Contact] = 1 ) )
+		formatString: "£"#,0;-"£"#,0
+		displayFolder: 12 Python Integration
+		lineageTag: 7a4b001b-8f44-4d0c-af72-5f97ee4db913
+
+	/// Starts-weighted calibrated first-year stop risk of the segments in context.
+	measure 'Segment Predicted Risk' = DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[PredictedRisk] ), SUM ( 'Segment Scores'[Starts2005] ) )
+		formatString: 0.0%
+		displayFolder: 12 Python Integration
+		lineageTag: 32d7d4a7-b0db-40f3-b811-0b8f5688cff4
+
+	/// Starts-weighted actual 2005 first-year stop rate of the segments in context.
+	measure 'Segment Actual Stop Rate' = DIVIDE ( SUMX ( 'Segment Scores', 'Segment Scores'[Starts2005] * 'Segment Scores'[ActualStopRate] ), SUM ( 'Segment Scores'[Starts2005] ) )
+		formatString: 0.0%
+		displayFolder: 12 Python Integration
+		lineageTag: a16abccf-af3a-4855-ba0f-1b5a809f930a
+
+	/// Look-alike prospects sentence (Python results).
+	measure 'Headline - Prospects' = FORMAT ( [Prospect Zips], "#,0" ) & " prospect zips (" & FORMAT ( [Prospect Share], "0.0%" ) & " of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add " & FORMAT ( [Households At Stake], "#,0" ) & " ordering households."
+		displayFolder: 01 Narrative
+		lineageTag: 21804b42-5b81-49f1-9f5c-90c5f08c5ee3
+
+	/// Retention plan sentence (Python segment scores).
+	measure 'Headline - Retention Plan' = "Contact " & FORMAT ( [Segments To Contact], "0" ) & " of " & FORMAT ( [Retention Segments], "0" ) & " segments (" & FORMAT ( [Contact Share of Starts], "0%" ) & " of new starts): realised net value " & FORMAT ( [Realised Net Value (Contact Plan)], "£#,0;-£#,0" ) & " on 2005 starts at a £20 offer and 20% save rate."
+		displayFolder: 01 Narrative
+		lineageTag: d59e5227-542c-4a7a-af91-c594f224496a
+
+	/// Hypothesis scorecard sentence.
+	measure 'Headline - Hypotheses' = FORMAT ( [Hypotheses Supported], "0" ) & " of " & FORMAT ( [Hypotheses Tested], "0" ) & " hypotheses supported, " & FORMAT ( [Hypotheses Partly Supported], "0" ) & " partly supported, " & FORMAT ( [Hypotheses Rejected], "0" ) & " rejected under rules fixed before the analysis."
+		displayFolder: 01 Narrative
+		lineageTag: 6fc2e171-48a4-4734-8cbc-ae3bc1eb1ac7
+
 	column _
 		isHidden
 		lineageTag: f5aa8171-1860-4bbd-8c14-bf495aa7fe51

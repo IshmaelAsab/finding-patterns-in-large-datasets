@@ -225,6 +225,52 @@ def helper_tables(z: pd.DataFrame, orders: pd.DataFrame):
     }
 
 
+PY_OUT = HERE.parent / "_PythonNotebook" / "outputs"
+PY_SPECS = {
+    "Zip Analytics": ("zip_analytics.csv", {
+        "ZipCode": "text", "Stab": "text", "ZIPName": "text", "CensusHouseholds": "int", "OrderingHouseholds": "int",
+        "Penetration": "number", "PenetrationRank": "int", "TertileLabel": "text", "TertileSort": "int", "MedianHHIncome": "number",
+        "CollegeShare": "number", "IncomeZ": "number", "CollegeZ": "number", "ImpliedPenetration": "number", "Residual": "number",
+        "StdResidual": "number", "Prospect": "int", "ProspectLabel": "text", "ProspectSort": "int", "HouseholdsAtStake": "number",
+        "SegmentId": "number", "SegmentLabel": "text", "SegmentSort": "int", "PredictedGroup": "text", "ActualGroup": "text",
+        "Correct": "number", "VolumeBand": "text", "VolumeBandSort": "int", "PreLines": "number", "PostLines": "number"}, {}),
+    "Segment Scores": ("segment_scores.csv", {
+        "SegmentKey": "text", "Market": "text", "Channel": "text", "RatePlan": "text", "FeeBand": "text", "Starts2005": "int",
+        "PredictedRisk": "number", "ActualStopRate": "number", "AvgMonthlyFee": "number", "ExpectedNetPerContact": "number",
+        "RealisedNet": "number", "Contact": "int", "ContactLabel": "text", "ContactSort": "int", "Priority": "int"}, {}),
+    "Model Results": ("model_results.csv", {
+        "result_set": "text", "item": "text", "item_sort": "int", "series": "text", "series_sort": "int", "value": "number",
+        "value2": "number", "note": "text"},
+        {"result_set": "Result Set", "item": "Item", "item_sort": "Item Sort", "series": "Series", "series_sort": "Series Sort",
+         "value": "Value", "value2": "Value 2", "note": "Note"}),
+    "Hypothesis Results": ("hypothesis_results.csv", {
+        "id": "text", "sort": "int", "pillar": "text", "hypothesis": "text", "decision_rule": "text", "evidence": "text",
+        "effect": "number", "ci_low": "number", "ci_high": "number", "verdict": "text", "verdict_sort": "int", "caveat": "text",
+        "notebook": "text"},
+        {"id": "Hypothesis Id", "sort": "Hypothesis Sort", "pillar": "Pillar", "hypothesis": "Hypothesis", "decision_rule": "Decision Rule",
+         "evidence": "Evidence", "effect": "Effect", "ci_low": "CI Low", "ci_high": "CI High", "verdict": "Verdict",
+         "verdict_sort": "Verdict Sort", "caveat": "Caveat", "notebook": "Notebook"}),
+}
+
+
+def python_tables() -> dict:
+    """fnLoadCsv equivalent for the Python exports (comma, quoted fields, "" -> null, en-US typing, renames)."""
+    out = {}
+    for table, (file, spec, rename) in PY_SPECS.items():
+        df = pd.read_csv(PY_OUT / file, dtype=str, keep_default_na=False, na_filter=False, encoding="utf-8")
+        cols = {}
+        for col, typ in spec.items():
+            s = df[col].where(df[col] != "", None)
+            if typ == "text":
+                cols[col] = canonical_text(s.astype(object))
+            elif typ == "int":
+                cols[col] = pd.to_numeric(s).astype("Int64")
+            else:
+                cols[col] = pd.to_numeric(s).astype("float64")
+        out[table] = pd.DataFrame(cols).rename(columns=rename)
+    return out
+
+
 def build(use_cache: bool = True) -> dict:
     CACHE.mkdir(exist_ok=True)
     names = ["Calendar", "Campaigns", "Customers", "OrderLines", "Orders", "Products", "Subscribers", "ZipCensus", "ZipCounty"]
@@ -245,6 +291,11 @@ def build(use_cache: bool = True) -> dict:
         for n in names:
             m[n].to_parquet(CACHE / f"{n}.parquet", index=False)
     m.update(helper_tables(m["ZipCensus"], m["Orders"]))
+    s = m["Subscribers"]
+    # DAX calculated column Subscribers[SegmentKey] (Phase 4); BLANK parts concatenate as empty text
+    s["SegmentKey"] = (s["Market"].fillna("") + "|" + s["Channel"].fillna("") + "|" + s["RatePlan"].fillna("") + "|" + s["FeeBand"].fillna(""))
+    if PY_OUT.exists():
+        m.update(python_tables())
     return m
 
 

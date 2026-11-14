@@ -1,0 +1,82 @@
+/// Hypothesis register H1-H11 from the Python notebooks: decision rule, evidence, effect, CI, verdict and caveat. Disconnected.
+table 'Hypothesis Results'
+	lineageTag: b2509b4f-6f11-4d72-888f-1d2b6298eeb6
+
+	column 'Hypothesis Id'
+		dataType: string
+		lineageTag: 73f59e28-1c12-4388-8e4c-3fa7ab5b9af8
+		sourceColumn: Hypothesis Id
+		sortByColumn: 'Hypothesis Sort'
+
+	column 'Hypothesis Sort'
+		dataType: int64
+		isHidden
+		lineageTag: a7c3bb1d-de80-4367-9557-9264c056dbd3
+		sourceColumn: Hypothesis Sort
+
+	column Pillar
+		dataType: string
+		lineageTag: 78c82192-efcb-4332-8ce4-acae0df4eec8
+		sourceColumn: Pillar
+
+	column Hypothesis
+		dataType: string
+		lineageTag: c716c27a-790a-47f5-b7fd-f5c5935dc59b
+		sourceColumn: Hypothesis
+
+	column 'Decision Rule'
+		dataType: string
+		lineageTag: 15269a3f-c1a6-45b7-9f83-e8afb92aea68
+		sourceColumn: Decision Rule
+
+	column Evidence
+		dataType: string
+		lineageTag: 7a66f194-dfa9-419a-a4a0-0a935e895066
+		sourceColumn: Evidence
+
+	column Effect
+		dataType: double
+		lineageTag: 3ea88893-e5af-4b06-87f5-5edae71d8d9f
+		sourceColumn: Effect
+
+	column 'CI Low'
+		dataType: double
+		lineageTag: 8ee634b2-0bd5-4dd3-9d9f-fb858bf34569
+		sourceColumn: CI Low
+
+	column 'CI High'
+		dataType: double
+		lineageTag: c9ec8d3a-ab58-47a2-adce-e633f8aabd3b
+		sourceColumn: CI High
+
+	column Verdict
+		dataType: string
+		lineageTag: c339c3bd-319b-4dda-af35-77a7ce33d37b
+		sourceColumn: Verdict
+		sortByColumn: 'Verdict Sort'
+
+	column 'Verdict Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 6cd7e2d7-a246-4b3a-9c74-588f264fec2a
+		sourceColumn: Verdict Sort
+
+	column Caveat
+		dataType: string
+		lineageTag: 3f13c5a0-0824-46b8-a2da-f2547d625026
+		sourceColumn: Caveat
+
+	column Notebook
+		dataType: string
+		lineageTag: 617da014-ce73-494b-8426-18531be2b2ae
+		sourceColumn: Notebook
+
+	partition 'Hypothesis Results' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("hypothesis_results.csv", {{"id", type text}, {"sort", Int64.Type}, {"pillar", type text}, {"hypothesis", type text}, {"decision_rule", type text}, {"evidence", type text}, {"effect", type number}, {"ci_low", type number}, {"ci_high", type number}, {"verdict", type text}, {"verdict_sort", Int64.Type}, {"caveat", type text}, {"notebook", type text}}),
+				    Renamed = Table.RenameColumns(Source, {{"id", "Hypothesis Id"}, {"sort", "Hypothesis Sort"}, {"pillar", "Pillar"}, {"hypothesis", "Hypothesis"}, {"decision_rule", "Decision Rule"}, {"evidence", "Evidence"}, {"effect", "Effect"}, {"ci_low", "CI Low"}, {"ci_high", "CI High"}, {"verdict", "Verdict"}, {"verdict_sort", "Verdict Sort"}, {"caveat", "Caveat"}, {"notebook", "Notebook"}})
+				in
+				    Renamed
+

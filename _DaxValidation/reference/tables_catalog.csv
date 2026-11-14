@@ -1,11 +1,13 @@
 table,kind,columns,measures,description
-_Measures,calculated,1,150,"Home table for every measure, organised in numbered display folders."
+_Measures,calculated,1,184,"Home table for every measure, organised in numbered display folders."
 Actual Group,calculated,2,0,Disconnected product-group axis for the profiling confusion matrix (columns = actual).
 Calendar,M,15,0,Date table (1950-2050) from the offline Calendar extract; marked as the model date table.
 Campaigns,M,5,0,"Marketing campaigns with acquisition channel, discount and free-shipping flag."
 Churn Lookup Key,calculated,2,0,Selector for the single-attribute first-year stop lookup model (reference patterns 14-19).
 Contact %,calculated,1,0,What-if: share of test-period starts contacted by the retention programme (default 20%).
 Customers,M,3,0,Customers with household and gender (FirstName removed as unused personal data).
+Hypothesis Results,M,13,0,"Hypothesis register H1-H11 from the Python notebooks: decision rule, evidence, effect, CI, verdict and caveat. Disconnected."
+Model Results,M,8,0,"Python results in long form (notebook 10): one row per plotted point, keyed by result_set, item and series with global sort orders. Disconnected; each visual filters one result_set."
 Offer Cost,calculated,1,0,What-if: cost per retention offer in GBP (default 20).
 Order Lookup Key,calculated,2,0,Selector for the order-value lookup model (reference patterns 8-12).
 OrderLines,M,8,0,"Order line items (product, ship/bill dates, unit price, units, line total)."
@@ -14,8 +16,10 @@ Pillars,calculated,3,0,Analytical pillars P1-P7 with their business question; us
 Predicted Group,calculated,2,0,Disconnected product-group axis for the profiling confusion matrix (rows = predicted).
 Products,M,7,0,Products and product groups. IsProfiled = 1 excludes FREEBIE and #N/A from profiling models (reference rule).
 Save Rate,calculated,1,0,What-if: share of contacted would-be stoppers who are retained (default 20%).
-Subscribers,M,18,0,"Subscription starts and stops (5.07M rows). Power Query adds StartYear, StartMonth, Is1YrStop (Tenure < 365 and StopType present), ModelSet (Train 2004 / Test 2005 / Other), FeeBand and TenureValid."
+Segment Scores,M,15,0,"Python retention segments (notebook 09): Market x Channel x RatePlan x FeeBand with calibrated risk, expected and realised net value per contact, priority and contact flag at the approved economics. Filters Subscribers through SegmentKey."
+Subscribers,M,19,0,"Subscription starts and stops (5.07M rows). Power Query adds StartYear, StartMonth, Is1YrStop (Tenure < 365 and StopType present), ModelSet (Train 2004 / Test 2005 / Other), FeeBand and TenureValid."
 Target Zip,calculated,2,0,"Disconnected list of eligible zips (>= 1,000 households) with orders; drives the look-alike target selection (default 10021)."
 Value Months,calculated,1,0,What-if: months of monthly fee counted as the value of a retained subscriber (default 12).
+Zip Analytics,M,30,0,"Python look-alike results, one row per look-alike zip (notebook 03/04/10): penetration tier, z-score k-NN implied penetration, prospect flag, households at stake, census segment and profiling result. Related 1:1 to ZipCensus."
 ZipCensus,M,30,0,"Census profile by zcta5, trimmed to the 22 columns the look-alike models use. IsEligible = 1 when TotHHs >= 1,000 (reference rule)."
 ZipCounty,M,12,0,Zip to county lookup with county population and area (added per decision OQ-06). CountyFIPS trimmed of padding.

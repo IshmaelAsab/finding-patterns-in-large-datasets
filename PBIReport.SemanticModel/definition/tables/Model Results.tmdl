@@ -1,0 +1,57 @@
+/// Python results in long form (notebook 10): one row per plotted point, keyed by result_set, item and series with global sort orders. Disconnected; each visual filters one result_set.
+table 'Model Results'
+	lineageTag: ad950246-5534-4a47-89d9-7f792aabe64d
+
+	column 'Result Set'
+		dataType: string
+		lineageTag: 0c4833a6-21b3-4b29-aba6-e08af0702a54
+		sourceColumn: Result Set
+
+	column Item
+		dataType: string
+		lineageTag: a9549f37-f245-49b9-844f-ce49d7d209e4
+		sourceColumn: Item
+		sortByColumn: 'Item Sort'
+
+	column 'Item Sort'
+		dataType: int64
+		isHidden
+		lineageTag: f4c5e0fc-ad17-45ff-b5db-42f4b8219b61
+		sourceColumn: Item Sort
+
+	column Series
+		dataType: string
+		lineageTag: c03f47ac-9779-4c3c-ab0f-4b66b213ccb2
+		sourceColumn: Series
+		sortByColumn: 'Series Sort'
+
+	column 'Series Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 1e60c852-b5ed-4307-a6a6-7657e7e102f1
+		sourceColumn: Series Sort
+
+	column Value
+		dataType: double
+		lineageTag: 4fb1c979-45fd-4d81-af9f-31642fc95a40
+		sourceColumn: Value
+
+	column 'Value 2'
+		dataType: double
+		lineageTag: 91b2fea6-245b-4e7e-bb49-6247f3c8d957
+		sourceColumn: Value 2
+
+	column Note
+		dataType: string
+		lineageTag: 22f50653-3f93-45b2-b36a-e61a82c47892
+		sourceColumn: Note
+
+	partition 'Model Results' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("model_results.csv", {{"result_set", type text}, {"item", type text}, {"item_sort", Int64.Type}, {"series", type text}, {"series_sort", Int64.Type}, {"value", type number}, {"value2", type number}, {"note", type text}}),
+				    Renamed = Table.RenameColumns(Source, {{"result_set", "Result Set"}, {"item", "Item"}, {"item_sort", "Item Sort"}, {"series", "Series"}, {"series_sort", "Series Sort"}, {"value", "Value"}, {"value2", "Value 2"}, {"note", "Note"}})
+				in
+				    Renamed
+

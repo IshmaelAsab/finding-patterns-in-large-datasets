@@ -90,7 +90,7 @@ def FORMAT(x, pattern):
             return f"{x.day} {x.strftime('%b')} {x.year}"
         raise ValueError(pattern)
     simple = {"#,0": (0, True, 1, ""), "#,0.0": (1, True, 1, ""), "0.0%": (1, False, 100, "%"), "0.00%": (2, False, 100, "%"),
-              "0.000": (3, False, 1, ""), "0.00": (2, False, 1, ""), "0%": (0, False, 100, "%")}
+              "0.000": (3, False, 1, ""), "0.00": (2, False, 1, ""), "0%": (0, False, 100, "%"), "0": (0, False, 1, "")}
     if pattern in simple:
         dec, th, mult, suf = simple[pattern]
         v = x * mult if not isinstance(x, Decimal) else x * Decimal(mult)
@@ -223,6 +223,8 @@ class Model:
         self.Z = m["ZipCensus"].reset_index(drop=True)
         self.helpers = {k: m[k] for k in ("Contact %", "Offer Cost", "Save Rate", "Value Months", "Target Zip",
                                           "Predicted Group", "Actual Group", "Churn Lookup Key", "Order Lookup Key")}
+        # Phase 4 tables from the Python exports (absent before Phase 4)
+        self.PY = {k: m[k].reset_index(drop=True) for k in ("Zip Analytics", "Segment Scores", "Model Results", "Hypothesis Results") if k in m}
         self._codes = {}
         self.last_order_date = pd.Timestamp(o["OrderDate"].max()).date()
         self.last_start_date = pd.Timestamp(s["StartDate"].max()).date()
@@ -254,11 +256,35 @@ class Model:
                 mask[idx] = True
         return mask
 
+    def _related_attr(self, frame, frame_name, key, fact_key, dim, dim_key):
+        """Attribute of a related one-side row for each fact row (None = blank row), added lazily."""
+        if key not in frame.columns:
+            col = key.split("[", 1)[1][:-1]
+            lut = dict(zip(dim[dim_key], dim[col].map(_py)))
+            frame[key] = pd.Series([lut.get(v) if v in lut else None for v in frame[fact_key].values], index=frame.index, dtype=object)
+        return frame[key].values
+
+    def py_mask(self, table, ctx: Ctx):
+        """Rows of a Python-export table visible in ctx. Zip Analytics is 1:1 bidirectional with ZipCensus."""
+        df = self.PY[table]
+        mask = np.ones(len(df), dtype=bool)
+        for k, allowed in ctx.f.items():
+            if k.split("[")[0] == table:
+                mask &= self._mask_from(table, k, df[k[len(table) + 1:-1]].values, allowed)
+        if table == "Zip Analytics" and any(k.startswith("ZipCensus[") for k in ctx.f):
+            zips = set(self.Z["zcta5"].values[self.census_mask(ctx, from_za=False)])
+            mask &= df["ZipCode"].isin(zips).values
+        return mask
+
     def orders_mask(self, ctx: Ctx):
         n = len(self.O)
         mask = np.ones(n, dtype=bool)
         for k, allowed in ctx.f.items():
             tbl = k.split("[")[0]
+            if tbl == "Zip Analytics":  # Zip Analytics -> ZipCensus (1:1) -> Orders
+                vals = self._related_attr(self.O, "O", k, "ZipCensus[zcta5]", self.PY[tbl], "ZipCode")
+                mask &= self._mask_from("O", k, vals, allowed)
+                continue
             if tbl not in ("Orders", "Calendar", "ZipCensus", "Campaigns", "Customers"):
                 continue
             if tbl == "Calendar" and k not in ("Calendar[Year]", "Calendar[Year Month]", "Calendar[Month]", "Calendar[Date]"):
@@ -288,6 +314,9 @@ class Model:
             if tbl == "Subscribers":
                 col = k[len("Subscribers["):-1]
                 mask &= self._mask_from("S", k, self.S[col].values, allowed)
+            elif tbl == "Segment Scores":  # Segment Scores -> Subscribers via SegmentKey
+                vals = self._related_attr(self.S, "S", k, "SegmentKey", self.PY[tbl], "SegmentKey")
+                mask &= self._mask_from("S", k, vals, allowed)
             elif tbl == "Calendar":
                 col = k[len("Calendar["):-1]
                 calv = cal[col] if col != "Date" else pd.Series(self.cal_dates)
@@ -297,12 +326,18 @@ class Model:
                 mask &= okx[idx]
         return mask
 
-    def census_mask(self, ctx: Ctx):
+    def census_mask(self, ctx: Ctx, from_za=True):
         mask = np.ones(len(self.Z), dtype=bool)
         for k, allowed in ctx.f.items():
             if k.startswith("ZipCensus["):
                 col = k[len("ZipCensus["):-1]
                 mask &= self._mask_from("Z", k, self.Z[col].values, allowed)
+        if from_za and "Zip Analytics" in self.PY:
+            # 1:1 bidirectional: a census zip without a Zip Analytics row sits under Zip Analytics' blank row
+            for k, allowed in ctx.f.items():
+                if k.startswith("Zip Analytics["):
+                    vals = self._related_attr(self.Z, "Z", k, "zcta5", self.PY["Zip Analytics"], "ZipCode")
+                    mask &= self._mask_from("Z", k, vals, allowed)
         return mask
 
     # ---------------------------------------------------------------- domains
@@ -313,6 +348,7 @@ class Model:
         frames = {"Orders": self.t["Orders"], "Subscribers": self.S, "ZipCensus": self.Z, "Products": self.t["Products"],
                   "Customers": self.t["Customers"], "Campaigns": self.t["Campaigns"], "Calendar": self.t["Calendar"]}
         frames.update(self.helpers)
+        frames.update(self.PY)
         vals = frames[tbl][col]
         return frozenset(_py(v) for v in pd.unique(vals))
 
@@ -339,6 +375,9 @@ class Model:
                 if k.startswith("Products["):
                     m &= p[k[9:-1]].map(_py).isin(list(allowed)).values
             return set(_py(v) for v in pd.unique(p[col].values[m]))
+        if tbl in self.PY:
+            m = self.py_mask(tbl, ctx)
+            return set(_py(v) for v in pd.unique(self.PY[tbl][col].values[m]))
         raise KeyError(key)
 
 
@@ -1522,3 +1561,185 @@ def m_c_gap(ctx):
 @measure("Colour Net Value")
 def m_c_net(ctx):
     return V("Colour Positive", ctx) if nz(V("Net Value (Model)", ctx)) >= 0 else V("Colour Alert", ctx)
+
+
+
+# ================================================================ Phase 4: Python-fed measures (09, 12, 01)
+def _py_rows(table, ctx, **keep):
+    c = ctx
+    for col, vals in keep.items():
+        c = c.keep(f"{table}[{col}]", vals)
+    return M.PY[table].loc[M.py_mask(table, c)]
+
+
+def _sum(df, col):
+    v = df[col].dropna()
+    return float(v.sum()) if len(v) else None
+
+
+def _cnt(df):
+    return len(df) or None
+
+
+@measure("Hypotheses Tested")
+def m_hyp_tested(ctx):
+    return _cnt(_py_rows("Hypothesis Results", ctx))
+
+
+for _v, _n in (("Supported", "Hypotheses Supported"), ("Partly supported", "Hypotheses Partly Supported"), ("Rejected", "Hypotheses Rejected")):
+    measure(_n)(lambda ctx, _v=_v: nz(_cnt(_py_rows("Hypothesis Results", ctx, Verdict={_v}))))
+
+
+@measure("Hypothesis Verdict")
+def m_hyp_verdict(ctx):
+    return selectedvalue(ctx, "Hypothesis Results[Verdict]")
+
+
+@measure("Hypothesis Evidence")
+def m_hyp_evidence(ctx):
+    return selectedvalue(ctx, "Hypothesis Results[Evidence]")
+
+
+@measure("Verdict Colour")
+def m_verdict_colour(ctx):
+    return {"Supported": V("Colour Positive", ctx), "Partly supported": "#E69F00", "Rejected": V("Colour Alert", ctx)}.get(
+        V("Hypothesis Verdict", ctx), V("Colour Neutral", ctx))
+
+
+for _n in ("Result Value", "Result Value %", "Result Value \u00a3"):
+    measure(_n)(lambda ctx: _sum(_py_rows("Model Results", ctx), "Value"))
+
+
+@measure("Result Value 2")
+def m_result_value2(ctx):
+    return _sum(_py_rows("Model Results", ctx), "Value 2")
+
+
+for _s, _n in (("AUC", "Model AUC (Python)"), ("AUC 95% CI low", "Model AUC CI Low"), ("AUC 95% CI high", "Model AUC CI High")):
+    measure(_n)(lambda ctx, _s=_s: _sum(_py_rows("Model Results", ctx, **{"Result Set": {"Churn model leaderboard"}, "Series": {_s}}), "Value"))
+
+
+def _leaderboard():
+    mr = M.PY["Model Results"]
+    return mr[(mr["Result Set"] == "Churn model leaderboard") & (mr["Series"] == "AUC")]
+
+
+@measure("Best Model AUC (Python)")
+def m_best_auc_py(ctx):
+    return float(_leaderboard()["Value"].max())
+
+
+@measure("Best Model (Python)")
+def m_best_model_py(ctx):
+    lb = _leaderboard()
+    return max(lb.loc[lb["Value"] == lb["Value"].max(), "Item"])
+
+
+@measure("Look-Alike Zips (Python)")
+def m_za_zips(ctx):
+    return _cnt(_py_rows("Zip Analytics", ctx))
+
+
+@measure("Prospect Zips")
+def m_prospects(ctx):
+    return nz(_cnt(_py_rows("Zip Analytics", ctx, Prospect={1})))
+
+
+@measure("Prospect Share")
+def m_prospect_share(ctx):
+    return divide(V("Prospect Zips", ctx), V("Look-Alike Zips (Python)", ctx))
+
+
+@measure("Households At Stake")
+def m_at_stake(ctx):
+    return _sum(_py_rows("Zip Analytics", ctx, Prospect={1}), "HouseholdsAtStake")
+
+
+@measure("Observed Penetration (Python)")
+def m_obs_pen(ctx):
+    d = _py_rows("Zip Analytics", ctx)
+    return divide(None if d.empty else int(d["OrderingHouseholds"].sum()), None if d.empty else int(d["CensusHouseholds"].sum()))
+
+
+@measure("Implied Penetration")
+def m_impl_pen(ctx):
+    d = _py_rows("Zip Analytics", ctx)
+    if d.empty:
+        return None
+    return divide(float((d["ImpliedPenetration"] * d["CensusHouseholds"].astype("float64")).sum()), int(d["CensusHouseholds"].sum()))
+
+
+@measure("Penetration Gap (Python)")
+def m_pen_gap_py(ctx):
+    return sub(V("Observed Penetration (Python)", ctx), V("Implied Penetration", ctx))
+
+
+@measure("Retention Segments")
+def m_segments(ctx):
+    return _cnt(_py_rows("Segment Scores", ctx))
+
+
+@measure("Segments To Contact")
+def m_seg_contact(ctx):
+    return nz(_cnt(_py_rows("Segment Scores", ctx, Contact={1})))
+
+
+@measure("Starts In Contact Segments")
+def m_starts_contact(ctx):
+    d = _py_rows("Segment Scores", ctx, Contact={1})
+    return int(d["Starts2005"].sum()) if len(d) else 0
+
+
+@measure("Contact Share of Starts")
+def m_contact_share(ctx):
+    d = _py_rows("Segment Scores", ctx)
+    return divide(V("Starts In Contact Segments", ctx), int(d["Starts2005"].sum()) if len(d) else None)
+
+
+@measure("Realised Net Value (Contact Plan)")
+def m_realised_plan(ctx):
+    return _sum(_py_rows("Segment Scores", ctx, Contact={1}), "RealisedNet")
+
+
+@measure("Expected Net Value (Contact Plan)")
+def m_expected_plan(ctx):
+    d = _py_rows("Segment Scores", ctx, Contact={1})
+    return float((d["Starts2005"].astype("float64") * d["ExpectedNetPerContact"]).sum()) if len(d) else None
+
+
+def _seg_weighted(ctx, col):
+    d = _py_rows("Segment Scores", ctx)
+    if d.empty:
+        return None
+    return divide(float((d["Starts2005"].astype("float64") * d[col]).sum()), int(d["Starts2005"].sum()))
+
+
+@measure("Segment Predicted Risk")
+def m_seg_risk(ctx):
+    return _seg_weighted(ctx, "PredictedRisk")
+
+
+@measure("Segment Actual Stop Rate")
+def m_seg_actual(ctx):
+    return _seg_weighted(ctx, "ActualStopRate")
+
+
+@measure("Headline - Prospects")
+def m_h_prospects(ctx):
+    return (FORMAT(V("Prospect Zips", ctx), "#,0") + " prospect zips (" + FORMAT(V("Prospect Share", ctx), "0.0%")
+            + " of look-alike zips) sit well below the penetration of their nearest look-alikes; reaching it would add "
+            + FORMAT(V("Households At Stake", ctx), "#,0") + " ordering households.")
+
+
+@measure("Headline - Retention Plan")
+def m_h_plan(ctx):
+    return ("Contact " + FORMAT(V("Segments To Contact", ctx), "0") + " of " + FORMAT(V("Retention Segments", ctx), "0") + " segments ("
+            + FORMAT(V("Contact Share of Starts", ctx), "0%") + " of new starts): realised net value "
+            + FORMAT(V("Realised Net Value (Contact Plan)", ctx), "\u00a3#,0;-\u00a3#,0") + " on 2005 starts at a \u00a320 offer and 20% save rate.")
+
+
+@measure("Headline - Hypotheses")
+def m_h_hyp(ctx):
+    return (FORMAT(V("Hypotheses Supported", ctx), "0") + " of " + FORMAT(V("Hypotheses Tested", ctx), "0") + " hypotheses supported, "
+            + FORMAT(V("Hypotheses Partly Supported", ctx), "0") + " partly supported, " + FORMAT(V("Hypotheses Rejected", ctx), "0")
+            + " rejected under rules fixed before the analysis.")

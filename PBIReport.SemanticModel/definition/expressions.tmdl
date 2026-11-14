@@ -21,3 +21,23 @@ expression fnLoadTsv =
 	lineageTag: 72c8cfda-3e65-4643-826e-c4fa296ff74a
 	queryGroup: Functions
 
+/// Folder holding the Python notebook exports (_PythonNotebook\outputs). Change this one value to move them.
+expression PythonOutputFolder = "C:\Users\hp\Projects\finding-patterns-in-large-datasets\_PythonNotebook\outputs\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b99a5990-8343-4caf-8f43-6ee0d4770e78
+	queryGroup: Parameters
+
+/// Loads one Python export: comma-separated UTF-8 with header and quoted fields; keeps and types the listed columns (culture en-US); empty fields become null.
+expression fnLoadCsv =
+		(fileName as text, columnTypes as list) as table =>
+		let
+		    Source = Csv.Document(File.Contents(PythonOutputFolder & fileName), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Wanted = List.Transform(columnTypes, each _{0}),
+		    Selected = Table.SelectColumns(Promoted, Wanted),
+		    Cleaned = Table.TransformColumns(Selected, List.Transform(Wanted, (c) => {c, each if _ = "" then null else _})),
+		    Typed = Table.TransformColumnTypes(Cleaned, columnTypes, "en-US")
+		in
+		    Typed
+	lineageTag: 68400f4f-63be-449e-a1e0-99aba22a6c34
+	queryGroup: Functions
+

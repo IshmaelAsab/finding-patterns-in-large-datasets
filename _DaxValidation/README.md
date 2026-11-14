@@ -1,6 +1,6 @@
 # _DaxValidation — every DAX measure re-computed in Python
 
-Phase 2 of the Data Mining Models solution. Proves that each of the 150 measures in `PBIReport.SemanticModel`
+Phase 2 of the Data Mining Models solution (extended in Phase 4). Proves that each of the 184 measures in `PBIReport.SemanticModel`
 returns the same values as an independent Python implementation working only from the offline extracts in `_Data\raw`.
 
 ## Contents
@@ -8,15 +8,15 @@ returns the same values as an independent Python implementation working only fro
 | Path | Role |
 |---|---|
 | `00_dax_validation.ipynb` | Procedural notebook: references → pipeline → engine → reconciliation → scorecards (executed, outputs embedded) |
-| `queries.dax` | Reference queries (20 grains); the grand total of all measures is generated from the catalogue |
+| `queries.dax` | Reference queries (26 grains, incl. the Phase 4 Python-fed tables); the grand total of all measures is generated from the catalogue |
 | `export_reference.py` | Runs the queries against the open Power BI Desktop model through ADOMD.NET and writes `reference\` |
 | `daxval/adomd.py` | ADOMD.NET client (pythonnet); exact Fixed Decimal strings, BLANK kept distinct from empty text |
 | `daxval/pipeline.py` | Rebuilds every table with the model's Power Query rules (`fnLoadTsv`, added columns, look-alike columns) |
-| `daxval/dax_engine.py` | Python replica of all 150 measures with DAX filter-context, BLANK, Fixed Decimal and time-intelligence semantics |
+| `daxval/dax_engine.py` | Python replica of all 184 measures with DAX filter-context, BLANK, Fixed Decimal and time-intelligence semantics |
 | `daxval/reconcile.py` | Generates SUMMARIZECOLUMNS row sets and compares every cell (tolerance 1e-9) |
 | `daxval/report.py` | Scorecards, coverage, discrepancy and remediation logs |
 | `build_notebook.py` | Generates and executes the notebook with a project-local Python 3.12 kernel |
-| `reference\` | DAX outputs (`q00`–`q20`), measure / column / table / relationship catalogues, `_manifest.csv` (rows, SHA-256) |
+| `reference\` | DAX outputs (`q00`–`q26`), measure / column / table / relationship catalogues, `_manifest.csv` (rows, SHA-256) |
 | `results\` | `summary.json`, `scorecard_by_query.csv`, `scorecard_by_measure.csv`, `scorecard_by_folder.csv`, `discrepancy_log.csv`, `row_set_issues.csv`, `remediation_log.csv`, `cell_results.csv.gz` |
 
 ## Re-run after a measure change

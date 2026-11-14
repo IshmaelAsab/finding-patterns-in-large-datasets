@@ -8,3 +8,5 @@ Orders_ZipCode_ZipCounty_ZipCode,Orders.ZipCode,ZipCounty.ZipCode,True,single
 Orders_OrderDate_Calendar_Date,Orders.OrderDate,Calendar.Date,True,single
 Subscribers_StartDate_Calendar_Date,Subscribers.StartDate,Calendar.Date,True,single
 Subscribers_StopDate_Calendar_Date,Subscribers.StopDate,Calendar.Date,False,single
+'Zip Analytics_ZipCode_ZipCensus_zcta5','Zip Analytics'.ZipCode,ZipCensus.zcta5,True,bothDirections
+'Subscribers_SegmentKey_Segment Scores_SegmentKey',Subscribers.SegmentKey,'Segment Scores'.SegmentKey,True,single

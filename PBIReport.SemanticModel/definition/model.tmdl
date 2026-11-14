@@ -43,6 +43,10 @@ ref table 'Predicted Group'
 ref table 'Actual Group'
 ref table 'Churn Lookup Key'
 ref table 'Order Lookup Key'
+ref table 'Zip Analytics'
+ref table 'Segment Scores'
+ref table 'Model Results'
+ref table 'Hypothesis Results'
 
 ref cultureInfo en-US
 

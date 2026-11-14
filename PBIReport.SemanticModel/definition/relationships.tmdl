@@ -35,3 +35,13 @@ relationship Subscribers_StopDate_Calendar_Date
 	fromColumn: Subscribers.StopDate
 	toColumn: Calendar.Date
 
+relationship 'Zip Analytics_ZipCode_ZipCensus_zcta5'
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Zip Analytics'.ZipCode
+	toColumn: ZipCensus.zcta5
+
+relationship 'Subscribers_SegmentKey_Segment Scores_SegmentKey'
+	fromColumn: Subscribers.SegmentKey
+	toColumn: 'Segment Scores'.SegmentKey
+

@@ -65,8 +65,9 @@ print("Python", platform.python_version(), "| pandas", pd.__version__, "| folder
 ## Step 1 · Reference values from the model
 
 `export_reference.py` parses the saved TMDL into the measure catalogue, generates a grand-total query of **all**
-measures, and runs the 20 grain queries in `queries.dax` (time, state, zip, target zip, product group, order zip,
-confusion matrix, lookup keys, market × channel, fee band × model set, what-if grids, gender, rate plan × start month)
+measures, and runs the 26 grain queries in `queries.dax` (time, state, zip, target zip, product group, order zip,
+confusion matrix, lookup keys, market × channel, fee band × model set, what-if grids, gender, rate plan × start month,
+and from Phase 4 the Python-fed tables: prospect flag, census segment, contact segments, model results, hypotheses)
 through ADOMD.NET. Each CSV records the engine data type of every column; the manifest records rows and SHA-256.
 """),
     code("""

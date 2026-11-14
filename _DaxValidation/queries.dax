@@ -251,3 +251,67 @@ CALCULATETABLE (
     Subscribers[StartYear] IN { 2004, 2005 }
 )
 ORDER BY Subscribers[RatePlan], Subscribers[StartMonth]
+
+-- @query q21_by_prospect | 'Zip Analytics'[ProspectLabel] (Phase 4): bidirectional zip relationship filtering orders
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Zip Analytics'[ProspectLabel],
+    "Orders", [Orders], "Revenue", [Revenue], "Ordering Households", [Ordering Households], "Census Households", [Census Households],
+    "Household Penetration", [Household Penetration], "Look-Alike Zips (Python)", [Look-Alike Zips (Python)],
+    "Prospect Zips", [Prospect Zips], "Prospect Share", [Prospect Share], "Households At Stake", [Households At Stake],
+    "Observed Penetration (Python)", [Observed Penetration (Python)], "Implied Penetration", [Implied Penetration],
+    "Penetration Gap (Python)", [Penetration Gap (Python)], "Headline - Prospects", [Headline - Prospects]
+)
+ORDER BY 'Zip Analytics'[ProspectLabel]
+
+-- @query q22_by_census_segment | 'Zip Analytics'[SegmentLabel] x ZipCensus[Stab] subset (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Zip Analytics'[SegmentLabel], ZipCensus[Stab],
+    TREATAS ( { "NY", "CA", "TX" }, ZipCensus[Stab] ),
+    "Look-Alike Zips (Python)", [Look-Alike Zips (Python)], "Prospect Zips", [Prospect Zips], "Households At Stake", [Households At Stake],
+    "Observed Penetration (Python)", [Observed Penetration (Python)], "Implied Penetration", [Implied Penetration], "Orders", [Orders]
+)
+ORDER BY 'Zip Analytics'[SegmentLabel], ZipCensus[Stab]
+
+-- @query q23_by_contact | 'Segment Scores'[ContactLabel] (Phase 4): segments filtering subscribers
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Segment Scores'[ContactLabel],
+    "Starts Test", [Starts Test], "First-Year Stops Test", [First-Year Stops Test], "Stop Rate Test", [Stop Rate Test],
+    "Subscriber Starts", [Subscriber Starts], "Retention Segments", [Retention Segments], "Segments To Contact", [Segments To Contact],
+    "Starts In Contact Segments", [Starts In Contact Segments], "Contact Share of Starts", [Contact Share of Starts],
+    "Realised Net Value (Contact Plan)", [Realised Net Value (Contact Plan)], "Expected Net Value (Contact Plan)", [Expected Net Value (Contact Plan)],
+    "Segment Predicted Risk", [Segment Predicted Risk], "Segment Actual Stop Rate", [Segment Actual Stop Rate],
+    "Headline - Retention Plan", [Headline - Retention Plan]
+)
+ORDER BY 'Segment Scores'[ContactLabel]
+
+-- @query q24_by_segment_market | 'Segment Scores'[Market] x [RatePlan] (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Segment Scores'[Market], 'Segment Scores'[RatePlan],
+    "Retention Segments", [Retention Segments], "Segments To Contact", [Segments To Contact], "Starts In Contact Segments", [Starts In Contact Segments],
+    "Segment Predicted Risk", [Segment Predicted Risk], "Segment Actual Stop Rate", [Segment Actual Stop Rate],
+    "Starts Test", [Starts Test], "Stop Rate Test", [Stop Rate Test], "Realised Net Value (Contact Plan)", [Realised Net Value (Contact Plan)]
+)
+ORDER BY 'Segment Scores'[Market], 'Segment Scores'[RatePlan]
+
+-- @query q25_model_results | 'Model Results'[Result Set] x [Series] (Phase 4): generic result measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Model Results'[Result Set], 'Model Results'[Series],
+    "Result Value", [Result Value], "Result Value %", [Result Value %], "Result Value 2", [Result Value 2],
+    "Model AUC (Python)", [Model AUC (Python)], "Model AUC CI Low", [Model AUC CI Low], "Model AUC CI High", [Model AUC CI High]
+)
+ORDER BY 'Model Results'[Result Set], 'Model Results'[Series]
+
+-- @query q26_by_hypothesis | 'Hypothesis Results'[Hypothesis Id] (Phase 4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Hypothesis Results'[Hypothesis Id],
+    "Hypothesis Verdict", [Hypothesis Verdict], "Hypothesis Evidence", [Hypothesis Evidence], "Verdict Colour", [Verdict Colour],
+    "Hypotheses Tested", [Hypotheses Tested], "Hypotheses Supported", [Hypotheses Supported], "Hypotheses Rejected", [Hypotheses Rejected],
+    "Hypotheses Partly Supported", [Hypotheses Partly Supported]
+)
+ORDER BY 'Hypothesis Results'[Hypothesis Id]

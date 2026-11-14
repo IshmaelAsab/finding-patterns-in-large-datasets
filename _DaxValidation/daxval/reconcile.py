@@ -55,10 +55,17 @@ QUERY_SPECS = {
     "q19_by_gender": {"groups": ["Customers[Gender]"], "filters": {}},
     "q20_by_ratetplan_startmonth": {"groups": ["Subscribers[RatePlan]", "Subscribers[StartMonth]"],
                                     "filters": {"Subscribers[StartYear]": {2004, 2005}}},
+    # Phase 4: Python-fed tables
+    "q21_by_prospect": {"groups": ["Zip Analytics[ProspectLabel]"], "filters": {}},
+    "q22_by_census_segment": {"groups": ["Zip Analytics[SegmentLabel]", "ZipCensus[Stab]"], "filters": {"ZipCensus[Stab]": {"NY", "CA", "TX"}}},
+    "q23_by_contact": {"groups": ["Segment Scores[ContactLabel]"], "filters": {}},
+    "q24_by_segment_market": {"groups": ["Segment Scores[Market]", "Segment Scores[RatePlan]"], "filters": {}},
+    "q25_model_results": {"groups": ["Model Results[Result Set]", "Model Results[Series]"], "filters": {}},
+    "q26_by_hypothesis": {"groups": ["Hypothesis Results[Hypothesis Id]"], "filters": {}},
 }
 
 # dimensions that have a blank row because a fact table holds unmatched keys
-BLANK_ROW = {"Calendar", "Customers", "ZipCensus"}
+BLANK_ROW = {"Calendar", "Customers", "ZipCensus", "Zip Analytics"}
 
 
 def read_reference(name):
@@ -110,6 +117,10 @@ def candidates(groups, base_ctx):
             if tbl == "ZipCensus":
                 dom = set(_py(v) for v in E.M.Z[cols[0][10:-1]].values[E.M.census_mask(base_ctx)])
             parts.append([(v,) for v in dom])
+        elif tbl in E.M.PY:
+            mk = E.M.py_mask(tbl, base_ctx)
+            df = pd.DataFrame({c: E.M.PY[tbl][c[len(tbl) + 1:-1]].values[mk] for c in cols}).drop_duplicates()
+            parts.append([tuple(_py(v) for v in row) for row in df.itertuples(index=False)])
         elif tbl == "Subscribers":
             mk = E.M.subs_mask(base_ctx)
             df = pd.DataFrame({c: E.M.S[c[12:-1]].values[mk] for c in cols}).drop_duplicates()

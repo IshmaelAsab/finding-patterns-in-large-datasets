@@ -109,6 +109,12 @@ table Subscribers
 		lineageTag: 02fa2d27-cf87-4110-935a-c87093975048
 		sourceColumn: TenureValid
 
+	/// Market|Channel|RatePlan|FeeBand: key to 'Segment Scores' (relationship column only; not a sort key).
+	column SegmentKey = Subscribers[Market] & "|" & Subscribers[Channel] & "|" & Subscribers[RatePlan] & "|" & Subscribers[FeeBand]
+		dataType: string
+		isHidden
+		lineageTag: 295a5d9d-1eee-409d-86f5-e51b37395953
+
 	partition Subscribers = m
 		mode: import
 		source =
