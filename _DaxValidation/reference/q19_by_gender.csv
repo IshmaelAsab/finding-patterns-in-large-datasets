@@ -1,0 +1,6 @@
+Customers[Gender],[Orders],[Revenue],[AOV],[Customers],[Households],[AOV Test (Known Customer)],[Pred AOV - Channel x Payment x Gender]
+#type:String,#type:Int64,#type:Decimal,#type:Decimal,#type:Int64,#type:Int64,#type:Decimal,#type:Decimal
+\N,3424,312256.68,91.1965,\N,\N,\N,\N
+,16204,1110713.44,68.5456,16204,13508,116.6683,80.4925
+F,76874,4757235.12,61.8835,76874,65565,91.4209,76.3077
+M,96481,7528691.06,78.0329,96481,78743,128.5669,101.2968

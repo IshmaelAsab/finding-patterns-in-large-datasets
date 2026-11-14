@@ -11,7 +11,7 @@ const {
 // ---------- Brand palette (corporate red theme, no brand names) ----------
 const RED = "E60000", DARK = "4A4D4E", INK = "25282B", TEAL = "007C92", LIGHT = "F4F4F4", MID = "BEBEBE", WHITE = "FFFFFF";
 const FONT = "Arial";
-const VERSION = "0.3", ISSUED = "14 November 2026", STATUS = "Phase 1 complete — awaiting approval for Phase 2";
+const VERSION = "0.4", ISSUED = "14 November 2026", STATUS = "Phase 2 complete — awaiting approval for Phase 3";
 
 // ---------- helpers ----------
 const C = [];
@@ -79,6 +79,18 @@ function callout(title, lines, fill = "FDE5E5", bar = RED) {
   });
 }
 
+// ---------- Phase 2 verified results (read from _DaxValidation/results) ----------
+const RES = path.join(__dirname, "..", "..", "_DaxValidation", "results");
+function readCsv(f) {
+  const t = fs.readFileSync(path.join(RES, f), "utf8").trim().split(/\r?\n/);
+  const h = t[0].split(",");
+  return t.slice(1).map(l => { const v = l.split(","); const o = {}; h.forEach((k, i) => o[k] = v[i]); return o; });
+}
+const P2 = fs.existsSync(path.join(RES, "summary.json")) ? JSON.parse(fs.readFileSync(path.join(RES, "summary.json"), "utf8")) : null;
+const P2Q = P2 ? readCsv("scorecard_by_query.csv") : [];
+const P2F = P2 ? readCsv("scorecard_by_folder.csv") : [];
+const fmtN = n => Number(n).toLocaleString("en-GB");
+
 // =====================================================================
 // CONTENT
 // =====================================================================
@@ -116,7 +128,7 @@ C.push(table(["Dimension", "Plan"], [
   ["Pillars", "P1 Market Look-Alike · P2 Product Profiling · P3 Order-Value Prediction · P4 Churn-Risk Scoring · P5 Bayesian Evidence · P6 Model Robustness & Benchmarking · P7 Targeting Decision"],
   ["Deliverables", "Governed semantic model with _Measures; DAX validation in Python (100% pass at 1e-9); numbered Python notebooks; Python outputs integrated into Power BI; board-level report (corporate-red theme); master documentation and a decision-science walkthrough (.docx + .pdf)."],
   ["Constraints", "Strict phase gates with approval. Both the Power BI model and Python read only the offline extracts in _Data\\raw (no database connection). Backups before every model or report change. No brand names, logos or meta-references."],
-  ["Status", "Phase 0 approved 14-Nov-2026. Phase 1 (model foundations) complete: offline-sourced model, 9 relationships, 11 helper tables, 150 measures in 14 numbered folders, all tested. Awaiting approval to start Phase 2 (DAX validation in Python)."],
+  ["Status", P2 ? `Phases 0-1 approved 14-Nov-2026. Phase 2 (DAX validation) complete: ${P2.measures_passed} of ${P2.measures_in_model} measures re-computed in Python from the offline data; ${fmtN(P2.cells_compared)} cells compared across ${P2.queries} reference queries, ${P2.cells_failed} failures, ${P2.row_set_issues} row-set differences (${P2.result}). Awaiting approval to start Phase 3 (Python analytics).` : "Phase 2 in progress."],
 ], [2400, 6960]));
 
 // ======================= 1 SOLUTION OVERVIEW ==========================
@@ -329,7 +341,19 @@ C.push(table(["Area", "Phase 1 DAX result", "Early read", "Hypothesis"], [
   ["Targeting", "At 20% contact the MonthlyFee lookup reaches 96,109 stoppers (1.40x random). Break-even stop risk 19.8% at £20 offer, 20% save, 12 x fee.", "Base rate (26.6%) is above break-even, so even broad contact pays at default economics.", "H11"],
 ], [1300, 3700, 3000, 1360]));
 C.push(caption("Table 9a — Provisional Phase 1 results (to be validated)"));
-C.push(H2("5.2 Strategic summary"));
+if (P2) {
+  C.push(H2("5.2 Phase 2 verification: DAX measures re-computed in Python"));
+  C.push(P(`Every measure in the model was re-implemented in Python (_DaxValidation\\daxval\\dax_engine.py) from the offline extracts and reconciled cell by cell against ${P2.queries} reference queries exported from the model (tolerance ${P2.tolerance}). Result: **${P2.result}**: ${P2.measures_passed} of ${P2.measures_in_model} measures pass, ${fmtN(P2.cells_compared)} cells compared, ${P2.cells_failed} discrepancies, ${P2.row_set_issues} row-set differences; largest absolute difference ${Number(P2.max_abs_diff).toExponential(2)}.`));
+  C.push(table(["Reference query", "Cells", "Passed", "Failed", "Row issues"],
+    P2Q.map(r => [r.query, fmtN(r.cells), fmtN(r.passed), r.failed, r.row_issues]), [4160, 1300, 1300, 1300, 1300]));
+  C.push(caption("Table 9b \u2014 Phase 2 reconciliation scorecard by reference query"));
+  C.push(table(["Display folder", "Measures", "Passed", "Cells compared"],
+    P2F.map(r => [r.display_folder, r.measures, r.passed, fmtN(r.cells)]), [4160, 1700, 1700, 1800]));
+  C.push(caption("Table 9c \u2014 Measure coverage by display folder"));
+  C.push(P("Only one cell exceeds the 1e-9 absolute bound: Net Value (Model) at £8,476,639 differs by 7.5e-9, a relative difference of 8.8e-16 (about four units in the last place of a double, from summation order). It passes on the relative rule, which exists because values of this size cannot be held to 1e-9 absolute in floating point."));
+  C.push(P("Issues found and resolved while building the validation were all on the Python side (VertiPaq case-insensitive text, bcp NUL markers for SQL empty strings, NaN for unmatched keys, BLANK vs empty text in the export); the three DAX logic issues had already been fixed during Phase 1 testing. Full logs: _DaxValidation\\results\\remediation_log.csv and discrepancy_log.csv."));
+}
+C.push(H2("5.3 Strategic summary"));
 C.push(P("The solution gives leadership three things: a ranked list of where to grow, a ranked list of whom to keep, and evidence of how much to trust each ranking. It is deliberately explainable: every score can be traced to a lookup cell or an odds ratio a manager can read."));
 
 // ======================= 6 TECHNICAL SPEC ==========================
@@ -427,6 +451,7 @@ C.push(table(["Risk", "Likelihood", "Impact", "Mitigation"], [
   ["Large model (5.07M Subscribers rows imported from a 316 MB TSV)", "Medium", "Medium", "Import only needed columns; type in Power Query; integer keys; refresh only changed tables"],
   ["Offline extracts drift from the source database", "Low", "Medium", "Re-run run_extract.cmd and compare manifest checksums before each refresh"],
   ["Large refreshes exceed the modelling-tool time limit", "High", "Low", "Run full refreshes in Power BI Desktop; use the tool for metadata and DAX queries only"],
+  ["Python replica drifts from DAX after a measure change", "Medium", "Medium", "Re-run export_reference.py and the 00 notebook after every measure change (Phase 7 runbook)"],
   ["Power Query formula firewall when combining files", "Medium", "Medium", "One source per staging query; combine only staging results"],
 ], [3200, 1100, 1000, 4060]));
 C.push(caption("Table 14 — Risk register"));
@@ -435,6 +460,7 @@ C.push(table(["Date", "Phase", "Entry"], [
   ["14-Nov-2026", "0", "Project reviewed; live model audited (15 tables, 0 measures, 9 relationships, 1 blank page); offline extracts reconciled to model row counts; 27 reference patterns reviewed; catalogue T01–T29, hypotheses H1–H11 and roadmap drafted. Awaiting sign-off."],
   ["14-Nov-2026", "0", "v0.2: all 12 open questions answered (Table 15). Scope confirmed as data mining models; telco file and its benchmark technique removed; model to read offline TSVs; ZipCounty added; removals approved; thresholds, 500-row minimum cell, Jan–Sep like-for-like test, £20 / 20% economics and per-phase commits approved. Awaiting formal plan approval."],
   ["14-Nov-2026", "1", "Plan approved. Backup taken; model repointed to offline TSVs; auto date tables and unused columns removed; ZipCounty added; 9 relationships, 11 helper tables and 150 measures created and tested at total, year, zip, market x channel, product group and lookup-key grains. Fixes during testing: month lookups, prior-year windows, households performance, headline format, firewall-safe staging queries. TMDL verified on disk; catalogue and manifest generated. Awaiting approval for Phase 2."],
+  ["14-Nov-2026", "2", P2 ? `Phase 1 approved and committed. Reference values for all ${P2.measures_in_model} measures exported through ADOMD.NET (${P2.queries} queries). Offline pipeline rebuilt every table with the Power Query rules; Python replica of every measure written (dax_engine.py); ${fmtN(P2.cells_compared)} cells reconciled with ${P2.cells_failed} failures and ${P2.row_set_issues} row-set differences. Notebook 00_dax_validation.ipynb executed; scorecards, coverage, discrepancy and remediation logs in _DaxValidation\\results. Awaiting approval for Phase 3.` : "Phase 2 in progress."],
 ], [1500, 900, 6960]));
 
 // ======================= 8 OPEN QUESTIONS ==========================

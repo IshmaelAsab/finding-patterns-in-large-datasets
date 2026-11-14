@@ -1,0 +1,151 @@
+measure,display_folder,format_string,cells,passed,grains,max_abs_diff,failed,covered,status
+Active Subscribers,00 Base,"#,0",121,121,3,0.0,0,True,PASS
+Customers,00 Base,"#,0",199,199,4,0.0,0,True,PASS
+Data As-Of,00 Base,,1,1,1,,0,True,PASS
+Households,00 Base,"#,0",199,199,4,0.0,0,True,PASS
+Last Order Date,00 Base,dd mmm yyyy,1,1,1,,0,True,PASS
+Last Start Date,00 Base,dd mmm yyyy,1,1,1,,0,True,PASS
+Order Lines,00 Base,"#,0",112,112,3,0.0,0,True,PASS
+Orders,00 Base,"#,0",10415,10415,7,0.0,0,True,PASS
+Revenue,00 Base,"""£""#,0",232,232,5,0.0,0,True,PASS
+Stops,00 Base,"#,0",121,121,3,0.0,0,True,PASS
+Stops by Stop Date,00 Base,"#,0",103,103,2,0.0,0,True,PASS
+Subscriber Starts,00 Base,"#,0",169,169,5,0.0,0,True,PASS
+Units,00 Base,"#,0",103,103,2,0.0,0,True,PASS
+Headline - Churn,01 Narrative,,6,6,2,,0,True,PASS
+Headline - Executive,01 Narrative,,1,1,1,,0,True,PASS
+Headline - Look-Alike,01 Narrative,,9,9,2,,0,True,PASS
+Headline - Order Value,01 Narrative,,9,9,2,,0,True,PASS
+Headline - Profiling,01 Narrative,,1,1,1,,0,True,PASS
+Headline - Targeting,01 Narrative,,6,6,2,,0,True,PASS
+Avg College Share,02 Market Look-Alike,0.0%,10171,10171,2,1.6653345369377348e-16,0,True,PASS
+Avg Median HH Income,02 Market Look-Alike,"""£""#,0",10171,10171,2,0.0,0,True,PASS
+Census Households,02 Market Look-Alike,"#,0",10171,10171,2,0.0,0,True,PASS
+College Mean (LA),02 Market Look-Alike,0.00%,1,1,1,1.27675647831893e-15,0,True,PASS
+College SD (LA),02 Market Look-Alike,0.00%,1,1,1,3.497202527569243e-15,0,True,PASS
+College Z,02 Market Look-Alike,0.00,10171,10171,2,8.215650382226158e-15,0,True,PASS
+Household Penetration,02 Market Look-Alike,0.000%,10171,10171,2,0.0,0,True,PASS
+Income Mean (LA),02 Market Look-Alike,"""£""#,0",1,1,1,0.0,0,True,PASS
+Income SD (LA),02 Market Look-Alike,"""£""#,0",1,1,1,0.0,0,True,PASS
+Income Z,02 Market Look-Alike,0.00,10171,10171,2,7.993605777301127e-15,0,True,PASS
+Look-Alike Zips,02 Market Look-Alike,"#,0",1,1,1,0.0,0,True,PASS
+Ordering Households,02 Market Look-Alike,"#,0",10171,10171,2,0.0,0,True,PASS
+Penetration Rank,02 Market Look-Alike,"#,0",10171,10171,2,0.0,0,True,PASS
+Penetration Tertile,02 Market Look-Alike,0,10171,10171,2,0.0,0,True,PASS
+Raw Distance to Target,02 Market Look-Alike,"#,0.00",13693,13693,3,7.275957614183426e-12,0,True,PASS
+Target Neighbour Penetration (k=5),02 Market Look-Alike,0.000%,9,9,2,3.469446951953614e-18,0,True,PASS
+Target Penetration,02 Market Look-Alike,0.000%,9,9,2,0.0,0,True,PASS
+Target Penetration Gap,02 Market Look-Alike,+0.000%;-0.000%;0.000%,9,9,2,3.469446951953614e-18,0,True,PASS
+Target Zip Code,02 Market Look-Alike,,9,9,2,0.0,0,True,PASS
+Z Distance to Target,02 Market Look-Alike,0.000,13693,13693,3,1.1546319456101628e-14,0,True,PASS
+Binary Accuracy,03 Product Profiling,0.0%,6,6,2,0.0,0,True,PASS
+Binary Balanced Accuracy,03 Product Profiling,0.0%,6,6,2,0.0,0,True,PASS
+Confusion Row %,03 Product Profiling,0.0%,50,50,2,0.0,0,True,PASS
+Confusion Zips,03 Product Profiling,"#,0",50,50,2,0.0,0,True,PASS
+Dominant Binary Group,03 Product Profiling,,15589,15589,3,,0,True,PASS
+Dominant Group,03 Product Profiling,,15589,15589,3,,0,True,PASS
+Dominant Group 2016,03 Product Profiling,,15580,15580,2,,0,True,PASS
+Dominant Group Pre-2016,03 Product Profiling,,15580,15580,2,,0,True,PASS
+Dominant Group Share,03 Product Profiling,0.0%,15589,15589,3,0.0,0,True,PASS
+Group Line Share,03 Product Profiling,0.0%,10,10,2,0.0,0,True,PASS
+Profiled Lines,03 Product Profiling,"#,0",15691,15691,4,0.0,0,True,PASS
+Profiling Accuracy,03 Product Profiling,0.0%,6,6,2,0.0,0,True,PASS
+Profiling Balanced Accuracy,03 Product Profiling,0.0%,6,6,2,2.7755575615628914e-17,0,True,PASS
+Profiling Kappa,03 Product Profiling,0.000,6,6,2,0.0,0,True,PASS
+Profiling Majority Baseline,03 Product Profiling,0.0%,6,6,2,0.0,0,True,PASS
+Profiling Zips Scored,03 Product Profiling,"#,0",6,6,2,0.0,0,True,PASS
+AOV,04 Order Value,"""£""#,0.00",245,245,6,0.0,0,True,PASS
+AOV Full Year 2015,04 Order Value,"""£""#,0.00",1,1,1,0.0,0,True,PASS
+AOV LfL Growth %,04 Order Value,+0.0%;-0.0%;0.0%,93,93,2,4.440892098500626e-16,0,True,PASS
+AOV PY,04 Order Value,"""£""#,0.00",136,136,3,0.0,0,True,PASS
+AOV Prediction Bias %,04 Order Value,+0.0%;-0.0%;0.0%,9,9,2,2.7755575615628914e-17,0,True,PASS
+AOV Test,04 Order Value,"""£""#,0.00",106,106,3,0.0,0,True,PASS
+AOV Train,04 Order Value,"""£""#,0.00",106,106,3,0.0,0,True,PASS
+AOV Train (All),04 Order Value,"""£""#,0.00",1,1,1,0.0,0,True,PASS
+AOV YoY %,04 Order Value,+0.0%;-0.0%;0.0%,136,136,3,1.1102230246251565e-16,0,True,PASS
+Actual AOV (Selected Key),04 Order Value,"""£""#,0.00",9,9,2,0.0,0,True,PASS
+Orders Test,04 Order Value,"#,0",106,106,3,0.0,0,True,PASS
+Orders Train,04 Order Value,"#,0",93,93,2,0.0,0,True,PASS
+Predicted AOV (Selected Key),04 Order Value,"""£""#,0.00",9,9,2,0.0,0,True,PASS
+Revenue PY,04 Order Value,"""£""#,0",136,136,3,0.0,0,True,PASS
+Revenue YoY %,04 Order Value,+0.0%;-0.0%;0.0%,136,136,3,4.440892098500626e-16,0,True,PASS
+AOV Test (Known Customer),04 Order Value\By Key,"""£""#,0.00",18,18,3,0.0,0,True,PASS
+Orders Test (Known Customer),04 Order Value\By Key,"#,0",14,14,2,0.0,0,True,PASS
+Pred AOV - Channel,04 Order Value\By Key,"""£""#,0.00",14,14,2,0.0,0,True,PASS
+Pred AOV - Channel x Payment x Gender,04 Order Value\By Key,"""£""#,0.00",18,18,3,0.0,0,True,PASS
+Pred AOV - Month,04 Order Value\By Key,"""£""#,0.00",14,14,2,0.0,0,True,PASS
+Pred AOV - Month x ZipCode,04 Order Value\By Key,"""£""#,0.00",14,14,2,0.0,0,True,PASS
+Pred AOV - PaymentType,04 Order Value\By Key,"""£""#,0.00",14,14,2,0.0,0,True,PASS
+Pred AOV - State,04 Order Value\By Key,"""£""#,0.00",106,106,3,0.0,0,True,PASS
+Pred AOV - ZipCode,04 Order Value\By Key,"""£""#,0.00",14,14,2,0.0,0,True,PASS
+AUC (Selected Key),05 Churn Lookup,0.0000,6,6,2,0.0,0,True,PASS
+Best Single-Key,05 Churn Lookup,,1,1,1,,0,True,PASS
+Best Single-Key AUC,05 Churn Lookup,0.0000,1,1,1,0.0,0,True,PASS
+Calibration Gap (Selected Key),05 Churn Lookup,+0.00%;-0.00%;0.00%,6,6,2,5.551115123125783e-17,0,True,PASS
+First-Year Stop Rate,05 Churn Lookup,0.00%,157,157,4,0.0,0,True,PASS
+First-Year Stops,05 Churn Lookup,"#,0",121,121,3,0.0,0,True,PASS
+First-Year Stops Test,05 Churn Lookup,"#,0",4,4,2,0.0,0,True,PASS
+Overall Stop Rate Train,05 Churn Lookup,0.00%,1,1,1,0.0,0,True,PASS
+Predicted Stop Rate (Selected Key),05 Churn Lookup,0.00%,6,6,2,5.551115123125783e-17,0,True,PASS
+Selected Churn Key,05 Churn Lookup,,6,6,2,,0,True,PASS
+Starts Test,05 Churn Lookup,"#,0",4,4,2,0.0,0,True,PASS
+Starts Train,05 Churn Lookup,"#,0",16,16,3,0.0,0,True,PASS
+Stop Rate Test,05 Churn Lookup,0.00%,58,58,4,0.0,0,True,PASS
+Stop Rate Train,05 Churn Lookup,0.00%,70,70,5,0.0,0,True,PASS
+AUC - Channel,05 Churn Lookup\By Key,0.0000,4,4,2,0.0,0,True,PASS
+AUC - Market,05 Churn Lookup\By Key,0.0000,4,4,2,0.0,0,True,PASS
+AUC - MonthlyFee,05 Churn Lookup\By Key,0.0000,4,4,2,0.0,0,True,PASS
+AUC - RatePlan,05 Churn Lookup\By Key,0.0000,4,4,2,0.0,0,True,PASS
+AUC - Start Month,05 Churn Lookup\By Key,0.0000,4,4,2,0.0,0,True,PASS
+Pred Stop Rate - Channel,05 Churn Lookup\By Key,0.00%,4,4,2,0.0,0,True,PASS
+Pred Stop Rate - Market,05 Churn Lookup\By Key,0.00%,4,4,2,5.551115123125783e-17,0,True,PASS
+Pred Stop Rate - MonthlyFee,05 Churn Lookup\By Key,0.00%,4,4,2,5.551115123125783e-17,0,True,PASS
+Pred Stop Rate - RatePlan,05 Churn Lookup\By Key,0.00%,4,4,2,5.551115123125783e-17,0,True,PASS
+Pred Stop Rate - Start Month,05 Churn Lookup\By Key,0.00%,40,40,3,5.551115123125783e-17,0,True,PASS
+Likelihood Ratio,06 Bayesian Evidence,0.000,49,49,3,0.0,0,True,PASS
+NB Predicted Odds (Market x Channel),06 Bayesian Evidence,0.0000,13,13,2,0.0,0,True,PASS
+NB Predicted Probability (Market x Channel),06 Bayesian Evidence,0.00%,13,13,2,0.0,0,True,PASS
+NB Residual (Market x Channel),06 Bayesian Evidence,+0.00%;-0.00%;0.00%,13,13,2,0.0,0,True,PASS
+Non-Stops Train,06 Bayesian Evidence,"#,0",13,13,2,0.0,0,True,PASS
+Overall Odds (Train),06 Bayesian Evidence,0.0000,13,13,2,0.0,0,True,PASS
+Stop Odds (Train),06 Bayesian Evidence,0.0000,13,13,2,0.0,0,True,PASS
+Stops Train,06 Bayesian Evidence,"#,0",13,13,2,0.0,0,True,PASS
+Largest Cell Share,07 Robustness,0.0%,4,4,2,0.0,0,True,PASS
+Lookup Cells (Train),07 Robustness,"#,0",4,4,2,0.0,0,True,PASS
+Min Cell Size,07 Robustness,"#,0",1,1,1,0.0,0,True,PASS
+Small Cells %,07 Robustness,0.0%,1,1,1,0.0,0,True,PASS
+Small Cells (Train),07 Robustness,"#,0",4,4,2,0.0,0,True,PASS
+Starts in Small Cells %,07 Robustness,0.00%,4,4,2,0.0,0,True,PASS
+Break-even Stop Risk,08 Targeting,0.0%,190,190,2,0.0,0,True,PASS
+Capture Rate (Model),08 Targeting,0.0%,106,106,3,1.1102230246251565e-16,0,True,PASS
+Contact % Value,08 Targeting,0%,1,1,1,0.0,0,True,PASS
+Contacted,08 Targeting,"#,0",101,101,2,0.0,0,True,PASS
+Expected Saves (Model),08 Targeting,"#,0",6,6,2,0.0,0,True,PASS
+Net Value (Model),08 Targeting,"""£""#,0;-""£""#,0",295,295,4,7.450580596923828e-09,0,True,PASS
+Net Value (Random),08 Targeting,"""£""#,0;-""£""#,0",290,290,3,0.0,0,True,PASS
+Offer Cost Value,08 Targeting,"""£""#,0",190,190,2,0.0,0,True,PASS
+Programme Cost,08 Targeting,"""£""#,0",290,290,3,0.0,0,True,PASS
+Save Rate Value,08 Targeting,0.0%,190,190,2,0.0,0,True,PASS
+Stoppers Reached (Model),08 Targeting,"#,0",106,106,3,5.820766091346741e-11,0,True,PASS
+Stoppers Reached (Random),08 Targeting,"#,0",101,101,2,0.0,0,True,PASS
+Targeting Lift,08 Targeting,0.00x,106,106,3,2.220446049250313e-16,0,True,PASS
+Value Months Value,08 Targeting,0,190,190,2,0.0,0,True,PASS
+Value Saved (Model),08 Targeting,"""£""#,0",6,6,2,0.0,0,True,PASS
+Value per Saved Subscriber,08 Targeting,"""£""#,0",190,190,2,0.0,0,True,PASS
+Reached - Channel,08 Targeting\By Key,"#,0",4,4,2,0.0,0,True,PASS
+Reached - Market,08 Targeting\By Key,"#,0",1,1,1,0.0,0,True,PASS
+Reached - MonthlyFee,08 Targeting\By Key,"#,0",4,4,2,0.0,0,True,PASS
+Reached - RatePlan,08 Targeting\By Key,"#,0",1,1,1,0.0,0,True,PASS
+Reached - Start Month,08 Targeting\By Key,"#,0",1,1,1,0.0,0,True,PASS
+Anonymous Orders,10 Data Quality,"#,0",195,195,3,0.0,0,True,PASS
+Eligible Census Zips,10 Data Quality,"#,0",10171,10171,2,0.0,0,True,PASS
+Excluded Lines (Not Profiled),10 Data Quality,"#,0",112,112,3,0.0,0,True,PASS
+Invalid Tenure Rows,10 Data Quality,"#,0",121,121,3,0.0,0,True,PASS
+Orders Without Census Zip,10 Data Quality,"#,0",93,93,2,0.0,0,True,PASS
+Unmatched Order Zips,10 Data Quality,"#,0",93,93,2,0.0,0,True,PASS
+Zero-Value Orders,10 Data Quality,"#,0",195,195,3,0.0,0,True,PASS
+Colour Alert,11 Helpers,,1,1,1,,0,True,PASS
+Colour Net Value,11 Helpers,,6,6,2,,0,True,PASS
+Colour Neutral,11 Helpers,,1,1,1,,0,True,PASS
+Colour Penetration Gap,11 Helpers,,9,9,2,,0,True,PASS
+Colour Positive,11 Helpers,,1,1,1,,0,True,PASS

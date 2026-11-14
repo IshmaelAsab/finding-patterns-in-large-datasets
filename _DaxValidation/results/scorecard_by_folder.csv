@@ -1,0 +1,15 @@
+display_folder,measures,passed,cells
+00 Base,13,13,11777
+01 Narrative,6,6,32
+02 Market Look-Alike,20,20,118966
+03 Product Profiling,16,16,93770
+04 Order Value,15,15,1322
+04 Order Value\By Key,9,9,226
+05 Churn Lookup,14,14,457
+05 Churn Lookup\By Key,10,10,76
+06 Bayesian Evidence,8,8,140
+07 Robustness,6,6,18
+08 Targeting,16,16,2358
+08 Targeting\By Key,5,5,11
+10 Data Quality,7,7,10980
+11 Helpers,5,5,18

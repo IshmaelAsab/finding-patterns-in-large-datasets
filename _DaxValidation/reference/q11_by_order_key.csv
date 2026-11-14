@@ -1,0 +1,10 @@
+Order Lookup Key[Order Key],[Predicted AOV (Selected Key)],[Actual AOV (Selected Key)],[AOV Prediction Bias %],[Headline - Order Value]
+#type:String,#type:Decimal,#type:Decimal,#type:Double,#type:String
+Channel,88.2608,113.1933,-0.2202648036588738,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Channel lookup is off by -22.0% because value is drifting upward.
+Channel x Payment x Gender,89.5983,112.6646,-0.2047342288527186,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Channel x Payment x Gender lookup is off by -20.5% because value is drifting upward.
+Month,88.0489,113.1933,-0.2221368225857891,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Month lookup is off by -22.2% because value is drifting upward.
+Month x ZipCode,91.2989,113.1933,-0.19342487585395957,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Month x ZipCode lookup is off by -19.3% because value is drifting upward.
+Overall,87.0464,113.1933,-0.23099335384691497,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the Overall lookup is off by -23.1% because value is drifting upward.
+PaymentType,89.5767,113.1933,-0.20863955728828473,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the PaymentType lookup is off by -20.9% because value is drifting upward.
+State,86.7929,113.1933,-0.23323288569199768,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the State lookup is off by -23.3% because value is drifting upward.
+ZipCode,88.843,113.1933,-0.2151213896935596,Average order value rose 30.0% Jan-Sep 2016 vs 2015; the ZipCode lookup is off by -21.5% because value is drifting upward.
