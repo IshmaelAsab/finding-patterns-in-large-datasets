@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "17b91a7a389957c2e5df",
   "position": {
     "x": 16,
@@ -27,7 +27,26 @@
                 }
               },
               "queryRef": "Model Results.Item",
-              "nativeQueryRef": "Item"
+              "nativeQueryRef": "Item",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Results"
+                    }
+                  },
+                  "Property": "Series"
+                }
+              },
+              "queryRef": "Model Results.Series",
+              "nativeQueryRef": "Series"
             }
           ]
         },
@@ -47,24 +66,6 @@
               "queryRef": "_Measures.Result Value £",
               "nativeQueryRef": "Result Value £",
               "displayName": "Actual AOV"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Model Results"
-                    }
-                  },
-                  "Property": "Series"
-                }
-              },
-              "queryRef": "Model Results.Series",
-              "nativeQueryRef": "Series"
             }
           ]
         }

@@ -1,8 +1,9 @@
 # Open the generated master documentation in Word, update every field (captions, cross-references) and the
 # tables of contents, figures and tables, save the .docx and export a PDF with heading bookmarks.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File _doc\build\finalize_master.ps1
+param([string]$Name = "Data_Mining_Models_Solution_Documentation")
 $ErrorActionPreference = "Stop"
-$doc  = Join-Path $PSScriptRoot "..\Data_Mining_Models_Solution_Documentation.docx" | Resolve-Path
+$doc  = Join-Path $PSScriptRoot "..\$Name.docx" | Resolve-Path
 $pdf  = [IO.Path]::ChangeExtension($doc, ".pdf")
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false

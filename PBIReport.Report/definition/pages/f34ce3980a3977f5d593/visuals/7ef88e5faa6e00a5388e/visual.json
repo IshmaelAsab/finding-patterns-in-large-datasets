@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7ef88e5faa6e00a5388e",
   "position": {
     "x": 428,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Churn Lookup Key.Lookup Key",
-              "nativeQueryRef": "Lookup Key"
+              "nativeQueryRef": "Lookup Key",
+              "active": true
             }
           ]
         },

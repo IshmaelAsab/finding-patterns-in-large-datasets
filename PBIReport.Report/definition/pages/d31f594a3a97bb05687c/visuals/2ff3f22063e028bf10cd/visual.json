@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2ff3f22063e028bf10cd",
   "position": {
     "x": 390,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Save Rate.Save Rate",
-              "nativeQueryRef": "Save Rate"
+              "nativeQueryRef": "Save Rate",
+              "active": true
             }
           ]
         }

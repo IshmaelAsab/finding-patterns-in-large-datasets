@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9c5f99fb12a7726d48eb",
   "position": {
     "x": 154,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Contact %.Contact %",
-              "nativeQueryRef": "Contact %"
+              "nativeQueryRef": "Contact %",
+              "active": true
             }
           ]
         }

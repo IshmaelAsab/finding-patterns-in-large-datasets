@@ -1,0 +1,574 @@
+[
+ {
+  "page": 1,
+  "page_name": "Executive Summary",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "01_headline.png"
+ },
+ {
+  "page": 1,
+  "page_name": "Executive Summary",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "01_kpis.png"
+ },
+ {
+  "page": 1,
+  "page_name": "Executive Summary",
+  "key": "v01",
+  "type": "clusteredColumnChart",
+  "title": "Revenue by year",
+  "file": "01_v01.png",
+  "w": 404,
+  "h": 200
+ },
+ {
+  "page": 1,
+  "page_name": "Executive Summary",
+  "key": "v02",
+  "type": "clusteredBarChart",
+  "title": "Churn models ranked by out-of-time AUC",
+  "file": "01_v02.png",
+  "w": 420,
+  "h": 406
+ },
+ {
+  "page": 1,
+  "page_name": "Executive Summary",
+  "key": "v03",
+  "type": "lineChart",
+  "title": "Average order value by year",
+  "file": "01_v03.png",
+  "w": 404,
+  "h": 198
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "02_headline.png"
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "02_kpis.png"
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "v01",
+  "type": "clusteredColumnChart",
+  "title": "Orders by year",
+  "file": "02_v01.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Starts and stops by year (stops recorded only from 2004)",
+  "file": "02_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "v03",
+  "type": "tableEx",
+  "title": "Order exclusions by year",
+  "file": "02_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 2,
+  "page_name": "Data & Quality",
+  "key": "v04",
+  "type": "cardVisual",
+  "title": "Coverage and exclusions",
+  "file": "02_v04.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 3,
+  "page_name": "Market Look-Alike",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "03_headline.png"
+ },
+ {
+  "page": 3,
+  "page_name": "Market Look-Alike",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "03_kpis.png"
+ },
+ {
+  "page": 3,
+  "page_name": "Market Look-Alike",
+  "key": "v01",
+  "type": "scatterChart",
+  "title": "Look-alike zips: penetration vs median household income (right-click a zip to drill through)",
+  "file": "03_v01.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 3,
+  "page_name": "Market Look-Alike",
+  "key": "v02",
+  "type": "tableEx",
+  "title": "Nearest look-alikes to the target zip",
+  "file": "03_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 3,
+  "page_name": "Market Look-Alike",
+  "key": "v03",
+  "type": "tableEx",
+  "title": "Prospect zips ranked by households at stake",
+  "file": "03_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 4,
+  "page_name": "Product Profiling",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "04_headline.png"
+ },
+ {
+  "page": 4,
+  "page_name": "Product Profiling",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "04_kpis.png"
+ },
+ {
+  "page": 4,
+  "page_name": "Product Profiling",
+  "key": "v01",
+  "type": "pivotTable",
+  "title": "Confusion matrix: share of zips by predicted (rows) and actual 2016 group",
+  "file": "04_v01.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 4,
+  "page_name": "Product Profiling",
+  "key": "v02",
+  "type": "clusteredBarChart",
+  "title": "Share of profiled order lines by product group",
+  "file": "04_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 4,
+  "page_name": "Product Profiling",
+  "key": "v03",
+  "type": "clusteredColumnChart",
+  "title": "Lookup accuracy by number of pre-2016 order lines in the zip",
+  "file": "04_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "05_headline.png"
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "05_kpis.png"
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "v01",
+  "type": "lineChart",
+  "title": "Average order value by month and year",
+  "file": "05_v01.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Actual vs predicted 2016 AOV by lookup key",
+  "file": "05_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "v03",
+  "type": "lineChart",
+  "title": "Actual AOV by predicted-value decile (D1 = lowest)",
+  "file": "05_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 5,
+  "page_name": "Order-Value Models",
+  "key": "v04",
+  "type": "clusteredColumnChart",
+  "title": "Prediction bias by lookup key (negative = under-prediction)",
+  "file": "05_v04.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "06_headline.png"
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "06_kpis.png"
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "v01",
+  "type": "pivotTable",
+  "title": "First-year stop rate by market and channel",
+  "file": "06_v01.png",
+  "w": 404,
+  "h": 200
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "v02",
+  "type": "clusteredBarChart",
+  "title": "Out-of-time AUC by single lookup key",
+  "file": "06_v02.png",
+  "w": 404,
+  "h": 200
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "v03",
+  "type": "tableEx",
+  "title": "All churn models with 95% confidence intervals",
+  "file": "06_v03.png",
+  "w": 424,
+  "h": 406
+ },
+ {
+  "page": 6,
+  "page_name": "Churn Lookup Models",
+  "key": "v04",
+  "type": "lineChart",
+  "title": "Cumulative gains on 2005 starts: share of stoppers captured by % of starts contacted",
+  "file": "06_v04.png",
+  "w": 816,
+  "h": 198
+ },
+ {
+  "page": 7,
+  "page_name": "Bayesian Evidence",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "07_headline.png"
+ },
+ {
+  "page": 7,
+  "page_name": "Bayesian Evidence",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "07_kpis.png"
+ },
+ {
+  "page": 7,
+  "page_name": "Bayesian Evidence",
+  "key": "v01",
+  "type": "clusteredBarChart",
+  "title": "Likelihood ratio of a first-year stop by attribute value (1 = no effect)",
+  "file": "07_v01.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 7,
+  "page_name": "Bayesian Evidence",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Actual vs Naive Bayes first-year stop rate by market and channel",
+  "file": "07_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 7,
+  "page_name": "Bayesian Evidence",
+  "key": "v03",
+  "type": "pivotTable",
+  "title": "Naive Bayes residual (red = more stops than predicted)",
+  "file": "07_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 8,
+  "page_name": "Model Robustness",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "08_headline.png"
+ },
+ {
+  "page": 8,
+  "page_name": "Model Robustness",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "08_kpis.png"
+ },
+ {
+  "page": 8,
+  "page_name": "Model Robustness",
+  "key": "v01",
+  "type": "clusteredBarChart",
+  "title": "Expected calibration error by model (points, lower is better)",
+  "file": "08_v01.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 8,
+  "page_name": "Model Robustness",
+  "key": "v02",
+  "type": "clusteredBarChart",
+  "title": "Share of 2005 stoppers captured in the riskiest 20%",
+  "file": "08_v02.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 9,
+  "page_name": "Retention Targeting",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "09_headline.png"
+ },
+ {
+  "page": 9,
+  "page_name": "Retention Targeting",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "09_kpis.png"
+ },
+ {
+  "page": 9,
+  "page_name": "Retention Targeting",
+  "key": "v01",
+  "type": "lineChart",
+  "title": "Realised net value on 2005 starts by contact depth and targeting rule (£20 offer, 20% save)",
+  "file": "09_v01.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 9,
+  "page_name": "Retention Targeting",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Best achievable net value by offer cost and save rate",
+  "file": "09_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 9,
+  "page_name": "Retention Targeting",
+  "key": "v03",
+  "type": "tableEx",
+  "title": "Contact plan: segments to contact (right-click to drill through)",
+  "file": "09_v03.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "10_headline.png"
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "10_kpis.png"
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "v01",
+  "type": "tableEx",
+  "title": "Identity strip",
+  "file": "10_v01.png",
+  "w": 1100,
+  "h": 80
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Revenue by year",
+  "file": "10_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "v03",
+  "type": "clusteredBarChart",
+  "title": "Product mix: share of order lines by group",
+  "file": "10_v03.png",
+  "w": 616,
+  "h": 406
+ },
+ {
+  "page": 10,
+  "page_name": "Zip Profile",
+  "key": "v04",
+  "type": "lineChart",
+  "title": "Average order value by year",
+  "file": "10_v04.png",
+  "w": 616,
+  "h": 198
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "11_headline.png"
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "11_kpis.png"
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "v01",
+  "type": "tableEx",
+  "title": "Identity strip",
+  "file": "11_v01.png",
+  "w": 1100,
+  "h": 80
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "v02",
+  "type": "clusteredColumnChart",
+  "title": "Starts by start year",
+  "file": "11_v02.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "v03",
+  "type": "clusteredColumnChart",
+  "title": "First-year stop rate: training (2004) vs test (2005) starts",
+  "file": "11_v03.png",
+  "w": 616,
+  "h": 200
+ },
+ {
+  "page": 11,
+  "page_name": "Segment Profile",
+  "key": "v04",
+  "type": "clusteredColumnChart",
+  "title": "First-year stop rate by monthly fee band",
+  "file": "11_v04.png",
+  "w": 1248,
+  "h": 198
+ },
+ {
+  "page": 12,
+  "page_name": "Glossary & Method",
+  "key": "headline",
+  "type": "context",
+  "title": "Header, slicers and headline",
+  "file": "12_headline.png"
+ },
+ {
+  "page": 12,
+  "page_name": "Glossary & Method",
+  "key": "kpis",
+  "type": "context",
+  "title": "KPI row",
+  "file": "12_kpis.png"
+ },
+ {
+  "page": 12,
+  "page_name": "Glossary & Method",
+  "key": "v01",
+  "type": "tableEx",
+  "title": "Hypothesis register",
+  "file": "12_v01.png",
+  "w": 836,
+  "h": 406
+ }
+]

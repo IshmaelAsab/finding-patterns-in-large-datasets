@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "839e72fa428eee159cb9",
   "position": {
     "x": 16,
@@ -13,24 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Predicted Group"
-                    }
-                  },
-                  "Property": "Predicted Group"
-                }
-              },
-              "queryRef": "Predicted Group.Predicted Group",
-              "nativeQueryRef": "Predicted Group"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -45,7 +27,27 @@
                 }
               },
               "queryRef": "Actual Group.Actual Group",
-              "nativeQueryRef": "Actual Group"
+              "nativeQueryRef": "Actual Group",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Predicted Group"
+                    }
+                  },
+                  "Property": "Predicted Group"
+                }
+              },
+              "queryRef": "Predicted Group.Predicted Group",
+              "nativeQueryRef": "Predicted Group",
+              "active": true
             }
           ]
         },
